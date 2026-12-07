@@ -25,6 +25,7 @@ author:
   # Biographic information
   avatar           : "profile.jpg"
   name             : "Dr. Carlos Maciel de Oliveira Bastos"
+  short_name       : "Carlos Bastos"
   pronouns         : # example: "she/her"
   bio              : "Computational Materials Science"
   location         : "Brasilia-DF, Brasil"

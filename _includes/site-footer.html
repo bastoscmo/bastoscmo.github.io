@@ -1,0 +1,30 @@
+{% include base_path %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="{{ base_path }}/"><span class="brand__mark" aria-hidden="true">CB</span><span class="brand__name">{{ site.author.name }}</span></a>
+        <p style="margin:14px 0 0;max-width:380px">{{ site.author.bio }} · {{ site.author.employer }}, {{ site.author.location }}.</p>
+        <div class="site-footer__social">{% include social-links.html class="" %}</div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          {% for link in site.data.navigation.main %}<li><a href="{% unless link.url contains '://' %}{{ base_path }}{% endunless %}{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          {% if site.author.email %}<li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>{% endif %}
+          <li>{{ site.author.employer }}</li>
+          <li>{{ site.author.location }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }} · Last updated {{ site.time | date: '%B %Y' }}</span>
+      <span><a href="{{ base_path }}/sitemap/">Sitemap</a>{% unless site.atom_feed.hide %} · <a href="{{ base_path }}/feed.xml">RSS</a>{% endunless %} · Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a></span>
+    </div>
+  </div>
+</footer>

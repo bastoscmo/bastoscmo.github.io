@@ -1,33 +1,74 @@
 ---
-layout: single
+layout: home
 permalink: /
-author_profile: true
+title: "Carlos Bastos — Computational Materials Physicist"
 excerpt: "Computational Materials Physicist — predicting new materials before they're synthesized."
+
+# Everything below is shown on the home page. Edit freely.
+hero:
+  kicker: "Postdoctoral Fellow · University of Brasília"
+  headline: "Predicting new materials before they are synthesized."
+  lead: "I'm Carlos Bastos, a computational physicist. I combine density functional theory with high-performance computing to understand and design low-dimensional materials for solar energy, catalysis and optoelectronics."
+
+research_intro: "First-principles simulations of the structural, electronic, optical and excitonic properties of materials — with the goal of predicting stability and function ahead of experiment."
+research:
+  - icon: layer-group
+    title: "2D materials"
+    text: "Transition-metal dichalcogenides and dihalides, MXenes, MOenes and metallic monolayers."
+  - icon: solar-panel
+    title: "Perovskites & photovoltaics"
+    text: "Halide and antiperovskites and new absorbers for solar-energy harvesting."
+  - icon: wave-square
+    title: "Excitons & optics"
+    text: "Bethe–Salpeter and tight-binding approaches to excitonic and optical spectra."
+  - icon: atom
+    title: "Carbon allotropes"
+    text: "Graphynes, biphenylene networks and other carbon allotropes for energy applications."
+
+software:
+  - name: "STB-SUITE"
+    icon: terminal
+    status: "Active"
+    url: /development/siesta-toolbox/
+    text: "Command-line toolkit to automate and post-process SIESTA DFT workflows."
+  - name: "WanTiBEXOS interfaces"
+    icon: diagram-project
+    status: "In development"
+    url: /development/wantibexos/
+    text: "Convert DFT Hamiltonians for exciton and optical calculations with WanTiBEXOS."
+  - name: "Aims Toolbox"
+    icon: toolbox
+    status: "In development"
+    url: /development/aims-toolbox/
+    text: "Pre- and post-processing utilities for FHI-aims all-electron simulations."
+  - name: "SIESTA: A Complete Guide"
+    icon: graduation-cap
+    status: "Course"
+    url: /teaching/2025/
+    text: "Lecture notes and hands-on slides on DFT calculations with SIESTA."
+
+timeline:
+  - when: "2024 – present"
+    what: "Postdoctoral Fellow (CAPES)"
+    where: "Institute of Physics, University of Brasília"
+  - when: "2024 – present"
+    what: "Collaborative Researcher"
+    where: "International Center of Physics, UnB"
+  - when: "2019"
+    what: "Ph.D. in Physics"
+    where: "University of São Paulo (IFSC-USP)"
+  - when: "2015"
+    what: "M.Sc. in Physics"
+    where: "University of São Paulo (IFSC-USP)"
+  - when: "2012"
+    what: "B.Sc. in Physics"
+    where: "Federal University of São Carlos (UFSCar)"
 ---
 
-<div class="intro-banner">
-  <h1>Dr. Carlos Maciel de Oliveira Bastos</h1>
-  <p>Computational Materials Science</p>
-</div>
+I am a computational physicist working in condensed matter and materials science. I currently hold a **postdoctoral fellowship (CAPES)** at the Institute of Physics, University of Brasília (UnB), and I am a collaborative researcher at the International Center of Physics (UnB).
 
-I am **Dr. Carlos Maciel de Oliveira Bastos**, a computational physicist specializing in condensed matter and materials science. I currently hold a postdoctoral fellowship, supported by CAPES, at the Institute of Physics, University of Brasília (UnB), and serve as a collaborative researcher at the International Center of Physics (UnB).
+My research combines first-principles methods — primarily **density functional theory (DFT)** — with high-performance computing to investigate the structural, electronic, optical and excitonic properties of low-dimensional materials, with applications in photovoltaics, catalysis and optoelectronics.
 
-My research combines first-principles methods — primarily Density Functional Theory (DFT) — with high-performance computing to investigate the structural, electronic, optical, and excitonic properties of low-dimensional materials. Recent work spans two-dimensional transition metal dichalcogenides, MXenes and MOenes, halide and antiperovskites, carbon allotropes, and metallic monolayers, with applications in photovoltaics, catalysis, and optoelectronics. The central aim is to predict the stability and functional properties of new materials computationally, ahead of experimental synthesis.
+I hold a Ph.D. (2019) and M.Sc. (2015) in Physics from the University of São Paulo, where my doctoral work addressed the structural, energetic and electronic properties of 2D materials, and a B.Sc. in Physics from UFSCar (2012).
 
-I hold a Ph.D. (2019) and M.Sc. (2015) in Physics from the University of São Paulo (USP) — where my doctoral research addressed the structural, energetic, and electronic properties of 2D materials — and a B.Sc. in Physics from the Federal University of São Carlos (UFSCar, 2012). My graduate studies were supported by CAPES and CNPq fellowships.
-
-Beyond peer-reviewed research, I develop and maintain open-source computational tools for the materials-simulation community — including STB-SUITE, a command-line toolkit for SIESTA DFT workflows — and teach courses on electronic-structure methods.
-
----
-
-### Explore this site
-
-This site documents my academic and research activities:
-
-* **[Publications](/publications/)** — peer-reviewed articles and contributions to the field
-* **[Talks](/talks/)** — slides and materials from conference presentations and seminars
-* **[Teaching](/teaching/)** — courses taught and accompanying materials
-* **[CV](/cv/)** — full academic curriculum vitae
-* **[Development](/development/)** — open-source tools for computational materials science
-
-For inquiries regarding collaboration, research opportunities, or academic matters, please contact me at [carlos.bastos@unb.br](mailto:carlos.bastos@unb.br).
+Beyond research articles, I develop open-source tools for the materials-simulation community and teach courses on electronic-structure methods.

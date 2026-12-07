@@ -1,109 +1,85 @@
 ---
 layout: default
 ---
-
 {% include base_path %}
+{% assign c = page.collection %}
+{% assign wide = page.wide | default: false %}
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% endif %}
-
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
-    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
-
-    <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
-          {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}    
-        </header>
-      {% endunless %}
-
-      <section class="page__content" itemprop="text">
-        {{ content }}
-
-        {% if page.citation and page.paperurl and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.citation and page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a></p>
-        {% elsif page.citation and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}</p>
-        {% elsif page.slidesurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% endif %}
-
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-      </section>
-
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-      </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
-    </div>
-
-    {% if site.comments.provider and page.comments %}
-      {% include comments.html %}
+<div class="container {% unless wide %}{% unless page.toc %}container--prose{% endunless %}{% endunless %}">
+  <header class="page-head">
+    {% if c == 'publications' %}<nav class="breadcrumb"><a href="{{ base_path }}/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a></nav>
+    {% elsif c == 'talks' %}<nav class="breadcrumb"><a href="{{ base_path }}/talks/"><i class="fa-solid fa-arrow-left"></i> All talks</a></nav>
+    {% elsif c == 'teaching' %}<nav class="breadcrumb"><a href="{{ base_path }}/teaching/"><i class="fa-solid fa-arrow-left"></i> Teaching</a></nav>
+    {% elsif c == 'posts' %}<nav class="breadcrumb"><a href="{{ base_path }}/year-archive/"><i class="fa-solid fa-arrow-left"></i> All posts</a></nav>
+    {% elsif page.url contains '/development/' and page.url != '/development/' %}<nav class="breadcrumb"><a href="{{ base_path }}/development/"><i class="fa-solid fa-arrow-left"></i> Software</a></nav>
     {% endif %}
-  </article>
 
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
-      </div>
+    {% if c == 'publications' %}<p class="page-head__eyebrow">Journal article</p>
+    {% elsif c == 'talks' %}<p class="page-head__eyebrow">{{ page.type | default: 'Talk' }}</p>
+    {% elsif c == 'teaching' %}<p class="page-head__eyebrow">{{ page.type | default: 'Teaching' }}</p>
+    {% elsif c == 'posts' %}<p class="page-head__eyebrow">Blog</p>
+    {% elsif page.eyebrow %}<p class="page-head__eyebrow">{{ page.eyebrow }}</p>{% endif %}
+
+    {% if page.title %}<h1>{{ page.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>{% endif %}
+    {% if page.lead %}<p class="page-head__lead">{{ page.lead }}</p>{% endif %}
+
+    {% if c == 'publications' or c == 'talks' or c == 'teaching' or c == 'posts' %}
+    <div class="page-head__meta">
+      {% if page.date %}<span><i class="fa-solid fa-calendar" aria-hidden="true"></i>{% if c == 'publications' %}{{ page.date | date: "%B %Y" }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</span>{% endif %}
+      {% if page.venue %}<span><i class="fa-solid fa-{% if c == 'publications' %}book-open{% else %}building-columns{% endif %}" aria-hidden="true"></i>{{ page.venue }}</span>{% endif %}
+      {% if page.location %}<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ page.location }}</span>{% endif %}
+      {% if c == 'posts' and page.read_time %}<span><i class="fa-solid fa-clock" aria-hidden="true"></i>{% include read-time.html %}</span>{% endif %}
     </div>
-  {% endif %}
+    {% endif %}
+  </header>
+
+  <div class="page-body{% if page.toc %} layout-with-toc{% endif %}">
+    <article>
+      {% if c == 'publications' %}
+        <div class="callout">
+          {% if page.citation %}
+            <div class="callout__label">Cite as</div>
+            <p class="pub__authors" id="cite-text">{{ page.citation }}</p>
+          {% endif %}
+          <div class="pub__actions">
+            {% if page.paperurl %}<a class="btn btn--primary btn--sm" href="{{ page.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if page.paperurl contains 'doi.org' %}Read on publisher (DOI){% else %}Read paper{% endif %}</a>{% endif %}
+            {% if page.slidesurl %}<a class="btn btn--ghost btn--sm" href="{{ page.slidesurl }}"><i class="fa-solid fa-person-chalkboard"></i> Slides</a>{% endif %}
+            {% if page.bibtexurl %}<a class="btn btn--ghost btn--sm" href="{{ page.bibtexurl }}"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif %}
+            {% if page.citation %}<button class="btn btn--ghost btn--sm" type="button" data-copy="cite-text"><i class="fa-solid fa-copy"></i> Copy citation</button>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="prose">
+        {{ content }}
+      </div>
+
+      {% if page.link %}<p><a href="{{ page.link }}" class="btn btn--primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Direct link</a></p>{% endif %}
+      {% if c == 'talks' and page.slidesurl %}<p><a href="{{ page.slidesurl }}" class="btn btn--primary"><i class="fa-solid fa-person-chalkboard"></i> Slides</a></p>{% endif %}
+
+      {% if c == 'posts' or c == 'publications' or c == 'talks' %}
+        {% include post_pagination.html %}
+      {% endif %}
+    </article>
+    {% if page.toc %}
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">{{ page.toc_label | default: 'On this page' }}</div>
+        <nav id="toc-nav"></nav>
+      </aside>
+      <script>
+        (function () {
+          var heads = document.querySelectorAll('.prose h2[id], .prose h3[id]');
+          var nav = document.getElementById('toc-nav'); if (!heads.length || !nav) return;
+          var ul = document.createElement('ul');
+          heads.forEach(function (h) {
+            var li = document.createElement('li'); var a = document.createElement('a');
+            a.href = '#' + h.id; a.textContent = h.textContent;
+            if (h.tagName === 'H3') a.style.paddingLeft = '12px';
+            li.appendChild(a); ul.appendChild(li);
+          });
+          nav.appendChild(ul);
+        })();
+      </script>
+    {% endif %}
+  </div>
 </div>

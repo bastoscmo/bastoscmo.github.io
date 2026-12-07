@@ -2,7 +2,7 @@
 layout: archive
 title: "Aims Toolbox"
 permalink: /development/aims-toolbox/
-author_profile: true
+eyebrow: "Software"
 ---
 
 ![Status](https://img.shields.io/badge/status-under%20development-yellow.svg)

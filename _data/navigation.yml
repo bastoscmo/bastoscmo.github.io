@@ -1,25 +1,16 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-
+# Order of the links in the site header. Add, remove or reorder freely.
 main:
+  - title: "Research"
+    url: /#research
   - title: "Publications"
     url: /publications/
-
-  - title: "Talks and Events"
+  - title: "Talks"
     url: /talks/
-
   - title: "Teaching"
     url: /teaching/
-
-
-  - title: "Blog Posts"
+  - title: "Software"
+    url: /development/
+  - title: "Blog"
     url: /year-archive/
-
   - title: "CV"
     url: /cv/
-
-  - title: "Development"
-    url: /development/

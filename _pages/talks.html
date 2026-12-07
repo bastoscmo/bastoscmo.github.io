@@ -1,16 +1,21 @@
 ---
 layout: archive
-title: "Talks and presentations"
+title: "Talks & events"
 permalink: /talks/
-author_profile: true
+wide: true
+lead: "Conference presentations, invited colloquia and posters, with slides when available."
 ---
-
+{% include base_path %}
+{% assign talks = site.talks | sort: 'date' | reverse %}
 {% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
+<p style="margin:-8px 0 28px"><a class="btn btn--ghost btn--sm" href="{{ base_path }}/talkmap.html"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> See all talk locations on a map</a></p>
 {% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
+{% assign by_year = talks | group_by_exp: "t", "t.date | date: '%Y'" %}
+{% for y in by_year %}
+<section class="year-group">
+  <h2 class="year-group__title">{{ y.name }}</h2>
+  <div class="grid grid--2">
+    {% for t in y.items %}{% include talk-item.html talk=t %}{% endfor %}
+  </div>
+</section>
 {% endfor %}

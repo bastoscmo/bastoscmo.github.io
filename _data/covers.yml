@@ -1,0 +1,18 @@
+# Featured journal covers — shown on the home page and on /publications/.
+# Newest first. `image` is relative to the site root.
+- journal: "ACS Applied Energy Materials"
+  date: "July 2026"
+  image: /files/publication/covers/2026-pbsn-perovskite-acsaem.jpg
+  url: https://doi.org/10.1021/acsaem.6c01421
+- journal: "ACS Omega"
+  date: "February 2026"
+  image: /files/publication/covers/2026-MoO2.jpg
+  url: https://doi.org/10.1021/acsomega.5c10173
+- journal: "The Journal of Physical Chemistry C"
+  date: "September 2025"
+  image: /files/publication/covers/2025-antiperovskite-jpcc.jpg
+  url: https://doi.org/10.1021/acs.jpcc.5c05620
+- journal: "ACS Applied Energy Materials"
+  date: "October 2024"
+  image: /files/publication/covers/2024-cover-2d-allotropes-acs-am.jpg
+  url: https://doi.org/10.1021/acsaem.4c01544

@@ -2,11 +2,11 @@
 layout: archive
 title: "Teaching"
 permalink: /teaching/
-author_profile: true
+wide: true
+lead: "Courses and lecture materials on electronic-structure methods and materials simulation."
 ---
-
 {% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign items = site.teaching | sort: 'date' | reverse %}
+<div class="grid grid--2">
+  {% for post in items %}{% include archive-single.html %}{% endfor %}
+</div>

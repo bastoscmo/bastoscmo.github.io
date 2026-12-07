@@ -1,0 +1,17 @@
+{% include base_path %}
+{% assign t = include.talk %}
+<article class="card card--link event">
+  <div class="event__date" aria-hidden="true">
+    <div class="event__month">{{ t.date | date: '%b' }}</div>
+    <div class="event__day">{{ t.date | date: '%-d' }}</div>
+    <div class="event__year">{{ t.date | date: '%Y' }}</div>
+  </div>
+  <div>
+    <span class="badge{% if t.type contains 'Invited' %} badge--warm{% elsif t.type contains 'Poster' %} badge--muted{% endif %}">{{ t.type | default: 'Talk' }}</span>
+    <h3><a class="stretched" href="{{ base_path }}{{ t.url }}" style="color:inherit">{{ t.title }}</a></h3>
+    <div class="event__where">
+      {% if t.venue %}<span><i class="fa-solid fa-building-columns" aria-hidden="true"></i>{{ t.venue }}</span>{% endif %}
+      {% if t.location %}<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ t.location }}</span>{% endif %}
+    </div>
+  </div>
+</article>

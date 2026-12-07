@@ -1,0 +1,9 @@
+{% comment %}Social/profile links. include.labels=true shows text next to icons.{% endcomment %}
+{% assign a = site.author %}
+{% assign cls = include.class | default: 'social-btn' %}
+{% if a.email %}<a class="{{ cls }}" href="mailto:{{ a.email }}" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{% if include.labels %}<span>Email</span>{% else %}<span class="sr-only">Email</span>{% endif %}</a>{% endif %}
+{% if a.googlescholar %}<a class="{{ cls }}" href="{{ a.googlescholar }}" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i>{% if include.labels %}<span>Scholar</span>{% else %}<span class="sr-only">Google Scholar</span>{% endif %}</a>{% endif %}
+{% if a.orcid %}<a class="{{ cls }}" href="{{ a.orcid }}" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i>{% if include.labels %}<span>ORCID</span>{% else %}<span class="sr-only">ORCID</span>{% endif %}</a>{% endif %}
+{% if a.github %}<a class="{{ cls }}" href="https://github.com/{{ a.github }}" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i>{% if include.labels %}<span>GitHub</span>{% else %}<span class="sr-only">GitHub</span>{% endif %}</a>{% endif %}
+{% if a.linkedin %}<a class="{{ cls }}" href="https://www.linkedin.com/in/{{ a.linkedin }}" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>{% if include.labels %}<span>LinkedIn</span>{% else %}<span class="sr-only">LinkedIn</span>{% endif %}</a>{% endif %}
+{% if a.instagram %}<a class="{{ cls }}" href="https://instagram.com/{{ a.instagram }}" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i>{% if include.labels %}<span>Instagram</span>{% else %}<span class="sr-only">Instagram</span>{% endif %}</a>{% endif %}

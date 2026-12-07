@@ -2,10 +2,10 @@
 layout: archive
 title: "STB-SUITE — Siesta Toolbox Suite"
 permalink: /development/siesta-toolbox/
-author_profile: true
+eyebrow: "Software"
 toc: true
-toc_label: "Table of Contents"
-toc_icon: "cog"
+toc_label: "On this page"
+
 ---
 
 **A unified command-line toolkit for SIESTA DFT workflows**

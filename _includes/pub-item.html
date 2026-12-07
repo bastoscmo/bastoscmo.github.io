@@ -1,0 +1,26 @@
+{% include base_path %}
+{% assign p = include.pub %}
+{% assign pid = p.url | slugify %}
+<article class="pub" data-year="{{ p.date | date: '%Y' }}">
+  <div class="pub__year">{{ p.date | date: '%Y' }}</div>
+  <div>
+    <h3 class="pub__title"><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a></h3>
+    {% if p.citation %}
+      {% assign authors = p.citation | split: '"' | first | split: '“' | first | strip | append: '#' | replace: ',#', '' | remove: '#' %}
+      <p class="pub__authors">{{ authors }}</p>
+      <p class="sr-only" id="cite-{{ pid }}">{{ p.citation | strip_html }}</p>
+    {% endif %}
+    <div class="pub__venue">{{ p.venue }}</div>
+    {% unless include.compact %}
+    <div class="pub__actions">
+      {% if p.paperurl %}<a class="btn btn--ghost btn--sm" href="{{ p.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if p.paperurl contains 'doi.org' %}DOI{% else %}Paper{% endif %}</a>{% endif %}
+      {% if p.excerpt %}<button class="btn btn--ghost btn--sm" type="button" data-toggle="abs-{{ pid }}" aria-expanded="false"><i class="fa-solid fa-align-left"></i> Summary</button>{% endif %}
+      {% if p.citation %}<button class="btn btn--ghost btn--sm" type="button" data-copy="cite-{{ pid }}"><i class="fa-solid fa-copy"></i> Cite</button>{% endif %}
+      {% if p.slidesurl %}<a class="btn btn--ghost btn--sm" href="{{ p.slidesurl }}"><i class="fa-solid fa-person-chalkboard"></i> Slides</a>{% endif %}
+      {% if p.bibtexurl %}<a class="btn btn--ghost btn--sm" href="{{ p.bibtexurl }}"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif %}
+      <a class="btn btn--ghost btn--sm" href="{{ base_path }}{{ p.url }}"><i class="fa-solid fa-circle-info"></i> Details</a>
+    </div>
+    {% if p.excerpt %}<div class="pub__abstract" id="abs-{{ pid }}" hidden>{{ p.excerpt | markdownify | strip_html }}</div>{% endif %}
+    {% endunless %}
+  </div>
+</article>
