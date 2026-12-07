@@ -37,11 +37,10 @@ layout: default
 
 <!-- Stats -->
 <div class="container">
-  <div class="stats">
+  <div class="stats stats--3">
     <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">{% include t.html en="Peer-reviewed articles" pt="Artigos publicados" %}</div></div>
     <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">{% include t.html en="Citations" pt="Citações" %}</div></div>
     <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">{% include t.html en="h-index" pt="Índice h" %}</div></div>
-    <div class="stat"><div class="stat__num">{{ site.data.covers.size }}</div><div class="stat__label">{% include t.html en="Journal covers" pt="Capas de revista" %}</div></div>
   </div>
   <p class="stats__note">{% include t.html en="Citation metrics from" pt="Métricas de citação do" %} <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {% include t.html en=site.data.scholar.updated pt=site.data.scholar.updated_pt %}.</p>
 </div>
