@@ -7,6 +7,7 @@ permalink: /publication/2018-08-14-mose2-nanoflakes-phase-evolution
 excerpt: 'We report a density functional theory investigation of the size effect on the relative phase stability of stoichiometric $(MoSe_{2})_{n}$ nanoflakes with a parallelogram shape.'
 date: 2018-08-14
 venue: 'The Journal of Physical Chemistry C'
+paperurl: 'https://doi.org/10.1021/acs.jpcc.8b03254'
 # slidesurl: 'http://academicpages.github.io/files/slides1.pdf'
 # paperurl: 'http://academicpages.github.io/files/paper1.pdf'
 # bibtexurl: 'http://academicpages.github.io/files/bibtex1.bib'

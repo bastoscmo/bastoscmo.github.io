@@ -7,6 +7,7 @@ permalink: /publication/2019-04-10-tmd-stability-ab-initio
 excerpt: 'In this work, we report an ab initio investigation based on density functional theory of the structural, energetic, and electronic properties of 2D layered chalcogenides compounds.'
 date: 2019-04-10
 venue: 'Physical Review Materials'
+paperurl: 'https://doi.org/10.1103/physrevmaterials.3.044002'
 # slidesurl: 'http://academicpages.github.io/files/slides1.pdf'
 # paperurl: 'http://academicpages.github.io/files/paper1.pdf'
 # bibtexurl: 'http://academicpages.github.io/files/bibtex1.bib'

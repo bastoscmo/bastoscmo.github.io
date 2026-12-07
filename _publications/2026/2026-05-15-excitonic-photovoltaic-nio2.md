@@ -7,7 +7,7 @@ permalink: /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
 excerpt: 'This work reports a multilevel, first-principles computational investigation of the 1T-NiO2 monolayer, evaluating its structural, electronic, mechanical, and optical properties for photovoltaic applications.'
 date: 2026-05-15
 venue: 'ACS Omega'
-paperurl: 'https://doi.org/10.1021/acsomega.6c20751'
+paperurl: 'https://doi.org/10.1021/acsomega.5c12803'
 citation: 'I. S. Oliveira, B. D. Aparicio-Huacarpuma, C. M. de Oliveira Bastos, M. L. I. Sado, A. M. A. Silva, L. A. Ribeiro Júnior, and A. C. Dias, "Excitonic, Optical, and Photovoltaic Properties of the 1T-NiO2 Monolayer," <i>ACS Omega</i> <b>11</b>, 20751-20762 (2026).'
 ---
 

@@ -1,0 +1,318 @@
+# Co-authors with 3 or more joint articles, used by /collaborators/.
+# `papers` lists the permalinks of the joint articles in _publications/.
+# Counts and years are computed from this list automatically.
+
+- name: "Alexandre C. Dias"
+  orcid: "https://orcid.org/0000-0001-5934-8528"
+  papers:
+    - /publication/2024-04-15-cspb-sn-alloy-thermodynamics
+    - /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2025-01-14-workflow-catalytic-modulation
+    - /publication/2025-01-31-vdw-perovskite-workflow
+    - /publication/2025-04-24-crs2-monolayer-analysis
+    - /publication/2025-05-03-graphene-single-atoms
+    - /publication/2025-05-18-ba2sni4-perovskite
+    - /publication/2025-09-24-y2cti-janus-mxene
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2025-09-25-diamondiynes-lattices
+    - /publication/2025-10-08-mowse2-alloys-thermodynamics
+    - /publication/2025-12-25-janus-xso-monolayers
+    - /publication/2026/2026-01-01-kagome-topology-noble-metal
+    - /publication/2026/2026-01-12-structural-effects-s-doped-graphyne
+    - /publication/2026-01-20-dimensionality-driven-lopc
+    - /publication/2026/2026-01-23-excitonic-photovoltaic-janus-mxenes
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-02-18-excitonic-effects-cro2
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-03-24-tunable-mechanical-optoelectronic-bc2n
+    - /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
+    - /publication/2026/2026-05-20-functionalized-2d-moenes
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+    - /publication/2026/2026-08-13-chalcogenophene-graphyne-photovoltaic
+    - /publication/2026/2026-09-09-novel-inorganic-graphenylene-based-scandium-nitride
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-10-01-mongeellipse-descriptor-interpretable-quantification-pore-architecture
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-10-26-first-principles-investigation-electronic-excitonic-optical
+    - /publication/2026/2026-10-27-machine-learned-probability-landscapes-reveal-charge
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-interpretable-morphostructural-descriptor-pore-architecture-segmented
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "Luiz A. Ribeiro Júnior"
+  orcid: "https://orcid.org/0000-0001-7468-2946"
+  papers:
+    - /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
+    - /publication/2025-09-24-y2cti-janus-mxene
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2025-09-25-diamondiynes-lattices
+    - /publication/2025-12-25-janus-xso-monolayers
+    - /publication/2026/2026-01-01-kagome-topology-noble-metal
+    - /publication/2026/2026-01-12-structural-effects-s-doped-graphyne
+    - /publication/2026-01-20-dimensionality-driven-lopc
+    - /publication/2026/2026-01-23-excitonic-photovoltaic-janus-mxenes
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-02-18-excitonic-effects-cro2
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-03-24-tunable-mechanical-optoelectronic-bc2n
+    - /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
+    - /publication/2026/2026-05-20-functionalized-2d-moenes
+    - /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
+    - /publication/2026/2026-08-13-chalcogenophene-graphyne-photovoltaic
+    - /publication/2026/2026-09-09-novel-inorganic-graphenylene-based-scandium-nitride
+    - /publication/2026/2026-10-01-mongeellipse-descriptor-interpretable-quantification-pore-architecture
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-10-26-first-principles-investigation-electronic-excitonic-optical
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-interpretable-morphostructural-descriptor-pore-architecture-segmented
+    - /publication/2026/2026-12-01-oil-composition-governs-formation-nanoarchitecture-lamp
+
+- name: "Diego Guedes-Sobrinho"
+  orcid: "https://orcid.org/0000-0002-3313-2822"
+  papers:
+    - /publication/2018-08-14-mose2-nanoflakes-phase-evolution
+    - /publication/2024-04-15-cspb-sn-alloy-thermodynamics
+    - /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2025-01-14-workflow-catalytic-modulation
+    - /publication/2025-01-31-vdw-perovskite-workflow
+    - /publication/2025-04-24-crs2-monolayer-analysis
+    - /publication/2025-05-03-graphene-single-atoms
+    - /publication/2025-05-18-ba2sni4-perovskite
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2025-10-08-mowse2-alloys-thermodynamics
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-02-18-excitonic-effects-cro2
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-10-27-machine-learned-probability-landscapes-reveal-charge
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "Celso R. C. Rêgo"
+  orcid: "https://orcid.org/0000-0003-1861-2438"
+  papers:
+    - /publication/2024-04-15-cspb-sn-alloy-thermodynamics
+    - /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2025-01-14-workflow-catalytic-modulation
+    - /publication/2025-01-31-vdw-perovskite-workflow
+    - /publication/2025-04-24-crs2-monolayer-analysis
+    - /publication/2025-05-03-graphene-single-atoms
+    - /publication/2025-05-18-ba2sni4-perovskite
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2025-10-08-mowse2-alloys-thermodynamics
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-02-18-excitonic-effects-cro2
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-10-27-machine-learned-probability-landscapes-reveal-charge
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "Maurício J. Piotrowski"
+  orcid: "https://orcid.org/0000-0003-3477-4437"
+  papers:
+    - /publication/2024-04-15-cspb-sn-alloy-thermodynamics
+    - /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2025-01-14-workflow-catalytic-modulation
+    - /publication/2025-01-31-vdw-perovskite-workflow
+    - /publication/2025-04-24-crs2-monolayer-analysis
+    - /publication/2025-05-03-graphene-single-atoms
+    - /publication/2025-05-18-ba2sni4-perovskite
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2025-10-08-mowse2-alloys-thermodynamics
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-02-18-excitonic-effects-cro2
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-10-27-machine-learned-probability-landscapes-reveal-charge
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "André L. de O. Batista"
+  papers:
+    - /publication/2026/2026-02-18-excitonic-effects-cro2
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-08-13-chalcogenophene-graphyne-photovoltaic
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "Bill D. Aparicio-Huacarpuma"
+  orcid: "https://orcid.org/0000-0001-5048-0696"
+  papers:
+    - /publication/2025-09-24-y2cti-janus-mxene
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2025-12-25-janus-xso-monolayers
+    - /publication/2026/2026-01-12-structural-effects-s-doped-graphyne
+    - /publication/2026/2026-01-23-excitonic-photovoltaic-janus-mxenes
+    - /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
+    - /publication/2026/2026-05-20-functionalized-2d-moenes
+
+- name: "Alysson M. A. Silva"
+  orcid: "https://orcid.org/0000-0001-6474-5691"
+  papers:
+    - /publication/2025-09-24-y2cti-janus-mxene
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2026-01-20-dimensionality-driven-lopc
+    - /publication/2026/2026-01-23-excitonic-photovoltaic-janus-mxenes
+    - /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
+    - /publication/2026/2026-08-13-chalcogenophene-graphyne-photovoltaic
+
+- name: "Rafael Besse"
+  orcid: "https://orcid.org/0000-0002-1387-1273"
+  papers:
+    - /publication/2018-08-14-mose2-nanoflakes-phase-evolution
+    - /publication/2019-04-10-tmd-stability-ab-initio
+    - /publication/2025-09-25-asnca3-antiperovskite-solar-cells
+    - /publication/2026-01-20-dimensionality-driven-lopc
+    - /publication/2026/2026-03-24-tunable-mechanical-optoelectronic-bc2n
+    - /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
+
+- name: "Danilo N. Silveira"
+  orcid: "https://orcid.org/0000-0001-6343-5560"
+  papers:
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2025-05-18-ba2sni4-perovskite
+    - /publication/2025-10-08-mowse2-alloys-thermodynamics
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+
+- name: "Emanuel J. A. dos Santos"
+  orcid: "https://orcid.org/0009-0005-2176-678X"
+  papers:
+    - /publication/2025-09-25-diamondiynes-lattices
+    - /publication/2026/2026-01-01-kagome-topology-noble-metal
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+
+- name: "Guilherme M. Sipahi"
+  orcid: "https://orcid.org/0000-0001-5563-9619"
+  papers:
+    - /publication/2016-06-30-kp-approach-inas-inp
+    - /publication/2016-09-01-kp-parameters-stability
+    - /publication/2018-02-09-g-factors-iii-v-semiconductors
+    - /publication/2018-08-14-mose2-nanoflakes-phase-evolution
+    - /publication/2019-04-10-tmd-stability-ab-initio
+
+- name: "Fernando P. Sabino"
+  papers:
+    - /publication/2016-09-01-kp-parameters-stability
+    - /publication/2018-02-09-g-factors-iii-v-semiconductors
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+
+- name: "Israel da Silva Oliveira"
+  orcid: "https://orcid.org/0000-0003-1449-5254"
+  papers:
+    - /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
+    - /publication/2026/2026-08-13-chalcogenophene-graphyne-photovoltaic
+    - /publication/2026/2026-10-01-mongeellipse-descriptor-interpretable-quantification-pore-architecture
+    - /publication/2026/2026-12-01-interpretable-morphostructural-descriptor-pore-architecture-segmented
+
+- name: "João Marcos T. Palheta"
+  orcid: "https://orcid.org/0009-0005-0967-0187"
+  papers:
+    - /publication/2026/2026-03-17-vacancies-adatoms-tibr2
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-10-06-first-principles-investigation-gas-molecule-adsorption
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "Juarez L. F. Da Silva"
+  orcid: "https://orcid.org/0000-0003-0645-8760"
+  papers:
+    - /publication/2016-09-01-kp-parameters-stability
+    - /publication/2018-02-09-g-factors-iii-v-semiconductors
+    - /publication/2018-08-14-mose2-nanoflakes-phase-evolution
+    - /publication/2019-04-10-tmd-stability-ab-initio
+
+- name: "Luis O. de Araujo"
+  papers:
+    - /publication/2024-04-15-cspb-sn-alloy-thermodynamics
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2025-01-31-vdw-perovskite-workflow
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+
+- name: "Raphael M. Tromer"
+  papers:
+    - /publication/2026/2026-03-24-tunable-mechanical-optoelectronic-bc2n
+    - /publication/2026/2026-10-01-mongeellipse-descriptor-interpretable-quantification-pore-architecture
+    - /publication/2026/2026-12-01-ab-initio-characterization-1t-cdbr2-monolayer
+    - /publication/2026/2026-12-01-interpretable-morphostructural-descriptor-pore-architecture-segmented
+
+- name: "Alexandre S. Santos"
+  orcid: "https://orcid.org/0000-0001-9929-0201"
+  papers:
+    - /publication/2025-04-24-crs2-monolayer-analysis
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+
+- name: "Celso A. do Nascimento Júnior"
+  orcid: "https://orcid.org/0000-0002-5457-1816"
+  papers:
+    - /publication/2025-04-24-crs2-monolayer-analysis
+    - /publication/2026/2026-01-30-stability-prediction-2h-moo2
+    - /publication/2026/2026-10-26-first-principles-investigation-electronic-excitonic-optical
+
+- name: "Douglas S. Galvão"
+  orcid: "https://orcid.org/0000-0003-0145-8358"
+  papers:
+    - /publication/2025-09-25-diamondiynes-lattices
+    - /publication/2026/2026-01-01-kagome-topology-noble-metal
+    - /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
+
+- name: "Efracio Mamani Flores"
+  papers:
+    - /publication/2025-05-03-graphene-single-atoms
+    - /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
+    - /publication/2026/2026-12-01-systematic-investigation-excitonic-effects-optical-anisotropy
+
+- name: "Gabriel R. da Silva"
+  papers:
+    - /publication/2025-01-14-workflow-catalytic-modulation
+    - /publication/2025-05-03-graphene-single-atoms
+    - /publication/2026/2026-10-27-machine-learned-probability-landscapes-reveal-charge
+
+- name: "José A. S. Laranjeira"
+  orcid: "https://orcid.org/0000-0002-8366-7227"
+  papers:
+    - /publication/2025-09-24-y2cti-janus-mxene
+    - /publication/2026/2026-01-01-kagome-topology-noble-metal
+    - /publication/2026/2026-09-09-novel-inorganic-graphenylene-based-scandium-nitride
+
+- name: "Marco A. A. Queiroz"
+  orcid: "https://orcid.org/0009-0006-7507-4794"
+  papers:
+    - /publication/2024-09-11-cs2zny2x2-perovskites
+    - /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
+    - /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
+
+- name: "Santosh K. Tiwari"
+  orcid: "https://orcid.org/0000-0003-1602-9345"
+  papers:
+    - /publication/2026/2026-05-20-functionalized-2d-moenes
+    - /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
+    - /publication/2026/2026-12-01-oil-composition-governs-formation-nanoarchitecture-lamp
+
+- name: "Wolfgang Wenzel"
+  orcid: "https://orcid.org/0000-0001-9487-4689"
+  papers:
+    - /publication/2024-04-15-cspb-sn-alloy-thermodynamics
+    - /publication/2025-01-31-vdw-perovskite-workflow
+    - /publication/2025-10-08-mowse2-alloys-thermodynamics

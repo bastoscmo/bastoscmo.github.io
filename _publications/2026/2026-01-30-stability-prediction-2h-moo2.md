@@ -7,7 +7,7 @@ permalink: /publication/2026/2026-01-30-stability-prediction-2h-moo2
 excerpt: 'An investigation of the structural, electronic, optical, and excitonic properties of the 2H-MoO2 monolayer for potential applications in optoelectronics.'
 date: 2026-01-30
 venue: 'ACS Omega'
-paperurl: 'https://doi.org/10.1021/acsomega5c10173'
+paperurl: 'https://doi.org/10.1021/acsomega.5c10173'
 citation: 'G. S. Costa, C. A. do Nascimento Júnior, A. S. Santos, M. J. Piotrowski, C. R. C. Rêgo, D. Guedes-Sobrinho, C. M. O. Bastos, L. A. Ribeiro Júnior, and A. C. Dias, "Stability Prediction of 2H-MoO2 Monolayer as a Platform for Photonic Devices: from Thermodynamics to the Excitonic Effects through First-Principles Calculations," <i>ACS Omega</i> <b>11</b>, 9711-9718 (2026).'
 ---
 

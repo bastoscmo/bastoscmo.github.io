@@ -7,6 +7,7 @@ permalink: /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
 excerpt: 'This study used several computational methods, including density functional theory, density functional tight binding, and molecular dynamics simulations, to explore the solar energy conversion capabilities of 30 different 2D carbon-based allotropes.'
 date: 2024-09-05
 venue: 'ACS Applied Energy Materials'
+paperurl: 'https://doi.org/10.1021/acsaem.4c01544'
 # slidesurl: 'http://academicpages.github.io/files/slides1.pdf'
 # paperurl: 'http://academicpages.github.io/files/paper1.pdf'
 # bibtexurl: 'http://academicpages.github.io/files/bibtex1.bib'

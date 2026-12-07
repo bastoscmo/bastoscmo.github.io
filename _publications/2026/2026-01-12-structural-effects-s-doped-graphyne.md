@@ -7,7 +7,7 @@ permalink: /publication/2026/2026-01-12-structural-effects-s-doped-graphyne
 excerpt: 'This work explores the structural, mechanical, electronic, and optoelectronic properties of sulfur-doped graphyne (S-GY) using first-principles calculations.'
 date: 2026-01-12
 venue: 'Physical Review B'
-paperurl: 'https://doi.org/10.1103/PhysRevB.113.035416'
+paperurl: 'https://doi.org/10.1103/7v3w-l1tz'
 citation: 'B. D. Aparicio-Huacarpuma, C. E. P. Villegas, G. M. C. Meira, C. M. O. Bastos, A. C. F. Seridonio, A. C. Dias, L. A. Ribeiro, Jr., and E. Marinho, Jr., "Structural effects on mechanical and optoelectronic properties of S-doped graphyne," <i>Phys. Rev. B</i> <b>113</b>, 035416 (2026).'
 ---
 

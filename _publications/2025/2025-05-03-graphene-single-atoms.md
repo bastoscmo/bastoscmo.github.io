@@ -7,6 +7,7 @@ permalink: /publication/2025-05-03-graphene-single-atoms
 excerpt: 'Recently, single-atom catalysts (SACs) based on transition metals (TMs) have been identified as highly active catalysts with excellent atomic efficiency, reduced consumption of expensive materials, well-defined active centers, and tunable activity and selectivity.'
 date: 2025-05-03
 venue: 'Scientific Reports'
+paperurl: 'https://doi.org/10.1038/s41598-025-00126-y'
 # slidesurl: 'http://academicpages.github.io/files/slides1.pdf'
 # paperurl: 'http://academicpages.github.io/files/paper1.pdf'
 # bibtexurl: 'http://academicpages.github.io/files/bibtex1.bib'

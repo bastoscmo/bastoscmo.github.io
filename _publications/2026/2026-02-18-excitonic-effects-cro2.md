@@ -7,7 +7,7 @@ permalink: /publication/2026/2026-02-18-excitonic-effects-cro2
 excerpt: 'This work presents a systematic investigation of the structural, electronic, excitonic, and optical properties of the CrO2 monolayer in the 2H phase.'
 date: 2026-02-18
 venue: 'Journal of Physics: Condensed Matter'
-paperurl: 'https://doi.org/10.1088/1361-648X/ac443a'
+paperurl: 'https://doi.org/10.1088/1361-648x/ae443a'
 citation: 'J. P. B. Ferreira, A. L. de Oliveira Batista, M. J. Piotrowski, C. R. C. Rêgo, D. Guedes-Sobrinho, M. de Aquino Campos, L. A. Cabral, L. A. Ribeiro Jr, A. C. Dias, and C. M. O. Bastos, "Excitonic effects and optical properties of CrO2 monolayer in 2H phases," <i>J. Phys.: Condens. Matter</i> <b>38</b>, 075501 (2026).'
 ---
 
