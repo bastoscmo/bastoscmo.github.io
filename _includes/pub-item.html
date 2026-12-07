@@ -10,15 +10,15 @@
       <p class="pub__authors">{{ authors }}</p>
       <p class="sr-only" id="cite-{{ pid }}">{{ p.citation | strip_html }}</p>
     {% endif %}
-    <div class="pub__venue">{{ p.venue }}{% if p.citations and p.citations > 0 %}<span class="pub__cites" title="Citations on Google Scholar"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> Cited by {{ p.citations }}</span>{% endif %}</div>
+    <div class="pub__venue">{{ p.venue }}{% if p.citations and p.citations > 0 %}<span class="pub__cites" title="Google Scholar"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> {% include t.html en="Cited by" pt="Citado por" %} {{ p.citations }}</span>{% endif %}</div>
     {% unless include.compact %}
     <div class="pub__actions">
-      {% if p.paperurl %}<a class="btn btn--ghost btn--sm" href="{{ p.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if p.paperurl contains 'doi.org' %}DOI{% else %}Paper{% endif %}</a>{% endif %}
-      {% if p.excerpt %}<button class="btn btn--ghost btn--sm" type="button" data-toggle="abs-{{ pid }}" aria-expanded="false"><i class="fa-solid fa-align-left"></i> Summary</button>{% endif %}
-      {% if p.citation %}<button class="btn btn--ghost btn--sm" type="button" data-copy="cite-{{ pid }}"><i class="fa-solid fa-copy"></i> Cite</button>{% endif %}
+      {% if p.paperurl %}<a class="btn btn--ghost btn--sm" href="{{ p.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if p.paperurl contains 'doi.org' %}DOI{% else %}{% include t.html en="Paper" pt="Artigo" %}{% endif %}</a>{% endif %}
+      {% if p.excerpt %}<button class="btn btn--ghost btn--sm" type="button" data-toggle="abs-{{ pid }}" aria-expanded="false"><i class="fa-solid fa-align-left"></i> {% include t.html en="Summary" pt="Resumo" %}</button>{% endif %}
+      {% if p.citation %}<button class="btn btn--ghost btn--sm" type="button" data-copy="cite-{{ pid }}"><i class="fa-solid fa-copy"></i> {% include t.html en="Cite" pt="Citar" %}</button>{% endif %}
       {% if p.slidesurl %}<a class="btn btn--ghost btn--sm" href="{{ p.slidesurl }}"><i class="fa-solid fa-person-chalkboard"></i> Slides</a>{% endif %}
       {% if p.bibtexurl %}<a class="btn btn--ghost btn--sm" href="{{ p.bibtexurl }}"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif %}
-      <a class="btn btn--ghost btn--sm" href="{{ base_path }}{{ p.url }}"><i class="fa-solid fa-circle-info"></i> Details</a>
+      <a class="btn btn--ghost btn--sm" href="{{ base_path }}{{ p.url }}"><i class="fa-solid fa-circle-info"></i> {% include t.html en="Details" pt="Detalhes" %}</a>
     </div>
     {% if p.excerpt %}<div class="pub__abstract" id="abs-{{ pid }}" hidden>{{ p.excerpt | markdownify | strip_html }}</div>{% endif %}
     {% endunless %}

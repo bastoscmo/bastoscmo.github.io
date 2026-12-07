@@ -1,6 +1,7 @@
 # Google Scholar metrics — update by hand (or ask Claude) from
 # https://scholar.google.com/citations?user=nkyVKy4AAAAJ
 updated: "December 2026"
+updated_pt: "dezembro de 2026"
 citations: 559
 citations_recent: 437   # since 2021
 h_index: 10

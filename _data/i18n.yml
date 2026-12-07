@@ -1,0 +1,15 @@
+# Portuguese month names used by _includes/date.html
+months: [janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+months_short: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+
+# Portuguese labels for talk/teaching `type` values
+talk_types:
+  "Talk": "Palestra"
+  "Conference Presentation": "Apresentação em congresso"
+  "Poster Presentation": "Pôster"
+  "Contributed Talk": "Apresentação oral"
+  "Invited Colloquium": "Colóquio convidado"
+  "Invited Talk": "Palestra convidada"
+  "Seminar": "Seminário"
+  "Course": "Curso"
+  "Workshop": "Minicurso"

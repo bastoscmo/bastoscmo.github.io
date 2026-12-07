@@ -2,8 +2,10 @@
 layout: archive
 permalink: /year-archive/
 title: "Blog"
+title_pt: "Blog"
 wide: true
 lead: "Notes and tutorials on physics, methods and computation."
+lead_pt: "Notas e tutoriais sobre física, métodos e computação."
 redirect_from:
   - /wordpress/blog-posts/
 ---
@@ -17,4 +19,4 @@ redirect_from:
   </div>
 </section>
 {% endfor %}
-{% if site.posts.size == 0 %}<p class="empty-state">No posts yet.</p>{% endif %}
+{% if site.posts.size == 0 %}<p class="empty-state">{% include t.html en="No posts yet." pt="Nenhum post ainda." %}</p>{% endif %}

@@ -6,8 +6,8 @@
 {% else %}
 <article class="card card--link">
   <div class="card__meta">
-    {% if post.type %}<span class="badge">{{ post.type }}</span>{% endif %}
-    {% if post.date %}<span>{{ post.date | date: "%B %-d, %Y" }}</span>{% endif %}
+    {% if post.type %}{% assign _typt = site.data.i18n.talk_types[post.type] | default: post.type %}<span class="badge">{% include t.html en=post.type pt=_typt %}</span>{% endif %}
+    {% if post.date %}<span>{% include date.html d=post.date fmt="full" %}</span>{% endif %}
     {% if post.venue %}<span>· {{ post.venue }}</span>{% endif %}
   </div>
   <h3><a class="stretched" href="{% if post.link %}{{ post.link }}{% else %}{{ base_path }}{{ post.url }}{% endif %}" style="color:inherit">{{ post.title }}</a></h3>

@@ -1,0 +1,3 @@
+{%- comment -%}Bilingual text. Usage: {% include t.html en="Text" pt="Texto" %}. Falls back to English when pt is empty.{%- endcomment -%}
+{%- assign _en = include.en -%}{%- assign _pt = include.pt | default: include.en -%}
+{%- if _en == _pt -%}{{ _en }}{%- else -%}<span class="l-en">{{ _en }}</span><span class="l-pt">{{ _pt }}</span>{%- endif -%}

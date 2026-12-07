@@ -1,0 +1,7 @@
+{%- comment -%}Bilingual date. fmt: "my" (month year), "full" (day month year), "mon" (short month).{%- endcomment -%}
+{%- assign _m = include.d | date: "%-m" | plus: 0 | minus: 1 -%}
+{%- assign _y = include.d | date: "%Y" -%}{%- assign _day = include.d | date: "%-d" -%}
+{%- if include.fmt == "mon" -%}<span class="l-en">{{ include.d | date: "%b" }}</span><span class="l-pt">{{ site.data.i18n.months_short[_m] }}</span>
+{%- elsif include.fmt == "full" -%}<span class="l-en">{{ include.d | date: "%B %-d, %Y" }}</span><span class="l-pt">{{ _day }} de {{ site.data.i18n.months[_m] }} de {{ _y }}</span>
+{%- else -%}<span class="l-en">{{ include.d | date: "%B %Y" }}</span><span class="l-pt">{{ site.data.i18n.months[_m] | capitalize }} de {{ _y }}</span>
+{%- endif -%}

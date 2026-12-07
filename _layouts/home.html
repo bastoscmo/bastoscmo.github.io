@@ -11,26 +11,26 @@ layout: default
 <section class="hero">
   <div class="container hero__grid">
     <div>
-      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ page.hero.kicker }}</p>
-      <h1>{{ page.hero.headline }}</h1>
-      <p class="hero__lead">{{ page.hero.lead }}</p>
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{% include t.html en=page.hero.kicker pt=page.hero.kicker_pt %}</p>
+      <h1>{% include t.html en=page.hero.headline pt=page.hero.headline_pt %}</h1>
+      <p class="hero__lead">{% include t.html en=page.hero.lead pt=page.hero.lead_pt %}</p>
       {% if page.hero.affiliations %}
       <ul class="affiliations">
         {% for a in page.hero.affiliations %}
-        <li><span class="affiliations__icon"><i class="fa-solid fa-{{ a.icon | default: 'building-columns' }}" aria-hidden="true"></i></span><span><strong>{{ a.role }}</strong><br>{{ a.place }}</span></li>
+        <li><span class="affiliations__icon"><i class="fa-solid fa-{{ a.icon | default: 'building-columns' }}" aria-hidden="true"></i></span><span><strong>{% include t.html en=a.role pt=a.role_pt %}</strong><br>{% include t.html en=a.place pt=a.place_pt %}</span></li>
         {% endfor %}
       </ul>
       {% endif %}
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ base_path }}/publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Publications</a>
+        <a class="btn btn--primary" href="{{ base_path }}/publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {% include t.html en="Publications" pt="Publicações" %}</a>
         <a class="btn btn--ghost" href="{{ base_path }}/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV</a>
-        <a class="btn btn--ghost" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in touch</a>
+        <a class="btn btn--ghost" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% include t.html en="Get in touch" pt="Contato" %}</a>
       </div>
       <div class="hero__social">{% include social-links.html labels=true %}</div>
     </div>
     <div class="hero__photo">
       <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="300" height="300">
-      <div class="hero__card"><strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> University of Brasília</strong><span>Brasília-DF, Brazil</span></div>
+      <div class="hero__card"><strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> {% include t.html en="University of Brasília" pt="Universidade de Brasília" %}</strong><span>{% include t.html en="Brasília-DF, Brazil" pt="Brasília-DF, Brasil" %}</span></div>
     </div>
   </div>
 </section>
@@ -38,12 +38,12 @@ layout: default
 <!-- Stats -->
 <div class="container">
   <div class="stats">
-    <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">Peer-reviewed articles</div></div>
-    <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">Citations</div></div>
-    <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">h-index</div></div>
-    <div class="stat"><div class="stat__num">{{ site.data.covers.size }}</div><div class="stat__label">Journal covers</div></div>
+    <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">{% include t.html en="Peer-reviewed articles" pt="Artigos publicados" %}</div></div>
+    <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">{% include t.html en="Citations" pt="Citações" %}</div></div>
+    <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">{% include t.html en="h-index" pt="Índice h" %}</div></div>
+    <div class="stat"><div class="stat__num">{{ site.data.covers.size }}</div><div class="stat__label">{% include t.html en="Journal covers" pt="Capas de revista" %}</div></div>
   </div>
-  <p class="stats__note">Citation metrics from <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {{ site.data.scholar.updated }}.</p>
+  <p class="stats__note">{% include t.html en="Citation metrics from" pt="Métricas de citação do" %} <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {% include t.html en=site.data.scholar.updated pt=site.data.scholar.updated_pt %}.</p>
 </div>
 
 <!-- Research -->
@@ -51,17 +51,17 @@ layout: default
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="section__eyebrow">Research</p>
-        <h2 class="section__title">What I work on</h2>
-        <p class="section__sub">{{ page.research_intro }}</p>
+        <p class="section__eyebrow">{% include t.html en="Research" pt="Pesquisa" %}</p>
+        <h2 class="section__title">{% include t.html en="What I work on" pt="No que eu trabalho" %}</h2>
+        <p class="section__sub">{% include t.html en=page.research_intro pt=page.research_intro_pt %}</p>
       </div>
     </div>
     <div class="grid grid--4">
       {% for r in page.research %}
       <div class="card">
         <div class="card__icon"><i class="fa-solid fa-{{ r.icon }}" aria-hidden="true"></i></div>
-        <h3>{{ r.title }}</h3>
-        <p>{{ r.text }}</p>
+        <h3>{% include t.html en=r.title pt=r.title_pt %}</h3>
+        <p>{% include t.html en=r.text pt=r.text_pt %}</p>
       </div>
       {% endfor %}
     </div>
@@ -73,10 +73,10 @@ layout: default
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="section__eyebrow">Latest work</p>
-        <h2 class="section__title">Recent publications</h2>
+        <p class="section__eyebrow">{% include t.html en="Latest work" pt="Trabalhos recentes" %}</p>
+        <h2 class="section__title">{% include t.html en="Recent publications" pt="Publicações recentes" %}</h2>
       </div>
-      <a class="link-arrow" href="{{ base_path }}/publications/">All {{ pubs.size }} publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="link-arrow" href="{{ base_path }}/publications/">{% capture _a %}All {{ pubs.size }} publications{% endcapture %}{% capture _b %}Todas as {{ pubs.size }} publicações{% endcapture %}{% include t.html en=_a pt=_b %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="pub-list">
       {% for p in pubs limit: 4 %}{% include pub-item.html pub=p %}{% endfor %}
@@ -90,9 +90,9 @@ layout: default
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="section__eyebrow">Highlights</p>
-        <h2 class="section__title">Featured journal covers</h2>
-        <p class="section__sub">Work selected for the cover of the journal issue.</p>
+        <p class="section__eyebrow">{% include t.html en="Highlights" pt="Destaques" %}</p>
+        <h2 class="section__title">{% include t.html en="Featured journal covers" pt="Capas de revista" %}</h2>
+        <p class="section__sub">{% include t.html en="Work selected for the cover of the journal issue." pt="Trabalhos escolhidos para a capa da edição da revista." %}</p>
       </div>
     </div>
     <div class="covers">
@@ -100,7 +100,7 @@ layout: default
       <a class="cover" href="{{ c.url }}">
         <div class="cover__img"><img src="{{ base_path }}{{ c.image }}" alt="Cover of {{ c.journal }}, {{ c.date }}" loading="lazy"></div>
         <div class="cover__journal">{{ c.journal }}</div>
-        <div class="cover__date">{{ c.date }}</div>
+        <div class="cover__date">{% include t.html en=c.date pt=c.date_pt %}</div>
       </a>
       {% endfor %}
     </div>
@@ -113,19 +113,19 @@ layout: default
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="section__eyebrow">Open science</p>
-        <h2 class="section__title">Software &amp; teaching</h2>
-        <p class="section__sub">Tools I build for the materials-simulation community, and the courses I teach with them.</p>
+        <p class="section__eyebrow">{% include t.html en="Open science" pt="Ciência aberta" %}</p>
+        <h2 class="section__title">{% include t.html en="Software &amp; teaching" pt="Software e ensino" %}</h2>
+        <p class="section__sub">{% include t.html en="Tools I build for the materials-simulation community, and the courses I teach with them." pt="Ferramentas que desenvolvo para a comunidade de simulação de materiais e os cursos que ministro com elas." %}</p>
       </div>
-      <a class="link-arrow" href="{{ base_path }}/development/">All projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="link-arrow" href="{{ base_path }}/development/">{% include t.html en="All projects" pt="Todos os projetos" %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="grid grid--4">
       {% for s in page.software %}
       <div class="card card--link">
         <div class="card__icon"><i class="fa-solid fa-{{ s.icon }}" aria-hidden="true"></i></div>
-        <div class="card__meta"><span class="badge{% if s.status != 'Active' %} badge--muted{% endif %}">{{ s.status }}</span></div>
+        <div class="card__meta"><span class="badge{% if s.status != 'Active' %} badge--muted{% endif %}">{% include t.html en=s.status pt=s.status_pt %}</span></div>
         <h3><a class="stretched" href="{{ base_path }}{{ s.url }}" style="color:inherit">{{ s.name }}</a></h3>
-        <p>{{ s.text }}</p>
+        <p>{% include t.html en=s.text pt=s.text_pt %}</p>
       </div>
       {% endfor %}
     </div>
@@ -138,10 +138,10 @@ layout: default
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="section__eyebrow">On the road</p>
-        <h2 class="section__title">Recent talks</h2>
+        <p class="section__eyebrow">{% include t.html en="On the road" pt="Eventos" %}</p>
+        <h2 class="section__title">{% include t.html en="Recent talks" pt="Palestras recentes" %}</h2>
       </div>
-      <a class="link-arrow" href="{{ base_path }}/talks/">All talks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="link-arrow" href="{{ base_path }}/talks/">{% include t.html en="All talks" pt="Todas as palestras" %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="grid grid--3">
       {% for t in talks limit: 3 %}{% include talk-item.html talk=t %}{% endfor %}
@@ -154,18 +154,19 @@ layout: default
 <section class="section section--alt" id="about">
   <div class="container about">
     <div class="about__text">
-      <p class="section__eyebrow">About</p>
+      <p class="section__eyebrow">{% include t.html en="About" pt="Sobre" %}</p>
       <h2 class="section__title" style="margin-bottom:20px">{{ site.author.name }}</h2>
-      {{ content }}
+      <div class="l-en">{{ content }}</div>
+      <div class="l-pt">{{ page.bio_pt | markdownify }}</div>
     </div>
     <div>
-      <p class="section__eyebrow">Career</p>
+      <p class="section__eyebrow">{% include t.html en="Career" pt="Trajetória" %}</p>
       <ul class="timeline">
         {% for e in page.timeline %}
         <li>
-          <div class="timeline__when">{{ e.when }}</div>
-          <div class="timeline__what">{{ e.what }}</div>
-          <div class="timeline__where">{{ e.where }}</div>
+          <div class="timeline__when">{% include t.html en=e.when pt=e.when_pt %}</div>
+          <div class="timeline__what">{% include t.html en=e.what pt=e.what_pt %}</div>
+          <div class="timeline__where">{% include t.html en=e.where pt=e.where_pt %}</div>
         </li>
         {% endfor %}
       </ul>
@@ -178,8 +179,8 @@ layout: default
   <div class="container">
     <div class="cta">
       <div>
-        <h2>Let's collaborate</h2>
-        <p>Open to collaborations, student projects and research opportunities in computational materials science.</p>
+        <h2>{% include t.html en="Let's collaborate" pt="Vamos colaborar" %}</h2>
+        <p>{% include t.html en="Open to collaborations, student projects and research opportunities in computational materials science." pt="Aberto a colaborações, projetos com estudantes e oportunidades de pesquisa em ciência de materiais computacional." %}</p>
       </div>
       <a class="btn btn--primary" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ site.author.email }}</a>
     </div>

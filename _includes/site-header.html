@@ -1,5 +1,5 @@
 {% include base_path %}
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#content">{% include t.html en="Skip to content" pt="Pular para o conteúdo" %}</a>
 <header class="site-header" id="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="{{ base_path }}/" aria-label="{{ site.author.short_name | default: site.title }} — home">
@@ -17,11 +17,14 @@
           {% if section == '/publications/' and page.collection == 'publications' %}{% assign current = true %}{% endif %}
           {% if section == '/talks/' and page.collection == 'talks' %}{% assign current = true %}{% endif %}
           {% if section == '/teaching/' and page.collection == 'teaching' %}{% assign current = true %}{% endif %}
-          <li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          <li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{% include t.html en=link.title pt=link.title_pt %}</a></li>
         {% endfor %}
       </ul>
     </nav>
     <div class="header-actions">
+      <button class="icon-btn lang-toggle" id="lang-toggle" type="button" aria-label="Mudar para português / Switch to English" title="Português / English">
+        <span class="l-en">PT</span><span class="l-pt">EN</span>
+      </button>
       <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <i class="fa-solid fa-sun" aria-hidden="true"></i><i class="fa-solid fa-moon" aria-hidden="true"></i>
       </button>

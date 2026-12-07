@@ -1,5 +1,30 @@
 <script>
 (function () {
+  /* Language: English by default, Portuguese on request (saved in localStorage) */
+  window.siteLang = function () { return document.documentElement.getAttribute('data-lang') === 'pt' ? 'pt' : 'en'; };
+  window.T = function (en, pt) { return window.siteLang() === 'pt' ? pt : en; };
+  function applyLangAttrs() {
+    var pt = window.siteLang() === 'pt';
+    document.querySelectorAll('[data-ph-pt]').forEach(function (el) {
+      if (!el.dataset.phEn) el.dataset.phEn = el.getAttribute('placeholder') || '';
+      el.setAttribute('placeholder', pt ? el.dataset.phPt : el.dataset.phEn);
+    });
+    document.querySelectorAll('option[data-pt]').forEach(function (el) {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = pt ? el.dataset.pt : el.dataset.en;
+    });
+  }
+  applyLangAttrs();
+  var langBtn = document.getElementById('lang-toggle');
+  if (langBtn) langBtn.addEventListener('click', function () {
+    var next = window.siteLang() === 'pt' ? 'en' : 'pt';
+    if (next === 'pt') { root.setAttribute('data-lang', 'pt'); root.setAttribute('lang', 'pt-BR'); }
+    else { root.removeAttribute('data-lang'); root.setAttribute('lang', 'en'); }
+    try { localStorage.setItem('lang', next); } catch (e) {}
+    applyLangAttrs();
+    document.dispatchEvent(new CustomEvent('langchange'));
+  });
+
   /* Theme toggle */
   var root = document.documentElement;
   var toggle = document.getElementById('theme-toggle');
@@ -38,7 +63,7 @@
       var src = document.getElementById(btn.getAttribute('data-copy'));
       if (!src || !navigator.clipboard) return;
       navigator.clipboard.writeText(src.textContent.replace(/\s+/g, ' ').trim()).then(function () {
-        var old = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Copied';
+        var old = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> ' + window.T('Copied', 'Copiado');
         setTimeout(function () { btn.innerHTML = old; }, 1600);
       });
     });

@@ -1,9 +1,11 @@
 ---
 layout: archive
 title: "Collaborators"
+title_pt: "Colaboradores"
 permalink: /collaborators/
 wide: true
 lead: "Co-authors with whom I have published four or more peer-reviewed articles in the last three years."
+lead_pt: "Coautores com quem publiquei quatro ou mais artigos revisados por pares nos últimos três anos."
 ---
 {% include base_path %}
 {% assign people = site.data.collaborators %}
@@ -14,8 +16,8 @@ lead: "Co-authors with whom I have published four or more peer-reviewed articles
 <div class="toolbar" style="position:static;border:0;padding-top:0">
   <label class="search">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-    <span class="sr-only">Search collaborators</span>
-    <input type="search" id="collab-search" placeholder="Search collaborators by name…" autocomplete="off">
+    <span class="sr-only">{% include t.html en="Search collaborators" pt="Buscar colaboradores" %}</span>
+    <input type="search" id="collab-search" placeholder="Search collaborators by name…" data-ph-pt="Buscar colaboradores pelo nome…" autocomplete="off">
   </label>
 </div>
 
@@ -41,14 +43,14 @@ lead: "Co-authors with whom I have published four or more peer-reviewed articles
         <div>
           <h3>{{ c.name }}</h3>
           <div class="collab__meta">
-            <span class="badge" title="Joint articles {{ since }}–{{ this_year }}">{{ recent }} since {{ since }}</span>
-            <span>{{ joint.size }} in total · {% if first_year == last_year %}{{ first_year }}{% else %}{{ first_year }}–{{ last_year }}{% endif %}</span>
+            <span class="badge" title="{{ since }}–{{ this_year }}">{% capture _a %}{{ recent }} since {{ since }}{% endcapture %}{% capture _b %}{{ recent }} desde {{ since }}{% endcapture %}{% include t.html en=_a pt=_b %}</span>
+            <span>{% capture _a %}{{ joint.size }} in total{% endcapture %}{% capture _b %}{{ joint.size }} no total{% endcapture %}{% include t.html en=_a pt=_b %} · {% if first_year == last_year %}{{ first_year }}{% else %}{{ first_year }}–{{ last_year }}{% endif %}</span>
           </div>
         </div>
       </div>
       {% if c.orcid %}<a class="collab__orcid" href="{{ c.orcid }}"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>{% endif %}
       <details class="collab__papers">
-        <summary>Show joint articles</summary>
+        <summary>{% include t.html en="Show joint articles" pt="Ver artigos em conjunto" %}</summary>
         <ul>
           {% for p in joint %}<li><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a> <span>{{ p.venue }}, {{ p.date | date: "%Y" }}</span></li>{% endfor %}
         </ul>
@@ -56,8 +58,8 @@ lead: "Co-authors with whom I have published four or more peer-reviewed articles
     </article>
   {% endfor %}
 </div>
-<p class="stats__note" style="text-align:left;margin-top:24px">Counts joint peer-reviewed articles published {{ since }}–{{ this_year }}; the window moves automatically each year.</p>
-<p class="empty-state" id="collab-empty" hidden>No collaborators match your search.</p>
+<p class="stats__note" style="text-align:left;margin-top:24px">{% capture _a %}Counts joint peer-reviewed articles published {{ since }}–{{ this_year }}; the window moves automatically each year.{% endcapture %}{% capture _b %}Considera os artigos em conjunto publicados entre {{ since }} e {{ this_year }}; o período avança automaticamente a cada ano.{% endcapture %}{% include t.html en=_a pt=_b %}</p>
+<p class="empty-state" id="collab-empty" hidden>{% include t.html en="No collaborators match your search." pt="Nenhum colaborador corresponde à busca." %}</p>
 
 <script>
 (function () {

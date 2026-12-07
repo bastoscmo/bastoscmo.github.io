@@ -7,29 +7,29 @@ layout: default
 
 <div class="container {% unless wide %}{% unless page.toc %}container--prose{% endunless %}{% endunless %}">
   <header class="page-head">
-    {% if c == 'publications' %}<nav class="breadcrumb"><a href="{{ base_path }}/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a></nav>
-    {% elsif c == 'talks' %}<nav class="breadcrumb"><a href="{{ base_path }}/talks/"><i class="fa-solid fa-arrow-left"></i> All talks</a></nav>
-    {% elsif c == 'teaching' %}<nav class="breadcrumb"><a href="{{ base_path }}/teaching/"><i class="fa-solid fa-arrow-left"></i> Teaching</a></nav>
-    {% elsif c == 'posts' %}<nav class="breadcrumb"><a href="{{ base_path }}/year-archive/"><i class="fa-solid fa-arrow-left"></i> All posts</a></nav>
+    {% if c == 'publications' %}<nav class="breadcrumb"><a href="{{ base_path }}/publications/"><i class="fa-solid fa-arrow-left"></i> {% include t.html en="All publications" pt="Todas as publicações" %}</a></nav>
+    {% elsif c == 'talks' %}<nav class="breadcrumb"><a href="{{ base_path }}/talks/"><i class="fa-solid fa-arrow-left"></i> {% include t.html en="All talks" pt="Todas as palestras" %}</a></nav>
+    {% elsif c == 'teaching' %}<nav class="breadcrumb"><a href="{{ base_path }}/teaching/"><i class="fa-solid fa-arrow-left"></i> {% include t.html en="Teaching" pt="Ensino" %}</a></nav>
+    {% elsif c == 'posts' %}<nav class="breadcrumb"><a href="{{ base_path }}/year-archive/"><i class="fa-solid fa-arrow-left"></i> {% include t.html en="All posts" pt="Todos os posts" %}</a></nav>
     {% elsif page.url contains '/development/' and page.url != '/development/' %}<nav class="breadcrumb"><a href="{{ base_path }}/development/"><i class="fa-solid fa-arrow-left"></i> Software</a></nav>
     {% endif %}
 
-    {% if c == 'publications' %}<p class="page-head__eyebrow">Journal article</p>
-    {% elsif c == 'talks' %}<p class="page-head__eyebrow">{{ page.type | default: 'Talk' }}</p>
-    {% elsif c == 'teaching' %}<p class="page-head__eyebrow">{{ page.type | default: 'Teaching' }}</p>
+    {% if c == 'publications' %}<p class="page-head__eyebrow">{% include t.html en="Journal article" pt="Artigo científico" %}</p>
+    {% elsif c == 'talks' %}{% assign _ty = page.type | default: 'Talk' %}<p class="page-head__eyebrow">{% assign _typt = site.data.i18n.talk_types[_ty] | default: _ty %}{% include t.html en=_ty pt=_typt %}</p>
+    {% elsif c == 'teaching' %}{% assign _ty = page.type | default: 'Teaching' %}<p class="page-head__eyebrow">{% assign _typt = site.data.i18n.talk_types[_ty] | default: _ty %}{% include t.html en=_ty pt=_typt %}</p>
     {% elsif c == 'posts' %}<p class="page-head__eyebrow">Blog</p>
-    {% elsif page.eyebrow %}<p class="page-head__eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    {% elsif page.eyebrow %}<p class="page-head__eyebrow">{% include t.html en=page.eyebrow pt=page.eyebrow_pt %}</p>{% endif %}
 
-    {% if page.title %}<h1>{{ page.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>{% endif %}
-    {% if page.lead %}<p class="page-head__lead">{{ page.lead }}</p>{% endif %}
+    {% if page.title %}{% assign _tt = page.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}<h1>{% include t.html en=_tt pt=page.title_pt %}</h1>{% endif %}
+    {% if page.lead %}<p class="page-head__lead">{% include t.html en=page.lead pt=page.lead_pt %}</p>{% endif %}
 
     {% if c == 'publications' or c == 'talks' or c == 'teaching' or c == 'posts' %}
     <div class="page-head__meta">
-      {% if page.date %}<span><i class="fa-solid fa-calendar" aria-hidden="true"></i>{% if c == 'publications' %}{{ page.date | date: "%B %Y" }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</span>{% endif %}
+      {% if page.date %}<span><i class="fa-solid fa-calendar" aria-hidden="true"></i>{% if c == 'publications' %}{% include date.html d=page.date fmt="my" %}{% else %}{% include date.html d=page.date fmt="full" %}{% endif %}</span>{% endif %}
       {% if page.venue %}<span><i class="fa-solid fa-{% if c == 'publications' %}book-open{% else %}building-columns{% endif %}" aria-hidden="true"></i>{{ page.venue }}</span>{% endif %}
-      {% if c == 'publications' and page.citations and page.citations > 0 %}<span><i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cited by {{ page.citations }} (Google Scholar)</span>{% endif %}
+      {% if c == 'publications' and page.citations and page.citations > 0 %}<span><i class="fa-solid fa-quote-right" aria-hidden="true"></i>{% include t.html en="Cited by" pt="Citado por" %} {{ page.citations }} (Google Scholar)</span>{% endif %}
       {% if page.location %}<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ page.location }}</span>{% endif %}
-      {% if c == 'posts' and page.read_time %}<span><i class="fa-solid fa-clock" aria-hidden="true"></i>{% include read-time.html %}</span>{% endif %}
+      {% if c == 'posts' and page.read_time %}<span><i class="fa-solid fa-clock" aria-hidden="true"></i>{% assign _w = page.content | strip_html | number_of_words %}{% assign _min = _w | divided_by: site.words_per_minute | at_least: 1 %}{% capture _rt_en %}{{ _min }} min read{% endcapture %}{% capture _rt_pt %}{{ _min }} min de leitura{% endcapture %}{% include t.html en=_rt_en pt=_rt_pt %}</span>{% endif %}
     </div>
     {% endif %}
   </header>
@@ -39,14 +39,14 @@ layout: default
       {% if c == 'publications' %}
         <div class="callout">
           {% if page.citation %}
-            <div class="callout__label">Cite as</div>
+            <div class="callout__label">{% include t.html en="Cite as" pt="Como citar" %}</div>
             <p class="pub__authors" id="cite-text">{{ page.citation }}</p>
           {% endif %}
           <div class="pub__actions">
-            {% if page.paperurl %}<a class="btn btn--primary btn--sm" href="{{ page.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if page.paperurl contains 'doi.org' %}Read on publisher (DOI){% else %}Read paper{% endif %}</a>{% endif %}
+            {% if page.paperurl %}<a class="btn btn--primary btn--sm" href="{{ page.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if page.paperurl contains 'doi.org' %}{% include t.html en="Read on publisher (DOI)" pt="Ler na editora (DOI)" %}{% else %}{% include t.html en="Read paper" pt="Ler artigo" %}{% endif %}</a>{% endif %}
             {% if page.slidesurl %}<a class="btn btn--ghost btn--sm" href="{{ page.slidesurl }}"><i class="fa-solid fa-person-chalkboard"></i> Slides</a>{% endif %}
             {% if page.bibtexurl %}<a class="btn btn--ghost btn--sm" href="{{ page.bibtexurl }}"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif %}
-            {% if page.citation %}<button class="btn btn--ghost btn--sm" type="button" data-copy="cite-text"><i class="fa-solid fa-copy"></i> Copy citation</button>{% endif %}
+            {% if page.citation %}<button class="btn btn--ghost btn--sm" type="button" data-copy="cite-text"><i class="fa-solid fa-copy"></i> {% include t.html en="Copy citation" pt="Copiar citação" %}</button>{% endif %}
           </div>
         </div>
       {% endif %}
@@ -55,7 +55,7 @@ layout: default
         {{ content }}
       </div>
 
-      {% if page.link %}<p><a href="{{ page.link }}" class="btn btn--primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Direct link</a></p>{% endif %}
+      {% if page.link %}<p><a href="{{ page.link }}" class="btn btn--primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% include t.html en="Direct link" pt="Link direto" %}</a></p>{% endif %}
       {% if c == 'talks' and page.slidesurl %}<p><a href="{{ page.slidesurl }}" class="btn btn--primary"><i class="fa-solid fa-person-chalkboard"></i> Slides</a></p>{% endif %}
 
       {% if c == 'posts' or c == 'publications' or c == 'talks' %}
@@ -64,7 +64,7 @@ layout: default
     </article>
     {% if page.toc %}
       <aside class="toc" aria-label="On this page">
-        <div class="toc__title">{{ page.toc_label | default: 'On this page' }}</div>
+        <div class="toc__title">{% include t.html en="On this page" pt="Nesta página" %}</div>
         <nav id="toc-nav"></nav>
       </aside>
       <script>

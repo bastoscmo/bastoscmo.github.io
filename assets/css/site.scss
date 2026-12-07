@@ -102,6 +102,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
 [hidden] { display: none !important; }
 
+/* Language switching: English by default, Portuguese when html[data-lang="pt"] */
+html[data-lang="pt"] .l-en { display: none !important; }
+html:not([data-lang="pt"]) .l-pt { display: none !important; }
+.lang-toggle { width: auto; padding: 0 12px; font-weight: 700; font-size: .82rem; letter-spacing: .04em; font-family: inherit; }
+
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
 
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 100; border-radius: 0 0 8px 0; }
@@ -243,7 +248,7 @@ html[data-theme="dark"] .btn--primary { color: #0d1117; }
   border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); font-size: .82rem; line-height: 1.35; max-width: 230px;
 }
 .hero__card strong { display: block; font-size: .88rem; }
-.hero__card span { color: var(--text-3); }
+.hero__card > span { color: var(--text-3); }
 
 .social-btn {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px;

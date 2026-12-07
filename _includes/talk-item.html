@@ -2,12 +2,12 @@
 {% assign t = include.talk %}
 <article class="card card--link event">
   <div class="event__date" aria-hidden="true">
-    <div class="event__month">{{ t.date | date: '%b' }}</div>
+    <div class="event__month">{% include date.html d=t.date fmt="mon" %}</div>
     <div class="event__day">{{ t.date | date: '%-d' }}</div>
     <div class="event__year">{{ t.date | date: '%Y' }}</div>
   </div>
   <div>
-    <span class="badge{% if t.type contains 'Invited' %} badge--warm{% elsif t.type contains 'Poster' %} badge--muted{% endif %}">{{ t.type | default: 'Talk' }}</span>
+    <span class="badge{% if t.type contains 'Invited' %} badge--warm{% elsif t.type contains 'Poster' %} badge--muted{% endif %}">{% assign _ty = t.type | default: 'Talk' %}{% assign _typt = site.data.i18n.talk_types[_ty] | default: _ty %}{% include t.html en=_ty pt=_typt %}</span>
     <h3><a class="stretched" href="{{ base_path }}{{ t.url }}" style="color:inherit">{{ t.title }}</a></h3>
     <div class="event__where">
       {% if t.venue %}<span><i class="fa-solid fa-building-columns" aria-hidden="true"></i>{{ t.venue }}</span>{% endif %}

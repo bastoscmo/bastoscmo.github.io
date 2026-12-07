@@ -1,31 +1,33 @@
 ---
 layout: archive
 title: "Publications"
+title_pt: "Publicações"
 permalink: /publications/
 wide: true
 lead: "Peer-reviewed articles on first-principles modelling of materials. Search by title, co-author, journal or year."
+lead_pt: "Artigos revisados por pares sobre modelagem de materiais por primeiros princípios. Busque por título, coautor, revista ou ano."
 ---
 {% include base_path %}
 {% assign pubs = site.publications | sort: 'date' | reverse %}
 {% assign by_year = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
 
 <div class="stats" style="margin-bottom:40px">
-  <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">Articles</div></div>
-  <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">Citations ({{ site.data.scholar.citations_recent }} since 2021)</div></div>
-  <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">h-index</div></div>
-  <div class="stat"><div class="stat__num">{{ site.data.scholar.i10_index }}</div><div class="stat__label">i10-index</div></div>
+  <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">{% include t.html en="Articles" pt="Artigos" %}</div></div>
+  <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">{% capture _a %}Citations ({{ site.data.scholar.citations_recent }} since 2021){% endcapture %}{% capture _b %}Citações ({{ site.data.scholar.citations_recent }} desde 2021){% endcapture %}{% include t.html en=_a pt=_b %}</div></div>
+  <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">{% include t.html en="h-index" pt="Índice h" %}</div></div>
+  <div class="stat"><div class="stat__num">{{ site.data.scholar.i10_index }}</div><div class="stat__label">{% include t.html en="i10-index" pt="Índice i10" %}</div></div>
 </div>
-<p class="stats__note" style="margin:-30px 0 40px">Source: <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {{ site.data.scholar.updated }}.</p>
+<p class="stats__note" style="margin:-30px 0 40px">{% include t.html en="Source:" pt="Fonte:" %} <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {% include t.html en=site.data.scholar.updated pt=site.data.scholar.updated_pt %}.</p>
 
 {% if site.data.covers.size > 0 %}
 <section style="margin-bottom:48px">
-  <h2 style="font-size:1.3rem;margin:0 0 20px">Featured journal covers</h2>
+  <h2 style="font-size:1.3rem;margin:0 0 20px">{% include t.html en="Featured journal covers" pt="Capas de revista" %}</h2>
   <div class="covers">
     {% for c in site.data.covers %}
     <a class="cover" href="{{ c.url }}">
       <div class="cover__img"><img src="{{ base_path }}{{ c.image }}" alt="Cover of {{ c.journal }}, {{ c.date }}" loading="lazy"></div>
       <div class="cover__journal">{{ c.journal }}</div>
-      <div class="cover__date">{{ c.date }}</div>
+      <div class="cover__date">{% include t.html en=c.date pt=c.date_pt %}</div>
     </a>
     {% endfor %}
   </div>
@@ -35,14 +37,14 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
 <div class="toolbar">
   <label class="search">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-    <span class="sr-only">Search publications</span>
-    <input type="search" id="pub-search" placeholder="Search {{ pubs.size }} publications by title, author, journal…" autocomplete="off">
+    <span class="sr-only">{% include t.html en="Search publications" pt="Buscar publicações" %}</span>
+    <input type="search" id="pub-search" placeholder="Search {{ pubs.size }} publications by title, author, journal…" data-ph-pt="Buscar em {{ pubs.size }} publicações por título, autor, revista…" autocomplete="off">
   </label>
   <div class="chips" role="group" aria-label="Filter by year">
-    <button class="chip is-active" type="button" data-year="all">All <span class="chip__count">{{ pubs.size }}</span></button>
+    <button class="chip is-active" type="button" data-year="all">{% include t.html en="All" pt="Todas" %} <span class="chip__count">{{ pubs.size }}</span></button>
     {% for y in by_year %}<button class="chip" type="button" data-year="{{ y.name }}">{{ y.name }} <span class="chip__count">{{ y.size }}</span></button>{% endfor %}
     <span class="result-count" id="pub-count" aria-live="polite"></span>
-    <label class="sort">Sort <select id="pub-sort"><option value="date">Newest first</option><option value="cites">Most cited</option></select></label>
+    <label class="sort">{% include t.html en="Sort" pt="Ordenar" %} <select id="pub-sort"><option value="date" data-pt="Mais recentes">Newest first</option><option value="cites" data-pt="Mais citados">Most cited</option></select></label>
   </div>
 </div>
 
@@ -57,7 +59,7 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
   {% endfor %}
 </div>
 <div class="pub-list" id="pub-flat" hidden></div>
-<p class="empty-state" id="pub-empty" hidden>No publications match your search.</p>
+<p class="empty-state" id="pub-empty" hidden>{% include t.html en="No publications match your search." pt="Nenhuma publicação corresponde à busca." %}</p>
 
 <script>
 (function () {
@@ -83,7 +85,7 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
     groups.forEach(function (g) { g.hidden = !g.querySelector('.pub:not([hidden])'); });
     if (document.getElementById('pub-sort') && document.getElementById('pub-sort').value === 'cites') groups.forEach(function (g) { g.hidden = true; });
     empty.hidden = shown !== 0;
-    count.textContent = (q || year !== 'all') ? shown + (shown === 1 ? ' result' : ' results') : '';
+    count.textContent = (q || year !== 'all') ? shown + ' ' + (shown === 1 ? T('result', 'resultado') : T('results', 'resultados')) : '';
   }
 
   chips.forEach(function (c) {
@@ -93,6 +95,7 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
     });
   });
   input.addEventListener('input', apply);
+  document.addEventListener('langchange', apply);
 
   var sort = document.getElementById('pub-sort');
   var flat = document.getElementById('pub-flat');

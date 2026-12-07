@@ -1,18 +1,27 @@
 # Order of the links in the site header. Add, remove or reorder freely.
+# title_pt is the Portuguese label.
 main:
   - title: "Research"
+    title_pt: "Pesquisa"
     url: /#research
   - title: "Publications"
+    title_pt: "Publicações"
     url: /publications/
   - title: "Talks"
+    title_pt: "Palestras"
     url: /talks/
   - title: "Collaborators"
+    title_pt: "Colaboradores"
     url: /collaborators/
   - title: "Teaching"
+    title_pt: "Ensino"
     url: /teaching/
   - title: "Software"
+    title_pt: "Software"
     url: /development/
   - title: "Blog"
+    title_pt: "Blog"
     url: /year-archive/
   - title: "CV"
+    title_pt: "CV"
     url: /cv/

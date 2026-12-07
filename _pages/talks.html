@@ -1,14 +1,16 @@
 ---
 layout: archive
 title: "Talks & events"
+title_pt: "Palestras e eventos"
 permalink: /talks/
 wide: true
 lead: "Conference presentations, invited colloquia and posters, with slides when available."
+lead_pt: "Apresentações em congressos, colóquios convidados e pôsteres, com os slides quando disponíveis."
 ---
 {% include base_path %}
 {% assign talks = site.talks | sort: 'date' | reverse %}
 {% if site.talkmap_link == true %}
-<p style="margin:-8px 0 28px"><a class="btn btn--ghost btn--sm" href="{{ base_path }}/talkmap.html"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> See all talk locations on a map</a></p>
+<p style="margin:-8px 0 28px"><a class="btn btn--ghost btn--sm" href="{{ base_path }}/talkmap.html"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> {% include t.html en="See all talk locations on a map" pt="Ver os locais das palestras no mapa" %}</a></p>
 {% endif %}
 {% assign by_year = talks | group_by_exp: "t", "t.date | date: '%Y'" %}
 {% for y in by_year %}
