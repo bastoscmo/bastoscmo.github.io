@@ -6,8 +6,15 @@ excerpt: "Computational Materials Physicist — predicting new materials before 
 
 # Everything below is shown on the home page. Edit freely.
 hero:
-  kicker: "Postdoctoral Fellow · University of Brasília"
+  kicker: "Computational Materials Science"
   headline: "Predicting new materials before they are synthesized."
+  affiliations:
+    - role: "Postdoctoral Fellow (CAPES)"
+      place: "Institute of Physics, University of Brasília"
+      icon: atom
+    - role: "Collaborative Researcher"
+      place: "International Center of Physics (ICP), University of Brasília"
+      icon: globe
   lead: "I'm Carlos Bastos, a computational physicist. I combine density functional theory with high-performance computing to understand and design low-dimensional materials for solar energy, catalysis and optoelectronics."
 
 research_intro: "First-principles simulations of the structural, electronic, optical and excitonic properties of materials — with the goal of predicting stability and function ahead of experiment."

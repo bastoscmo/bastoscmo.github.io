@@ -224,6 +224,11 @@ html[data-theme="dark"] .btn--primary { color: #0d1117; }
 .hero h1 { font-size: 3.1rem; line-height: 1.08; margin: 0 0 20px; letter-spacing: -.025em; }
 .hero h1 .muted { color: var(--text-3); font-weight: 600; }
 .hero__lead { font-size: 1.15rem; color: var(--text-2); max-width: 600px; margin: 0 0 28px; }
+.affiliations { list-style: none; margin: -8px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 640px; }
+.affiliations li { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; line-height: 1.4; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.affiliations strong { color: var(--text); font-weight: 600; }
+.affiliations__icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: .9rem; }
+.affiliations li + li .affiliations__icon { background: var(--warm-soft); color: var(--warm); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
 .hero__social { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero__photo { position: relative; }
@@ -475,6 +480,7 @@ html[data-theme="dark"] .card:nth-child(4n+4) .card__icon { background: #241b38;
   .hero__card { display: none; }
   .hero h1 { font-size: 2.2rem; }
   .hero__lead { font-size: 1.05rem; }
+  .affiliations { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat { padding: 18px; }
   .stat__num { font-size: 1.7rem; }

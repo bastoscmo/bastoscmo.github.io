@@ -14,6 +14,13 @@ layout: default
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ page.hero.kicker }}</p>
       <h1>{{ page.hero.headline }}</h1>
       <p class="hero__lead">{{ page.hero.lead }}</p>
+      {% if page.hero.affiliations %}
+      <ul class="affiliations">
+        {% for a in page.hero.affiliations %}
+        <li><span class="affiliations__icon"><i class="fa-solid fa-{{ a.icon | default: 'building-columns' }}" aria-hidden="true"></i></span><span><strong>{{ a.role }}</strong><br>{{ a.place }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
       <div class="hero__actions">
         <a class="btn btn--primary" href="{{ base_path }}/publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Publications</a>
         <a class="btn btn--ghost" href="{{ base_path }}/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV</a>
@@ -23,7 +30,7 @@ layout: default
     </div>
     <div class="hero__photo">
       <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="300" height="300">
-      <div class="hero__card"><strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> University of Brasília</strong><span>Institute of Physics · International Center of Physics</span></div>
+      <div class="hero__card"><strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> University of Brasília</strong><span>Brasília-DF, Brazil</span></div>
     </div>
   </div>
 </section>
