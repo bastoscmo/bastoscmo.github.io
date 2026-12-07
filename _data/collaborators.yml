@@ -1,4 +1,5 @@
-# Co-authors with 3 or more joint articles, used by /collaborators/.
+# Candidate co-authors (3+ joint articles in total), used by /collaborators/.
+# The page only shows those with 3+ joint articles in the last three years.
 # `papers` lists the permalinks of the joint articles in _publications/.
 # Counts and years are computed from this list automatically.
 

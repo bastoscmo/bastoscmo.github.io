@@ -3,16 +3,19 @@ layout: archive
 title: "Collaborators"
 permalink: /collaborators/
 wide: true
-lead: "Co-authors with whom I have published three or more peer-reviewed articles."
+lead: "Co-authors with whom I have published three or more peer-reviewed articles in the last three years."
 ---
 {% include base_path %}
 {% assign people = site.data.collaborators %}
+{% assign this_year = site.time | date: "%Y" | plus: 0 %}
+{% assign since = this_year | minus: 2 %}
+{% assign min_recent = 3 %}
 
 <div class="toolbar" style="position:static;border:0;padding-top:0">
   <label class="search">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
     <span class="sr-only">Search collaborators</span>
-    <input type="search" id="collab-search" placeholder="Search {{ people.size }} collaborators by name…" autocomplete="off">
+    <input type="search" id="collab-search" placeholder="Search collaborators by name…" autocomplete="off">
   </label>
 </div>
 
@@ -24,19 +27,22 @@ lead: "Co-authors with whom I have published three or more peer-reviewed article
       {% if hit %}{% assign joint = joint | push: hit %}{% endif %}
     {% endfor %}
     {% assign joint = joint | sort: "date" | reverse %}
+    {% assign recent = 0 %}
+    {% for p in joint %}{% assign y = p.date | date: "%Y" | plus: 0 %}{% if y >= since %}{% assign recent = recent | plus: 1 %}{% endif %}{% endfor %}
+    {% if recent < min_recent %}{% continue %}{% endif %}
     {% assign last_year = joint.first.date | date: "%Y" %}
     {% assign first_year = joint.last.date | date: "%Y" %}
     {% assign parts = c.name | split: " " %}
     {% assign surname = parts.last %}{% if surname == "Júnior" or surname == "Junior" or surname == "Jr." %}{% assign si = parts.size | minus: 2 %}{% assign surname = parts[si] %}{% endif %}
     {% assign initials = parts.first | slice: 0 %}{% assign lastp = surname | slice: 0 %}{% assign initials = initials | append: lastp %}
-    <article class="card collab" data-name="{{ c.name | downcase }}">
+    <article class="card collab" data-name="{{ c.name | downcase }}" data-recent="{{ recent }}" data-total="{{ joint.size }}">
       <div class="collab__head">
         <div class="collab__avatar" aria-hidden="true">{{ initials }}</div>
         <div>
           <h3>{{ c.name }}</h3>
           <div class="collab__meta">
-            <span class="badge">{{ joint.size }} joint article{% if joint.size != 1 %}s{% endif %}</span>
-            <span>{% if first_year == last_year %}{{ first_year }}{% else %}{{ first_year }}–{{ last_year }}{% endif %}</span>
+            <span class="badge" title="Joint articles {{ since }}–{{ this_year }}">{{ recent }} since {{ since }}</span>
+            <span>{{ joint.size }} in total · {% if first_year == last_year %}{{ first_year }}{% else %}{{ first_year }}–{{ last_year }}{% endif %}</span>
           </div>
         </div>
       </div>
@@ -50,12 +56,16 @@ lead: "Co-authors with whom I have published three or more peer-reviewed article
     </article>
   {% endfor %}
 </div>
+<p class="stats__note" style="text-align:left;margin-top:24px">Counts joint peer-reviewed articles published {{ since }}–{{ this_year }}; the window moves automatically each year.</p>
 <p class="empty-state" id="collab-empty" hidden>No collaborators match your search.</p>
 
 <script>
 (function () {
   var input = document.getElementById('collab-search');
+  var grid = document.getElementById('collab-grid');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.collab'));
+  cards.sort(function (a, b) { return (b.dataset.recent - a.dataset.recent) || (b.dataset.total - a.dataset.total) || a.dataset.name.localeCompare(b.dataset.name); })
+    .forEach(function (c) { grid.appendChild(c); });
   var empty = document.getElementById('collab-empty');
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   input.addEventListener('input', function () {
