@@ -55,7 +55,10 @@ software:
     text: "Lecture notes and hands-on slides on DFT calculations with SIESTA."
 
 timeline:
-  - when: "2024 – present"
+  - when: "2026 – present"
+    what: "Postdoctoral Fellow"
+    where: "Institute of Physics, University of Brasília"
+  - when: "2024 – 2026"
     what: "Postdoctoral Fellow"
     where: "Institute of Physics, University of Brasília"
   - when: "2024 – present"

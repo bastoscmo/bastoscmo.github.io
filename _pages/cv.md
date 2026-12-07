@@ -20,7 +20,8 @@ redirect_from:
 <section class="cv-section">
   <h2><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Positions</h2>
   <ul class="timeline">
-    <li><div class="timeline__when">2024 – present</div><div class="timeline__what">Postdoctoral Fellow</div><div class="timeline__where">Institute of Physics, University of Brasília (UnB) · CAPES fellowship</div></li>
+    <li><div class="timeline__when">2026 – present</div><div class="timeline__what">Postdoctoral Fellow</div><div class="timeline__where">Institute of Physics, University of Brasília (UnB) · Petrobras fellowship</div></li>
+    <li><div class="timeline__when">2024 – 2026</div><div class="timeline__what">Postdoctoral Fellow</div><div class="timeline__where">Institute of Physics, University of Brasília (UnB) · CAPES fellowship</div></li>
     <li><div class="timeline__when">2024 – present</div><div class="timeline__what">Collaborative Researcher</div><div class="timeline__where">International Center of Physics, University of Brasília (UnB)</div></li>
     <li><div class="timeline__when">2015 – 2019</div><div class="timeline__what">Graduate Researcher (Ph.D.)</div><div class="timeline__where">São Carlos Institute of Physics, University of São Paulo (USP) · CAPES fellowship<br>Structural, energetic and electronic properties of 2D materials.</div></li>
     <li><div class="timeline__when">2012 – 2015</div><div class="timeline__what">Graduate Researcher (M.Sc.)</div><div class="timeline__where">São Carlos Institute of Physics, University of São Paulo (USP) · CNPq fellowship<br>Electronic properties of semiconductors with k·p methods and DFT.</div></li>
