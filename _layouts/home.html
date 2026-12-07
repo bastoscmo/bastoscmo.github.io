@@ -11,7 +11,7 @@ layout: default
 <section class="hero">
   <div class="container hero__grid">
     <div>
-      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{% include t.html en=page.hero.kicker pt=page.hero.kicker_pt %}</p>
+{% if page.hero.kicker %}<p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{% include t.html en=page.hero.kicker pt=page.hero.kicker_pt %}</p>{% endif %}
       <h1>{% include t.html en=page.hero.headline pt=page.hero.headline_pt %}</h1>
       <p class="hero__lead">{% include t.html en=page.hero.lead pt=page.hero.lead_pt %}</p>
       {% if page.hero.affiliations %}

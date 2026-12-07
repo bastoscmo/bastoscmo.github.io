@@ -2,14 +2,12 @@
 layout: home
 permalink: /
 title: "Carlos Bastos — Computational Materials Physicist"
-excerpt: "Computational Materials Physicist — predicting new materials before they're synthesized."
+excerpt: "Carlos Bastos — computational materials science at the University of Brasília."
 
 # Everything below is shown on the home page. Edit freely.
 hero:
-  kicker: "Computational Materials Science"
-  kicker_pt: "Ciência de Materiais Computacional"
-  headline: "Predicting new materials before they are synthesized."
-  headline_pt: "Prevendo novos materiais antes de serem sintetizados."
+  headline: "Computational Materials Science"
+  headline_pt: "Ciência de Materiais Computacional"
   affiliations:
     - role: "Postdoctoral Fellow"
       role_pt: "Pós-doutorando"
