@@ -9,7 +9,7 @@ hero:
   kicker: "Computational Materials Science"
   headline: "Predicting new materials before they are synthesized."
   affiliations:
-    - role: "Postdoctoral Fellow (CAPES)"
+    - role: "Postdoctoral Fellow"
       place: "Institute of Physics, University of Brasília"
       icon: atom
     - role: "Collaborative Researcher"
@@ -56,7 +56,7 @@ software:
 
 timeline:
   - when: "2024 – present"
-    what: "Postdoctoral Fellow (CAPES)"
+    what: "Postdoctoral Fellow"
     where: "Institute of Physics, University of Brasília"
   - when: "2024 – present"
     what: "Collaborative Researcher"
@@ -72,7 +72,7 @@ timeline:
     where: "Federal University of São Carlos (UFSCar)"
 ---
 
-I am a computational physicist working in condensed matter and materials science. I currently hold a **postdoctoral fellowship (CAPES)** at the Institute of Physics, University of Brasília (UnB), and I am a collaborative researcher at the International Center of Physics (UnB).
+I am a computational physicist working in condensed matter and materials science. I am currently a **postdoctoral fellow** at the Institute of Physics, University of Brasília (UnB), and I am a collaborative researcher at the International Center of Physics (UnB).
 
 My research combines first-principles methods — primarily **density functional theory (DFT)** — with high-performance computing to investigate the structural, electronic, optical and excitonic properties of low-dimensional materials, with applications in photovoltaics, catalysis and optoelectronics.
 
