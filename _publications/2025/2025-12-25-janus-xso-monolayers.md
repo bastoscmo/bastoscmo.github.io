@@ -1,6 +1,7 @@
 ---
 title: "Electronic structure and light-harvesting efficiency of Janus XSO (X = Sn, Ge) monolayers"
 collection: publications
+citations: 8
 category: manuscripts
 permalink: /publication/2025-12-25-janus-xso-monolayers
 excerpt: 'This study investigates the electronic, optical, and photovoltaic properties of two-dimensional Janus XSO (X = Sn, Ge) monolayers using first-principles calculations.'

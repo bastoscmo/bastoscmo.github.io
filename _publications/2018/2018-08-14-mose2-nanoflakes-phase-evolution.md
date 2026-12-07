@@ -1,6 +1,7 @@
 ---
 title: "Size-Induced Phase Evolution of $MoSe_{2}$ Nanoflakes Revealed by Density Functional Theory"
 collection: publications
+citations: 41
 category: manuscripts
 permalink: /publication/2018-08-14-mose2-nanoflakes-phase-evolution
 excerpt: 'We report a density functional theory investigation of the size effect on the relative phase stability of stoichiometric $(MoSe_{2})_{n}$ nanoflakes with a parallelogram shape.'

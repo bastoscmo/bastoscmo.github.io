@@ -1,6 +1,7 @@
 ---
 title: "Structural stability, excitonic effects, and solar photovoltaic energy response in functionalized 2D MOenes"
 collection: publications
+citations: 5
 category: manuscripts
 permalink: /publication/2026/2026-05-20-functionalized-2d-moenes
 excerpt: '2D MOenes (single-layer dimetal oxides) have emerged as oxide analogs of MXenes. This work systematically investigates the structural, mechanical, electronic, optical, excitonic, and photovoltaic characteristics of functionalized and Janus MOene monolayers.'

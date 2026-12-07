@@ -1,6 +1,7 @@
 ---
 title: "First-Principles Statistical Investigation of Thermodynamic Behavior with Excitonic Effects in $Mo_{1-x}W_{x}Se_{2}$ Alloys through a Data-Driven Workflow Approach"
 collection: publications
+citations: 3
 category: manuscripts
 permalink: /publication/2025-10-08-mowse2-alloys-thermodynamics
 excerpt: 'We investigate thermodynamic stability of the $Mo_{1-x}W_{x}Se_{2}$ alloy at the atomistic level and introduce an innovative cost-effective protocol for predicting and characterizing its optoelectronic properties, explicitly incorporating excitonic effects.'

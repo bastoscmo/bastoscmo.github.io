@@ -1,6 +1,7 @@
 ---
 title: "Stability Prediction of 2H-MoO2 Monolayer as a Platform for Photonic Devices: from Thermodynamics to the Excitonic Effects through First-Principles Calculations"
 collection: publications
+citations: 2
 category: manuscripts
 permalink: /publication/2026/2026-01-30-stability-prediction-2h-moo2
 excerpt: 'An investigation of the structural, electronic, optical, and excitonic properties of the 2H-MoO2 monolayer for potential applications in optoelectronics.'

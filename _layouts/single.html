@@ -27,6 +27,7 @@ layout: default
     <div class="page-head__meta">
       {% if page.date %}<span><i class="fa-solid fa-calendar" aria-hidden="true"></i>{% if c == 'publications' %}{{ page.date | date: "%B %Y" }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</span>{% endif %}
       {% if page.venue %}<span><i class="fa-solid fa-{% if c == 'publications' %}book-open{% else %}building-columns{% endif %}" aria-hidden="true"></i>{{ page.venue }}</span>{% endif %}
+      {% if c == 'publications' and page.citations and page.citations > 0 %}<span><i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cited by {{ page.citations }} (Google Scholar)</span>{% endif %}
       {% if page.location %}<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ page.location }}</span>{% endif %}
       {% if c == 'posts' and page.read_time %}<span><i class="fa-solid fa-clock" aria-hidden="true"></i>{% include read-time.html %}</span>{% endif %}
     </div>

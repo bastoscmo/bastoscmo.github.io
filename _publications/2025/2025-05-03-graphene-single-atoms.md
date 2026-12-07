@@ -1,6 +1,7 @@
 ---
 title: "Understanding stability and reactivity of transition metal single-atoms on graphene"
 collection: publications
+citations: 27
 category: manuscripts
 permalink: /publication/2025-05-03-graphene-single-atoms
 excerpt: 'Recently, single-atom catalysts (SACs) based on transition metals (TMs) have been identified as highly active catalysts with excellent atomic efficiency, reduced consumption of expensive materials, well-defined active centers, and tunable activity and selectivity.'

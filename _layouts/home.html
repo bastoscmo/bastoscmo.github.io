@@ -39,10 +39,11 @@ layout: default
 <div class="container">
   <div class="stats">
     <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">Peer-reviewed articles</div></div>
+    <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">Citations</div></div>
+    <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">h-index</div></div>
     <div class="stat"><div class="stat__num">{{ site.data.covers.size }}</div><div class="stat__label">Journal covers</div></div>
-    <div class="stat"><div class="stat__num">{{ page.software.size }}</div><div class="stat__label">Software &amp; courses</div></div>
-    <div class="stat"><div class="stat__num">{{ this_year | minus: first_year }}+</div><div class="stat__label">Years publishing (since {{ first_year }})</div></div>
   </div>
+  <p class="stats__note">Citation metrics from <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {{ site.data.scholar.updated }}.</p>
 </div>
 
 <!-- Research -->

@@ -1,6 +1,7 @@
 ---
 title: "Strong excitonic effects and optical helicity in group-IV 2H-phase transition-metal dihalide monolayers for solar energy harvesting applications"
 collection: publications
+citations: 3
 category: manuscripts
 permalink: /publication/2026/2026-10-01-dihalide-monolayers-optical-helicity
 excerpt: 'This work investigates the excitonic and optical properties of group-IV transition-metal dihalide monolayers in the 2H phase, examining the interplay between strong excitonic effects and optical helicity for solar-energy-harvesting applications.'

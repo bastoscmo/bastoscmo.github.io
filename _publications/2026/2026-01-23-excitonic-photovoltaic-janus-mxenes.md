@@ -1,6 +1,7 @@
 ---
 title: "Excitonic and photovoltaic properties of Janus Sc2C and Y2C MXenes from first-principles calculations"
 collection: publications
+citations: 5
 category: manuscripts
 permalink: /publication/2026/2026-01-23-excitonic-photovoltaic-janus-mxenes
 excerpt: 'A comprehensive study of the structural, electronic, excitonic, and photovoltaic properties of Janus Sc2C and Y2C MXenes.'

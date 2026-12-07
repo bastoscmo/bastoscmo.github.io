@@ -1,7 +1,7 @@
 {% include base_path %}
 {% assign p = include.pub %}
 {% assign pid = p.url | slugify %}
-<article class="pub" data-year="{{ p.date | date: '%Y' }}">
+<article class="pub" data-year="{{ p.date | date: '%Y' }}" data-cites="{{ p.citations | default: 0 }}">
   <div class="pub__year">{{ p.date | date: '%Y' }}</div>
   <div>
     <h3 class="pub__title"><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a></h3>
@@ -10,7 +10,7 @@
       <p class="pub__authors">{{ authors }}</p>
       <p class="sr-only" id="cite-{{ pid }}">{{ p.citation | strip_html }}</p>
     {% endif %}
-    <div class="pub__venue">{{ p.venue }}</div>
+    <div class="pub__venue">{{ p.venue }}{% if p.citations and p.citations > 0 %}<span class="pub__cites" title="Citations on Google Scholar"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> Cited by {{ p.citations }}</span>{% endif %}</div>
     {% unless include.compact %}
     <div class="pub__actions">
       {% if p.paperurl %}<a class="btn btn--ghost btn--sm" href="{{ p.paperurl }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {% if p.paperurl contains 'doi.org' %}DOI{% else %}Paper{% endif %}</a>{% endif %}

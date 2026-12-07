@@ -1,6 +1,7 @@
 ---
 title: "Realistic multiband k·p approach from ab initio and spin-orbit coupling effects of InAs and InP in wurtzite phase"
 collection: publications
+citations: 69
 category: manuscripts
 permalink: /publication/2016-06-30-kp-approach-inas-inp
 excerpt: 'In this study we calculate the ab initio band structure of bulk InAs and InP in the wurtzite phase and develop an 8x8 k·p Hamiltonian to describe the energy bands around the Γ point.'

@@ -1,6 +1,7 @@
 ---
 title: "Tuning structural and optoelectronic properties of chalcogenophene-modified graphyne for photovoltaic applications"
 collection: publications
+citations: 1
 category: manuscripts
 permalink: /publication/2026/2026-08-13-chalcogenophene-graphyne-photovoltaic
 excerpt: 'Chalcogenophene-modified graphyne (chp-GY) monolayers constitute a versatile family of two-dimensional semiconductors with highly tunable structural and optoelectronic properties, investigated here through first-principles calculations for photovoltaic applications.'

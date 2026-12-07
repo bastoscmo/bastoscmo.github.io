@@ -1,6 +1,7 @@
 ---
 title: "Comprehensive analysis of 1T' $CrS_{2}$ monolayer: Excitonic, optical, electronic, and structural stability"
 collection: publications
+citations: 4
 category: manuscripts
 permalink: /publication/2025-04-24-crs2-monolayer-analysis
 excerpt: 'In this study, we conducted a comprehensive analysis of the excitonic, optical, electronic, and structural stability properties of the 1T'' $CrS_{2}$ monolayer. Phonon dispersion analysis confirms its dynamical stability, suggesting feasibility for experimental synthesis.'

@@ -1,6 +1,7 @@
 ---
 title: "Excitonic effects and optical properties of CrO2 monolayer in 2H phases"
 collection: publications
+citations: 0
 category: manuscripts
 permalink: /publication/2026/2026-02-18-excitonic-effects-cro2
 excerpt: 'This work presents a systematic investigation of the structural, electronic, excitonic, and optical properties of the CrO2 monolayer in the 2H phase.'

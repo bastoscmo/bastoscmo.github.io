@@ -1,6 +1,7 @@
 ---
 title: "Ab initio investigation of structural stability and exfoliation energies in transition metal dichalcogenides based on Ti-, V-, and Mo-group elements"
 collection: publications
+citations: 127
 category: manuscripts
 permalink: /publication/2019-04-10-tmd-stability-ab-initio
 excerpt: 'In this work, we report an ab initio investigation based on density functional theory of the structural, energetic, and electronic properties of 2D layered chalcogenides compounds.'

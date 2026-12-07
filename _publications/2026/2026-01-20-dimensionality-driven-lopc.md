@@ -1,6 +1,7 @@
 ---
 title: "Dimensionality-driven electronic and excitonic properties of long-range ordered porous carbon (LOPC): A first-principles study"
 collection: publications
+citations: 1
 category: manuscripts
 permalink: /publication/2026-01-20-dimensionality-driven-lopc
 excerpt: 'This study investigates the structural, electronic, optical, and excitonic properties of long-range ordered porous carbon (LOPC) in 1D, 2D, and 3D architectures using DFT and many-body perturbation theory.'

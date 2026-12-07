@@ -1,6 +1,7 @@
 ---
 title: "Tunable mechanical and optoelectronic behavior of BC2N monolayers for solar devices"
 collection: publications
+citations: 0
 category: manuscripts
 permalink: /publication/2026/2026-03-24-tunable-mechanical-optoelectronic-bc2n
 excerpt: 'Two-dimensional boron-carbon-nitrogen (BCN) materials represent a versatile class of layered compounds that bridge the electronic and structural characteristics of graphene and hexagonal boron nitride. Among these, the BC2N stoichiometry offers highly tunable properties.'

@@ -1,6 +1,7 @@
 ---
 title: "Kagome topology in two-dimensional noble-metal monolayers"
 collection: publications
+citations: 3
 category: manuscripts
 permalink: /publication/2026/2026-01-01-kagome-topology-noble-metal
 excerpt: 'This study investigates the lattice stability and geometric frustration of free-standing kagome monolayers of Cu, Ag, and Au.'

@@ -1,6 +1,7 @@
 ---
 title: "Excitonic, Optical, and Photovoltaic Properties of the 1T-NiO2 Monolayer"
 collection: publications
+citations: 5
 category: manuscripts
 permalink: /publication/2026/2026-05-15-excitonic-photovoltaic-nio2
 excerpt: 'This work reports a multilevel, first-principles computational investigation of the 1T-NiO2 monolayer, evaluating its structural, electronic, mechanical, and optical properties for photovoltaic applications.'

@@ -9,6 +9,14 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
 {% assign pubs = site.publications | sort: 'date' | reverse %}
 {% assign by_year = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
 
+<div class="stats" style="margin-bottom:40px">
+  <div class="stat"><div class="stat__num">{{ pubs.size }}</div><div class="stat__label">Articles</div></div>
+  <div class="stat"><div class="stat__num">{{ site.data.scholar.citations }}</div><div class="stat__label">Citations ({{ site.data.scholar.citations_recent }} since 2021)</div></div>
+  <div class="stat"><div class="stat__num">{{ site.data.scholar.h_index }}</div><div class="stat__label">h-index</div></div>
+  <div class="stat"><div class="stat__num">{{ site.data.scholar.i10_index }}</div><div class="stat__label">i10-index</div></div>
+</div>
+<p class="stats__note" style="margin:-30px 0 40px">Source: <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {{ site.data.scholar.updated }}.</p>
+
 {% if site.data.covers.size > 0 %}
 <section style="margin-bottom:48px">
   <h2 style="font-size:1.3rem;margin:0 0 20px">Featured journal covers</h2>
@@ -34,6 +42,7 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
     <button class="chip is-active" type="button" data-year="all">All <span class="chip__count">{{ pubs.size }}</span></button>
     {% for y in by_year %}<button class="chip" type="button" data-year="{{ y.name }}">{{ y.name }} <span class="chip__count">{{ y.size }}</span></button>{% endfor %}
     <span class="result-count" id="pub-count" aria-live="polite"></span>
+    <label class="sort">Sort <select id="pub-sort"><option value="date">Newest first</option><option value="cites">Most cited</option></select></label>
   </div>
 </div>
 
@@ -47,6 +56,7 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
   </section>
   {% endfor %}
 </div>
+<div class="pub-list" id="pub-flat" hidden></div>
 <p class="empty-state" id="pub-empty" hidden>No publications match your search.</p>
 
 <script>
@@ -71,6 +81,7 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
       it.el.hidden = !ok; if (ok) shown++;
     });
     groups.forEach(function (g) { g.hidden = !g.querySelector('.pub:not([hidden])'); });
+    if (document.getElementById('pub-sort') && document.getElementById('pub-sort').value === 'cites') groups.forEach(function (g) { g.hidden = true; });
     empty.hidden = shown !== 0;
     count.textContent = (q || year !== 'all') ? shown + (shown === 1 ? ' result' : ' results') : '';
   }
@@ -82,5 +93,22 @@ lead: "Peer-reviewed articles on first-principles modelling of materials. Search
     });
   });
   input.addEventListener('input', apply);
+
+  var sort = document.getElementById('pub-sort');
+  var flat = document.getElementById('pub-flat');
+  var home = items.map(function (it) { return it.el.parentNode; });
+  sort.addEventListener('change', function () {
+    var byCites = sort.value === 'cites';
+    if (byCites) {
+      items.slice().sort(function (a, b) { return (+b.el.dataset.cites) - (+a.el.dataset.cites) || (+b.year) - (+a.year); })
+        .forEach(function (it) { flat.appendChild(it.el); });
+    } else {
+      items.forEach(function (it, i) { home[i].appendChild(it.el); });
+    }
+    flat.hidden = !byCites;
+    document.getElementById('pub-groups').hidden = byCites;
+    apply();
+    if (byCites) groups.forEach(function (g) { g.hidden = true; });
+  });
 })();
 </script>

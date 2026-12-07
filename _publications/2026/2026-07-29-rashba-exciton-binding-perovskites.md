@@ -1,6 +1,7 @@
 ---
 title: "Correlating Rashba Suppression with Exciton Binding in Low-Dimensional Metal Halide Perovskites"
 collection: publications
+citations: 0
 category: manuscripts
 permalink: /publication/2026/2026-07-29-rashba-exciton-binding-perovskites
 excerpt: 'Combining first-principles calculations, this work examines how structural symmetry tunes excitons in lead- and tin-iodide perovskites across three-dimensional, quasi-two-dimensional, and quasi-one-dimensional configurations, showing that increasing symmetry reduces exciton binding energy while suppressing Rashba spin splitting.'

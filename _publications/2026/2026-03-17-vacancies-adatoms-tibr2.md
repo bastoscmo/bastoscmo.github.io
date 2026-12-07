@@ -1,6 +1,7 @@
 ---
 title: "Vacancies and adatoms unlock reactivity in 2H-TiBr2 monolayers"
 collection: publications
+citations: 7
 category: manuscripts
 permalink: /publication/2026/2026-03-17-vacancies-adatoms-tibr2
 excerpt: 'Motivated by its promising optical and excitonic characteristics, we show that the electronic properties of the 2H-phase TiBr2 monolayer can be effectively tuned via vacancy engineering and adatom functionalization.'

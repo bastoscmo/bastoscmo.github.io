@@ -1,6 +1,7 @@
 ---
 title: "Entangled Interlocked Diamond-like (Diamondiynes) Lattices"
 collection: publications
+citations: 4
 category: manuscripts
 permalink: /publication/2025-09-25-diamondiynes-lattices
 excerpt: 'Diamondiynes, a new class of diamond-like carbon allotropes composed of carbon with sp/sp³ hybridized carbon networks, exhibit unique structural motifs that have not been previously reported in carbon materials.'

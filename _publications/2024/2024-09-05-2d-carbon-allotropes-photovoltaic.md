@@ -1,6 +1,7 @@
 ---
 title: "Can 2D Carbon Allotropes Be Used as Photovoltaic Absorbers in Solar Harvesting Devices?"
 collection: publications
+citations: 50
 category: manuscripts
 permalink: /publication/2024-09-05-2d-carbon-allotropes-photovoltaic
 excerpt: 'This study used several computational methods, including density functional theory, density functional tight binding, and molecular dynamics simulations, to explore the solar energy conversion capabilities of 30 different 2D carbon-based allotropes.'

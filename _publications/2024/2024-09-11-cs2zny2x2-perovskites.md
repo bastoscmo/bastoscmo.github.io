@@ -1,6 +1,7 @@
 ---
 title: "Excitonic properties and solar harvesting performance of $Cs_{2}ZnY_{2}X_{2}$ as quasi-2D mixed-halide perovskites"
 collection: publications
+citations: 5
 category: manuscripts
 permalink: /publication/2024-09-11-cs2zny2x2-perovskites
 excerpt: 'Due to their low toxicity and high-temperature stability, lead-free quasi-2D metal halide perovskites (MHPs) are promising materials for optoelectronic applications.'

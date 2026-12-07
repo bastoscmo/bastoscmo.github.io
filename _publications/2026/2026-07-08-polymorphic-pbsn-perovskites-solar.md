@@ -1,6 +1,7 @@
 ---
 title: "Polymorphic Effects and Optoelectronic Excellence in Mixed-Pb/Sn Halide Perovskites for Next-Generation Solar Harvesting"
 collection: publications
+citations: 0
 category: manuscripts
 permalink: /publication/2026/2026-07-08-polymorphic-pbsn-perovskites-solar
 excerpt: 'This work applies statistical thermodynamic modeling to mixed Pb/Sn halide perovskite alloys, showing that power conversion efficiency peaks at high Sn content and that the bromide-based variant reaches efficiencies near 29% with a notably low critical ordering temperature.'

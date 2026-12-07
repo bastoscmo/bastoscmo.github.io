@@ -1,6 +1,7 @@
 ---
 title: "Structural effects on mechanical and optoelectronic properties of S-doped graphyne"
 collection: publications
+citations: 7
 category: manuscripts
 permalink: /publication/2026/2026-01-12-structural-effects-s-doped-graphyne
 excerpt: 'This work explores the structural, mechanical, electronic, and optoelectronic properties of sulfur-doped graphyne (S-GY) using first-principles calculations.'

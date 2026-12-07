@@ -1,6 +1,7 @@
 ---
 title: "Excitons in nanoribbons derived from a monolayer biphenylene network"
 collection: publications
+citations: 0
 category: manuscripts
 permalink: /publication/2026/2026-07-23-excitons-nanoribbons-biphenylene
 excerpt: 'This work theoretically designs atomically sharp in-plane heterojunction nanoribbons combining the metallic biphenylene monolayer (BPN) with its wide-gap boron nitride analogue (BPN-BN), revealing tunable band gaps and strong exciton binding energies exceeding 0.20 eV.'

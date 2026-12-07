@@ -1,6 +1,7 @@
 ---
 title: "Toward High-Efficiency Solar Cells: Insights into AsNCa3 Antiperovskite as an Active Layer"
 collection: publications
+citations: 7
 category: manuscripts
 permalink: /publication/2025-09-25-asnca3-antiperovskite-solar-cells
 excerpt: 'Advances in photovoltaic technology are a viable route for contributing to cleaner and more sustainable energy solutions, placing perovskite-based materials among the best candidates for solar energy conversion. However, some challenges must be addressed to enhance their performance and stability.'

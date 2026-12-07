@@ -1,6 +1,7 @@
 ---
 title: "Theoretical Prediction of 2D Y₂CTI (T = Br, Cl, F, H) Janus MXene Monolayers for Photovoltaic Applications"
 collection: publications
+citations: 15
 category: manuscripts
 permalink: /publication/2025-09-24-y2cti-janus-mxene
 excerpt: 'Two-dimensional Janus monolayers have garnered attention as promising materials for photovoltaic applications due to their distinctive structural, electronic, and optical properties. In this work, we investigate the solar harvesting efficiency of Janus $Y_{2}CTI$ (T = Br, Cl, F, H) MXene monolayers.'

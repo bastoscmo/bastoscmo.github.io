@@ -1,6 +1,7 @@
 ---
 title: "$BA_{2}SnI_{4}$ as a Promising 2D Ruddlesden-Popper Perovskite for Optoelectronic Applications"
 collection: publications
+citations: 3
 category: manuscripts
 permalink: /publication/2025-05-18-ba2sni4-perovskite
 excerpt: 'Lead-free two-dimensional (2D) hybrid metal halide perovskites (MHPs) emerge as promising eco-friendly alternatives to lead-based counterparts, offering excellent thermodynamic stability and environmental compatibility despite lower solar harvesting efficiency.'

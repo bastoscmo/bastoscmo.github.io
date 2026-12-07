@@ -100,6 +100,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
 ::selection { background: var(--accent-soft); }
 
+[hidden] { display: none !important; }
+
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
 
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 100; border-radius: 0 0 8px 0; }
@@ -251,6 +253,8 @@ html[data-theme="dark"] .btn--primary { color: #0d1117; }
 .social-btn:hover { color: var(--text); border-color: var(--text-3); text-decoration: none; }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.stats__note { font-size: .82rem; color: var(--text-3); margin: 10px 2px 0; text-align: right; }
+.stats__note a { color: inherit; text-decoration: underline; }
 .stat { background: var(--surface); padding: 22px 24px; }
 .stat__num { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 700; line-height: 1; color: var(--text); }
 .stat__label { color: var(--text-3); font-size: .9rem; margin-top: 6px; }
@@ -342,6 +346,8 @@ html[data-theme="dark"] .card:nth-child(4n+4) .card__icon { background: #241b38;
 .pub__authors { font-size: .9rem; color: var(--text-2); margin: 0 0 8px; line-height: 1.5; }
 .pub__authors .me, .pub__authors strong.me { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .pub__venue { font-size: .9rem; color: var(--accent-2); font-style: italic; font-weight: 500; }
+.pub__cites { display: inline-flex; align-items: center; gap: 5px; margin-left: 12px; font-style: normal; font-weight: 600; font-size: .8rem; color: var(--warm); background: var(--warm-soft); padding: 1px 9px; border-radius: 999px; }
+.pub__cites i { font-size: .7em; }
 .pub__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pub__abstract { margin-top: 10px; font-size: .92rem; color: var(--text-2); background: var(--surface-2); border-radius: 10px; padding: 14px 16px; }
 .pub__abstract[hidden] { display: none; }
@@ -366,6 +372,8 @@ html[data-theme="dark"] .card:nth-child(4n+4) .card__icon { background: #241b38;
 .search input { flex: 1; border: 0; background: transparent; padding: 13px 0; font: inherit; font-size: 1rem; color: var(--text); outline: none; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .result-count { color: var(--text-3); font-size: .88rem; margin-left: auto; }
+.sort { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--text-3); }
+.sort select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; }
 .empty-state { text-align: center; padding: 48px 0; color: var(--text-3); }
 
 /* ------------------------------------------------------------------ */
