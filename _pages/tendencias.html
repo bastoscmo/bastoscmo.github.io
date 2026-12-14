@@ -1,0 +1,301 @@
+---
+layout: archive
+title: "Topic trends"
+title_pt: "Tendências dos temas"
+permalink: /journal-club/tendencias/
+wide: true
+eyebrow: "Journal club"
+eyebrow_pt: "Journal club"
+lead: "How the topics we follow are moving in the literature: what is heating up, what goes together, and where things seem to be heading."
+lead_pt: "Como os temas que acompanhamos estão se movendo na literatura: o que está esquentando, o que anda junto e para onde as coisas parecem ir."
+manifest: /reader/manifest.webmanifest
+app_title: "Journal club"
+---
+{% include base_path %}
+<script src="{{ base_path }}/assets/js/jc-art.js"></script>
+<style>
+.tr { --hi: var(--accent); }
+.tr-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 22px; font-size: .92rem; }
+.tr-nav nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-nav nav a { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; text-decoration: none; color: var(--text-2); background: var(--surface); }
+.tr-nav nav a:hover { border-color: var(--accent); color: var(--accent); }
+.tr-hero { position: relative; border-radius: var(--radius); overflow: hidden; color: #fff; min-height: 260px; display: flex; align-items: flex-end; margin-bottom: 18px; background: #111; }
+.tr-hero .mz-svg, .tr-band .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,6,20,.86), rgba(8,6,20,.45) 60%, rgba(8,6,20,.2)); }
+.tr-hero > div { position: relative; z-index: 1; padding: 30px 32px; max-width: 720px; }
+.tr-hero small { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ffd6a0; }
+.tr-hero h2 { color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.1; margin: .25em 0 .4em; }
+.tr-hero p { color: rgba(255,255,255,.88); margin: 0; font-size: 1.02rem; }
+.tr-sec { margin-top: 56px; scroll-margin-top: 90px; }
+.tr-sec > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; margin-bottom: 14px; }
+.tr-sec h2 { margin: 0; font-size: 1.55rem; }
+.tr-sec h2 span { font-size: 1.6rem; margin-right: .3em; }
+.tr-sec header p { margin: 0; color: var(--text-2); font-size: .95rem; max-width: 62ch; }
+.tr-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.tr-note { font-size: .8rem; color: var(--text-3); margin: 10px 0 0; }
+.tr-thermo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.tr-th { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.tr-tube { position: relative; width: 26px; height: 170px; border-radius: 13px 13px 0 0; background: var(--surface-2); border: 2px solid var(--border); border-bottom: 0; }
+.tr-tube i { position: absolute; left: 3px; right: 3px; bottom: 0; border-radius: 9px 9px 0 0; background: var(--accent); height: 0; transition: height 1.1s cubic-bezier(.2,.8,.2,1); }
+.tr-bulb { width: 44px; height: 44px; margin-top: -10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--border); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .8rem; position: relative; z-index: 1; }
+.tr-th b { font-size: .86rem; line-height: 1.2; color: var(--text); }
+.tr-delta { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); white-space: nowrap; }
+.tr-delta.up { background: var(--warm-soft); color: var(--warm); }
+.tr-delta.dn { background: var(--accent-soft); color: var(--accent); }
+.tr-delta.est { border: 1px dashed currentColor; }
+.tr-race-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.tr-race-ctrl input[type=range] { flex: 1 1 200px; accent-color: var(--accent); }
+.tr-week { font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; min-width: 190px; }
+.tr-week small { display: block; font-family: var(--font-sans); font-weight: 500; font-size: .75rem; color: var(--text-3); }
+.tr-race { position: relative; }
+.tr-row { position: absolute; left: 0; right: 0; height: 34px; display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; transition: transform .7s cubic-bezier(.4,0,.2,1); }
+.tr-row .lb { font-size: .9rem; color: var(--text-2); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-row .bt { position: relative; height: 22px; }
+.tr-row .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; transition: width .7s cubic-bezier(.4,0,.2,1); min-width: 2px; }
+.tr-row .bt span { position: absolute; top: 50%; transform: translateY(-50%); font-size: .82rem; font-weight: 700; color: var(--text); padding-left: 6px; transition: left .7s cubic-bezier(.4,0,.2,1); white-space: nowrap; }
+.tr-row.is-first .bt i { background: var(--warm); }
+.tr-inc { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--warm); border: 1px dashed var(--warm); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.tr-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+.tr-net svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tr-net .edge { stroke: var(--accent); stroke-linecap: round; transition: opacity .2s; }
+.tr-net .node circle { fill: var(--accent); stroke: var(--surface); stroke-width: 3; cursor: pointer; transition: opacity .2s; }
+.tr-net .node text { font-size: 13px; fill: var(--text); font-family: var(--font-sans); font-weight: 600; pointer-events: none; }
+.tr-net .node .cnt { font-size: 11px; fill: #fff; font-weight: 800; text-anchor: middle; }
+.tr-net.is-focus .edge { opacity: .08; }
+.tr-net.is-focus .edge.on { opacity: .95; }
+.tr-net.is-focus .node { opacity: .35; }
+.tr-net.is-focus .node.on { opacity: 1; }
+.tr-pairs { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.tr-pairs li { counter-increment: p; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); font-size: .9rem; }
+.tr-pairs li:first-child { border-top: 0; }
+.tr-pairs li::before { content: counter(p); font-family: var(--font-serif); font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+.tr-pairs b { font-variant-numeric: tabular-nums; }
+.tr-words { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tr-words h3 { font-family: var(--font-sans); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+.tr-cloud { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.tr-cloud span { font-family: var(--font-serif); font-weight: 700; color: var(--text); line-height: 1.1; cursor: default; }
+.tr-cloud span:nth-child(3n+2) { color: var(--accent); font-style: italic; }
+.tr-cloud span:nth-child(3n) { color: var(--text-2); }
+.tr-rise { list-style: none; margin: 0; padding: 0; }
+.tr-rise li { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: .92rem; }
+.tr-rise li:first-child { border-top: 0; }
+.tr-rise em { font-style: normal; font-weight: 700; color: var(--warm); font-size: .82rem; }
+.tr-bars { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; }
+.tr-bars .lb { font-size: .9rem; color: var(--text-2); white-space: nowrap; }
+.tr-bars .bt { position: relative; height: 18px; }
+.tr-bars .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+.tr-bars .bt span { position: absolute; top: 50%; transform: translateY(-50%); font-size: .8rem; font-weight: 700; padding-left: 6px; white-space: nowrap; }
+.tr-dumb { display: grid; grid-template-columns: 170px 1fr; gap: 10px 14px; align-items: center; }
+.tr-dumb .lb { text-align: right; font-size: .9rem; color: var(--text-2); }
+.tr-dumb .tk { position: relative; height: 26px; border-bottom: 1px solid var(--border); }
+.tr-dumb .ln { position: absolute; top: 50%; height: 2px; background: var(--text-3); transform: translateY(-50%); opacity: .5; }
+.tr-dumb .dt { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); }
+.tr-dumb .dt.f { background: var(--surface); border: 2px solid var(--text-2); }
+.tr-dumb .dt.s { background: var(--warm); border: 2px solid var(--surface); }
+.tr-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .82rem; color: var(--text-2); margin: 0 0 12px; }
+.tr-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.tr-legend i.f { border: 2px solid var(--text-2); }
+.tr-legend i.s { background: var(--warm); }
+.tr-reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tr-read { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.tr-read h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.tr-read p { margin: 0; color: var(--text-2); font-size: .92rem; }
+.tr-bets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.tr-bet { position: relative; border-radius: var(--radius); overflow: hidden; color: #fff; background: #111; min-height: 250px; display: flex; }
+.tr-bet .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tr-bet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.82) 55%); }
+.tr-bet > div { position: relative; z-index: 1; margin-top: auto; padding: 18px; }
+.tr-bet h3 { color: #fff; font-size: 1.1rem; margin: 6px 0 8px; }
+.tr-bet p { margin: 0; font-size: .9rem; color: rgba(255,255,255,.88); }
+.tr-sig { display: inline-flex; align-items: flex-end; gap: 3px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #ffd6a0; }
+.tr-sig i { display: inline-block; width: 5px; background: rgba(255,255,255,.3); border-radius: 1px; }
+.tr-sig i.on { background: #ffd6a0; }
+.tr-sig span { margin-left: 6px; }
+.tr-tip { position: fixed; z-index: 70; pointer-events: none; background: var(--text); color: var(--bg); font-size: .82rem; line-height: 1.35; padding: 7px 10px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity .12s; }
+.tr-tip.on { opacity: 1; }
+.tr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) { .tr-two, .tr-words { grid-template-columns: 1fr; } .tr-reads, .tr-bets { grid-template-columns: 1fr; } .tr-bet { min-height: 200px; } }
+@media (max-width: 640px) {
+  .tr-thermo { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; }
+  .tr-tube { height: 120px; }
+  .tr-row, .tr-dumb { grid-template-columns: 110px 1fr; }
+  .tr-row .lb { font-size: .8rem; }
+  .tr-hero > div { padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-tube i, .tr-row, .tr-row .bt i, .tr-row .bt span { transition: none; } }
+</style>
+
+<div class="tr">
+  <div class="tr-nav">
+    <a href="{{ base_path }}/journal-club/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Journal club</a>
+    <nav aria-label="Sections">
+      <a href="#termometro">{% include t.html en="Thermometer" pt="Termômetro" %}</a>
+      <a href="#corrida">{% include t.html en="Topic race" pt="Corrida" %}</a>
+      <a href="#juntos">{% include t.html en="Together" pt="Juntos" %}</a>
+      <a href="#palavras">{% include t.html en="Words" pt="Palavras" %}</a>
+      <a href="#filtro">{% include t.html en="Our filter" pt="Nosso filtro" %}</a>
+      <a href="#rumo">{% include t.html en="Heading" pt="Rumo" %}</a>
+      <a href="{{ base_path }}/journal-club/revista/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {% include t.html en="Magazine" pt="Revista" %}</a>
+    </nav>
+  </div>
+  <div id="tr"><p class="empty-state">{% include t.html en="Loading…" pt="Carregando…" %}</p></div>
+</div>
+<div class="tr-tip" id="tr-tip" role="tooltip"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var BASE = '{{ base_path }}/reader/data/';
+  var $ = function (id) { return document.getElementById(id); };
+  var T = function (en, pt) { return document.documentElement.getAttribute('data-lang') === 'pt' ? pt : en; };
+  var L = function (o) { return o ? T(o.en || o.pt, o.pt || o.en) : ''; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TAGN = { '2D': ['2D materials', 'Materiais 2D'], 'Alótropos de carbono': ['Carbon allotropes', 'Alótropos de carbono'], 'Óptica e éxcitons': ['Optics & excitons', 'Óptica e éxcitons'], 'ML e IA': ['ML & AI', 'ML e IA'], 'Métodos DFT': ['DFT methods', 'Métodos DFT'], 'Superfícies e sensores': ['Surfaces & sensing', 'Superfícies e sensores'], 'Catálise e energia': ['Catalysis & energy', 'Catálise e energia'] };
+  var tn = function (t) { var x = TAGN[t]; return x ? T(x[0], x[1]) : t; };
+  var pDate = function (s) { var p = String(s).slice(0, 10).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var addD = function (s, n) { var d = pDate(s); d.setDate(d.getDate() + n); return iso(d); };
+  var monday = function (s) { var d = pDate(s), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return iso(d); };
+  var fmt = function (s, o) { return pDate(s).toLocaleDateString(T('en-GB', 'pt-BR'), o || { day: 'numeric', month: 'short' }); };
+  var pct = function (x) { return (100 * x).toFixed(x < .1 ? 1 : 0) + '%'; };
+  var H = null, TD = null, raceI = 0, raceTimer = null;
+
+  function sum(from, to) {
+    var o = { n: 0, tags: {}, pares: {}, palavras: {}, editoras: {}, dias: 0 };
+    Object.keys(H.dias).forEach(function (d) {
+      if (d < from || d > to) return; var v = H.dias[d]; o.n += v.n; o.dias++;
+      ['tags', 'pares', 'palavras', 'editoras'].forEach(function (k) { var src = v[k] || {}; Object.keys(src).forEach(function (x) { o[k][x] = (o[k][x] || 0) + src[x]; }); });
+    });
+    return o;
+  }
+  function topics() { return (H.temas && H.temas.length ? H.temas : Object.keys(TAGN)); }
+
+  function hero() {
+    var t = TD || {};
+    return '<section class="tr-hero">' + JCArt.art('espectro', 'hero' + (t.semana || '')) + '<div><small>' + T('Topic bulletin', 'Boletim dos temas') + ' · ' + esc(fmt(H.atualizado, { day: 'numeric', month: 'long', year: 'numeric' })) + '</small><h2>' + esc(L(t.titulo) || T('How our topics are moving', 'Como os temas estão se movendo')) + '</h2><p>' + esc(L(t.resumo)) + '</p></div></section>';
+  }
+
+  function thermo() {
+    var end = H.atualizado, a = sum(addD(end, -6), end), b = sum(addD(end, -13), addD(end, -7));
+    var est = addD(end, -13) < addD(H.coleta_inicio, -6);
+    var ts = topics().slice().sort(function (x, y) { return (a.tags[y] || 0) - (a.tags[x] || 0); });
+    var h = '<section class="tr-sec" id="termometro"><header><h2><span aria-hidden="true">🌡️</span>' + T('This week’s thermometer', 'Termômetro da semana') + '</h2><p>' + T('Share of the week’s papers that touch each topic, and the change from the week before.', 'Fatia dos artigos da semana que tocam cada tema, e a variação em relação à semana anterior.') + '</p></header><div class="tr-card"><div class="tr-thermo">';
+    ts.forEach(function (t) {
+      var s = a.n ? (a.tags[t] || 0) / a.n : 0, s0 = b.n ? (b.tags[t] || 0) / b.n : 0, d = 100 * (s - s0);
+      var cls = Math.abs(d) < 1 ? '' : d > 0 ? 'up' : 'dn', lab = Math.abs(d) < 1 ? T('steady', 'estável') : (d > 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(0) + ' pp';
+      h += '<div class="tr-th" data-tip="' + esc(tn(t) + ': ' + (a.tags[t] || 0) + ' ' + T('of', 'de') + ' ' + a.n + ' ' + T('papers this week', 'artigos nesta semana') + ' (' + pct(s) + '); ' + T('week before', 'semana anterior') + ': ' + pct(s0)) + '"><div class="tr-tube"><i data-h="' + (100 * s / .5).toFixed(1) + '"></i></div><div class="tr-bulb">' + pct(s) + '</div><b>' + esc(tn(t)) + '</b><span class="tr-delta ' + cls + (est ? ' est' : '') + '">' + lab + '</span></div>';
+    });
+    h += '</div><p class="tr-note">' + T('Tube scale: full = 50% of papers. A paper can touch more than one topic. ', 'Escala do tubo: cheio = 50% dos artigos. Um artigo pode tocar mais de um tema. ') + (est ? T('Dashed badges compare with a week before collection started (' + fmt(H.coleta_inicio) + '), so treat them as estimates.', 'Os selos tracejados comparam com uma semana anterior ao início da coleta (' + fmt(H.coleta_inicio) + '); trate como estimativa.') : '') + '</p></div></section>';
+    return h;
+  }
+
+  function weeks() {
+    var W = {};
+    Object.keys(H.dias).forEach(function (d) { var m = monday(d); (W[m] = W[m] || []).push(d); });
+    return Object.keys(W).sort().map(function (m) { var s = sum(m, addD(m, 6)); s.semana = m; s.inc = m < addD(H.coleta_inicio, -6) || addD(m, 6) > H.atualizado; return s; }).filter(function (w) { return w.n > 0; });
+  }
+  function race() {
+    var W = weeks(); RACE = W; raceI = W.length - 1;
+    var h = '<section class="tr-sec" id="corrida"><header><h2><span aria-hidden="true">🏁</span>' + T('Topic race', 'Corrida dos temas') + '</h2><p>' + T('Each week, the share of papers per topic. Press play to watch the ranking change over time.', 'A cada semana, a fatia de artigos por tema. Aperte o play para ver o ranking mudar ao longo do tempo.') + '</p></header><div class="tr-card">' +
+      '<div class="tr-race-ctrl"><button class="btn btn--primary btn--sm" type="button" id="tr-play"><i class="fa-solid fa-play" aria-hidden="true"></i> ' + T('Play', 'Play') + '</button><div class="tr-week" id="tr-week"></div><input type="range" id="tr-slider" min="0" max="' + (W.length - 1) + '" value="' + (W.length - 1) + '" aria-label="' + T('Week', 'Semana') + '"></div>' +
+      '<div class="tr-race" id="tr-race" style="height:' + (topics().length * 40) + 'px">' + topics().map(function (t, i) { return '<div class="tr-row" data-t="' + esc(t) + '"><span class="lb">' + esc(tn(t)) + '</span><span class="bt"><i></i><span></span></span></div>'; }).join('') + '</div>' +
+      '<div class="tr-sr"><table><caption>' + T('Share of papers per topic and week', 'Fatia de artigos por tema e semana') + '</caption><tr><th>' + T('Week', 'Semana') + '</th>' + topics().map(function (t) { return '<th>' + esc(tn(t)) + '</th>'; }).join('') + '</tr>' + W.map(function (w) { return '<tr><td>' + w.semana + '</td>' + topics().map(function (t) { return '<td>' + pct((w.tags[t] || 0) / w.n) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' +
+      '<p class="tr-note">' + T('Weeks marked “partial” are before collection started or are not over yet; shares are more reliable than counts there. The series grows every day and keeps up to two years.', 'Semanas marcadas como “parcial” são anteriores ao início da coleta ou ainda não terminaram; nelas, as fatias são mais confiáveis que as contagens. A série cresce todo dia e guarda até dois anos.') + '</p></div></section>';
+    return h;
+  }
+  var RACE = [];
+  function drawRace(i) {
+    var w = RACE[i]; if (!w) return;
+    var ts = topics().slice().sort(function (a, b) { return (w.tags[b] || 0) - (w.tags[a] || 0); });
+    var mx = Math.max.apply(null, ts.map(function (t) { return (w.tags[t] || 0) / w.n; }).concat([.01]));
+    document.querySelectorAll('#tr-race .tr-row').forEach(function (r) {
+      var t = r.dataset.t, s = (w.tags[t] || 0) / w.n, k = ts.indexOf(t), wd = 82 * s / mx;
+      r.style.transform = 'translateY(' + (k * 40) + 'px)'; r.classList.toggle('is-first', k === 0);
+      r.querySelector('i').style.width = wd + '%'; var sp = r.querySelector('.bt span'); sp.style.left = wd + '%'; sp.textContent = pct(s) + ' · ' + (w.tags[t] || 0);
+      r.dataset.tip = tn(t) + ': ' + (w.tags[t] || 0) + ' ' + T('of', 'de') + ' ' + w.n + ' ' + T('papers', 'artigos') + ' (' + pct(s) + ')';
+    });
+    $('tr-week').innerHTML = T('Week of ', 'Semana de ') + esc(fmt(w.semana, { day: 'numeric', month: 'short', year: 'numeric' })) + (w.inc ? '<span class="tr-inc">' + T('partial', 'parcial') + '</span>' : '') + '<small>' + w.n + ' ' + T('papers in the feed', 'artigos no feed') + '</small>';
+    $('tr-slider').value = i;
+  }
+  function play() {
+    if (raceTimer) { clearInterval(raceTimer); raceTimer = null; $('tr-play').innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i> Play'; return; }
+    var i = raceI >= RACE.length - 1 ? 0 : raceI; raceI = i; drawRace(i);
+    $('tr-play').innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i> ' + T('Pause', 'Pausar');
+    raceTimer = setInterval(function () { raceI++; if (raceI >= RACE.length) { raceI = RACE.length - 1; play(); return; } drawRace(raceI); }, RM ? 1400 : 1100);
+  }
+
+  function network() {
+    var end = H.atualizado, s = sum(addD(end, -29), end), ts = topics(), n = ts.length, cx = 260, cy = 220, rr = 160;
+    var mxN = Math.max.apply(null, ts.map(function (t) { return s.tags[t] || 0; }).concat([1]));
+    var pairs = Object.keys(s.pares).map(function (k) { return [k, s.pares[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var mxP = pairs.length ? pairs[0][1] : 1, pos = {};
+    ts.forEach(function (t, i) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; pos[t] = [cx + rr * Math.cos(a), cy + rr * Math.sin(a), a]; });
+    var svg = '<svg viewBox="-70 0 660 440" role="img" aria-label="' + esc(T('Network of topics that appear together', 'Rede de temas que aparecem juntos')) + '">';
+    pairs.forEach(function (p) { var ab = p[0].split('|'), A = pos[ab[0]], B = pos[ab[1]]; if (!A || !B) return; svg += '<line class="edge" data-a="' + esc(ab[0]) + '" data-b="' + esc(ab[1]) + '" x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke-width="' + (1 + 13 * p[1] / mxP).toFixed(1) + '" opacity="' + (.15 + .6 * p[1] / mxP).toFixed(2) + '" data-tip="' + esc(tn(ab[0]) + ' + ' + tn(ab[1]) + ': ' + p[1] + ' ' + T('papers', 'artigos')) + '"/>'; });
+    ts.forEach(function (t) { var P = pos[t], r = 12 + 26 * Math.sqrt((s.tags[t] || 0) / mxN), lx = P[0] + Math.cos(P[2]) * (r + 10), ly = P[1] + Math.sin(P[2]) * (r + 10) + 4, anc = Math.cos(P[2]) > .3 ? 'start' : Math.cos(P[2]) < -.3 ? 'end' : 'middle';
+      if (anc === 'middle') ly = P[1] + (Math.sin(P[2]) > 0 ? r + 18 : -r - 8);
+      svg += '<g class="node" data-t="' + esc(t) + '" tabindex="0" data-tip="' + esc(tn(t) + ': ' + (s.tags[t] || 0) + ' ' + T('papers in 30 days', 'artigos em 30 dias')) + '"><circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="' + r.toFixed(1) + '"/><text class="cnt" x="' + P[0].toFixed(1) + '" y="' + (P[1] + 4).toFixed(1) + '">' + (s.tags[t] || 0) + '</text><text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anc + '">' + esc(tn(t)) + '</text></g>'; });
+    svg += '</svg>';
+    return '<section class="tr-sec" id="juntos"><header><h2><span aria-hidden="true">🤝</span>' + T('Who goes with whom', 'Quem anda com quem') + '</h2><p>' + T('Topics that show up in the same paper over the last 30 days. Bigger circles have more papers; thicker lines, more papers in common. Hover or tap a topic.', 'Temas que aparecem no mesmo artigo nos últimos 30 dias. Círculos maiores têm mais artigos; linhas mais grossas, mais artigos em comum. Passe o mouse ou toque num tema.') + '</p></header><div class="tr-two"><div class="tr-card tr-net" id="tr-net">' + svg + '</div><div class="tr-card"><h3 style="margin-top:0;font-size:1.05rem">' + T('Strongest pairs', 'Duplas mais fortes') + '</h3><ol class="tr-pairs">' +
+      pairs.slice(0, 7).map(function (p) { var ab = p[0].split('|'); return '<li><span>' + esc(tn(ab[0])) + ' <span style="color:var(--text-3)">+</span> ' + esc(tn(ab[1])) + '</span><b>' + p[1] + '</b></li>'; }).join('') + '</ol><p class="tr-note">' + T('Number of papers in the last 30 days that touch both topics.', 'Número de artigos nos últimos 30 dias que tocam os dois temas.') + '</p></div></div></section>';
+  }
+
+  function wordsSec() {
+    var end = H.atualizado, a = sum(addD(end, -13), end), b = sum(addD(end, -60), addD(end, -14));
+    var na = Math.max(1, a.n), nb = Math.max(1, b.n);
+    var top = Object.keys(a.palavras).map(function (w) { return [w, a.palavras[w]]; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 26);
+    var rise = Object.keys(a.palavras).filter(function (w) { return a.palavras[w] >= 4; }).map(function (w) { var ra = a.palavras[w] / na, rb = (b.palavras[w] || 0) / nb; return [w, ra, rb, a.palavras[w]]; }).filter(function (x) { return x[1] > x[2] * 1.5; }).sort(function (x, y) { return (y[1] - y[2]) - (x[1] - x[2]); }).slice(0, 8);
+    var mn = top.length ? top[top.length - 1][1] : 1, mx = top.length ? top[0][1] : 1;
+    return '<section class="tr-sec" id="palavras"><header><h2><span aria-hidden="true">💬</span>' + T('Words of the moment', 'Palavras do momento') + '</h2><p>' + T('What titles have been talking about in the last two weeks.', 'Do que os títulos andam falando nas últimas duas semanas.') + '</p></header><div class="tr-words"><div class="tr-card"><h3>' + T('Most frequent in titles', 'Mais frequentes nos títulos') + '</h3><div class="tr-cloud">' +
+      top.map(function (w) { return '<span style="font-size:' + (.95 + 1.5 * (w[1] - mn) / Math.max(1, mx - mn)).toFixed(2) + 'rem" data-tip="' + esc(w[0] + ': ' + w[1] + ' ' + T('titles', 'títulos')) + '">' + esc(w[0]) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="tr-card"><h3>' + T('Rising compared with earlier weeks', 'Subindo em relação às semanas anteriores') + '</h3>' + (rise.length && b.n > 30 && addD(end, -60) >= addD(H.coleta_inicio, -6) ? '<ul class="tr-rise">' + rise.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><em>' + (x[2] ? '×' + (x[1] / x[2]).toFixed(1) : T('new', 'nova')) + '</em></li>'; }).join('') + '</ul><p class="tr-note">' + T('Frequency per paper in the last 14 days divided by the frequency in the 6 weeks before.', 'Frequência por artigo nos últimos 14 dias dividida pela frequência nas 6 semanas anteriores.') + '</p>' : '<p class="tr-note">' + T('Not enough history yet. This list appears as the series grows.', 'Ainda não há histórico suficiente. Esta lista aparece conforme a série cresce.') + '</p>') + '</div></div></section>';
+  }
+
+  function filterSec() {
+    var end = H.atualizado, s = sum(addD(end, -89), end), ts = topics(), P = { n: 0, tags: {} };
+    Object.keys(H.selecoes || {}).forEach(function (k) { var v = H.selecoes[k]; P.n += v.n; Object.keys(v.tags || {}).forEach(function (t) { P.tags[t] = (P.tags[t] || 0) + v.tags[t]; }); });
+    if (!P.n || !s.n) return '';
+    var rows = ts.map(function (t) { return [t, (s.tags[t] || 0) / s.n, (P.tags[t] || 0) / P.n]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); });
+    var mx = Math.max.apply(null, rows.map(function (r) { return Math.max(r[1], r[2]); }).concat([.1])) * 1.08;
+    var x = function (v) { return (100 * v / mx).toFixed(1) + '%'; };
+    var ed = s.editoras, ek = Object.keys(ed).sort(function (a, b) { return ed[b] - ed[a]; }), em = ek.length ? ed[ek[0]] : 1;
+    return '<section class="tr-sec" id="filtro"><header><h2><span aria-hidden="true">🔎</span>' + T('Our filter vs. the literature', 'Nosso filtro vs. a literatura') + '</h2><p>' + T('How the weekly picks compare with the feed. Topics at the top get more attention in the picks than their share of the literature.', 'Como os escolhidos da semana se comparam com o feed. Temas no topo recebem mais atenção na seleção do que sua fatia na literatura.') + '</p></header><div class="tr-two"><div class="tr-card"><div class="tr-legend"><span><i class="f"></i>' + T('share in the feed', 'fatia no feed') + '</span><span><i class="s"></i>' + T('share among the picks', 'fatia entre os escolhidos') + '</span></div><div class="tr-dumb">' +
+      rows.map(function (r) { var lo = Math.min(r[1], r[2]), hi = Math.max(r[1], r[2]); return '<span class="lb">' + esc(tn(r[0])) + '</span><span class="tk" data-tip="' + esc(tn(r[0]) + ' · ' + T('feed', 'feed') + ' ' + pct(r[1]) + ' · ' + T('picks', 'escolhidos') + ' ' + pct(r[2])) + '"><span class="ln" style="left:' + x(lo) + ';width:calc(' + x(hi) + ' - ' + x(lo) + ')"></span><span class="dt f" style="left:' + x(r[1]) + '"></span><span class="dt s" style="left:' + x(r[2]) + '"></span></span>'; }).join('') +
+      '</div><p class="tr-note">' + T('Feed: last 90 days. Picks: all saved weeks (' + Object.keys(H.selecoes).length + ').', 'Feed: últimos 90 dias. Escolhidos: todas as semanas guardadas (' + Object.keys(H.selecoes).length + ').') + '</p></div>' +
+      '<div class="tr-card"><h3 style="margin-top:0;font-size:1.05rem">' + T('Where it gets published', 'Onde se publica') + '</h3><div class="tr-bars">' + ek.map(function (e) { var w = 80 * ed[e] / em; return '<span class="lb">' + esc(e) + '</span><span class="bt" data-tip="' + esc(e + ': ' + ed[e] + ' ' + T('papers in 90 days', 'artigos em 90 dias')) + '"><i style="width:' + w.toFixed(1) + '%"></i><span style="left:' + w.toFixed(1) + '%">' + ed[e] + '</span></span>'; }).join('') + '</div><p class="tr-note">' + T('Papers in the feed by publisher, last 90 days.', 'Artigos no feed por editora, últimos 90 dias.') + '</p></div></div></section>';
+  }
+
+  function rumo() {
+    var t = TD; if (!t) return '';
+    var sig = function (s) { var n = s === 'forte' ? 3 : s === 'medio' ? 2 : 1, lab = n === 3 ? T('strong signal', 'sinal forte') : n === 2 ? T('medium signal', 'sinal médio') : T('weak signal', 'sinal fraco'); return '<span class="tr-sig" aria-label="' + esc(lab) + '">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? 'on' : '') + '" style="height:' + (5 + k * 4) + 'px"></i>'; }).join('') + '<span>' + esc(lab) + '</span></span>'; };
+    var arts = ['rede', 'torcao', 'ions', 'luz', 'cristal'];
+    return '<section class="tr-sec" id="rumo"><header><h2><span aria-hidden="true">🧭</span>' + T('Where things are heading', 'Para onde as coisas vão') + '</h2><p>' + T('A weekly reading of the data and of the papers, with the signals worth watching.', 'Uma leitura semanal dos dados e dos artigos, com os sinais que valem acompanhar.') + '</p></header>' +
+      '<div class="tr-reads">' + (t.leituras || []).map(function (r) { return '<div class="tr-read"><h3>' + esc(L(r.titulo)) + '</h3><p>' + esc(L(r.texto)) + '</p></div>'; }).join('') + '</div>' +
+      '<div class="tr-bets">' + (t.rumo || []).map(function (r, i) { return '<div class="tr-bet">' + JCArt.art(r.arte || arts[i % arts.length], 'bet' + i + (t.semana || '')) + '<div>' + sig(r.sinal) + '<h3>' + esc(L(r.titulo)) + '</h3><p>' + esc(L(r.texto)) + '</p></div></div>'; }).join('') + '</div>' +
+      '<p class="tr-note">' + T('Written each Monday with AI assistance (Claude) from the feed statistics and the week’s papers. Signals are qualitative readings, not forecasts.', 'Escrito toda segunda com ajuda de IA (Claude) a partir das estatísticas do feed e dos artigos da semana. Os sinais são leituras qualitativas, não previsões.') + '</p></section>';
+  }
+
+  function render() {
+    if (!H || !H.dias || !Object.keys(H.dias).length) { $('tr').innerHTML = '<p class="empty-state">' + T('No statistics yet.', 'Ainda não há estatísticas.') + '</p>'; return; }
+    if (raceTimer) { clearInterval(raceTimer); raceTimer = null; }
+    $('tr').innerHTML = hero() + thermo() + race() + network() + wordsSec() + filterSec() + rumo();
+    drawRace(RACE.length - 1); raceI = RACE.length - 1;
+    $('tr-play').addEventListener('click', play);
+    $('tr-slider').addEventListener('input', function (e) { if (raceTimer) play(); raceI = +e.target.value; drawRace(raceI); });
+    var tubes = document.querySelectorAll('.tr-tube i');
+    var fill = function () { tubes.forEach(function (i) { i.style.height = Math.min(100, +i.dataset.h) + '%'; }); };
+    if ('IntersectionObserver' in window && !RM) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { fill(); io.disconnect(); } }); io.observe($('termometro')); } else fill();
+    var net = $('tr-net');
+    var focus = function (t) { net.classList.toggle('is-focus', !!t); net.querySelectorAll('.node').forEach(function (n) { n.classList.toggle('on', n.dataset.t === t); }); net.querySelectorAll('.edge').forEach(function (e) { var on = e.dataset.a === t || e.dataset.b === t; e.classList.toggle('on', on); if (on) { net.querySelector('.node[data-t="' + CSS.escape(e.dataset.a === t ? e.dataset.b : e.dataset.a) + '"]').classList.add('on'); } }); };
+    net.addEventListener('pointerover', function (e) { var n = e.target.closest('.node'); focus(n ? n.dataset.t : null); });
+    net.addEventListener('pointerleave', function () { focus(null); });
+    net.addEventListener('focusin', function (e) { var n = e.target.closest('.node'); if (n) focus(n.dataset.t); });
+    net.addEventListener('focusout', function () { focus(null); });
+  }
+  var tip = $('tr-tip');
+  document.addEventListener('pointermove', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (!el) { tip.classList.remove('on'); return; } tip.textContent = el.dataset.tip; tip.classList.add('on'); var x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY + 16; if (y + tip.offsetHeight > innerHeight - 8) y = e.clientY - tip.offsetHeight - 12; tip.style.left = x + 'px'; tip.style.top = y + 'px'; });
+  document.addEventListener('langchange', render);
+  var get = function (u) { return fetch(BASE + u + '?v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+  Promise.all([get('historico.json').catch(function () { return null; }), get('tendencias.json').catch(function () { return null; })]).then(function (r) { H = r[0]; TD = r[1]; render(); });
+});
+</script>

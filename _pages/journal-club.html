@@ -12,6 +12,7 @@ manifest: /reader/manifest.webmanifest
 app_title: "Journal club"
 ---
 {% include base_path %}
+<script src="{{ base_path }}/assets/js/jc-art.js"></script>
 <style>
 .jc-week { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 0 0 20px; }
 .jc-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; flex: 1 1 320px; max-width: 460px; }
@@ -57,9 +58,35 @@ app_title: "Journal club"
 .jc-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
 .jc-toast.is-on { opacity: 1; }
 .jc-section { margin-top: 48px; }
-.jc-mag { margin-top: 8px !important; font-size: .92rem; }
-.jc-mag a { font-weight: 600; text-decoration: none; }
-.jc-mag a:hover { text-decoration: underline; }
+.jc-feat { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; margin: 0 0 40px; }
+.jc-feat[hidden] { display: none; }
+.jc-mc, .jc-tc { position: relative; display: flex; gap: 22px; align-items: stretch; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 18px; color: var(--text); text-decoration: none !important; transition: box-shadow .2s, transform .2s, border-color .2s; overflow: hidden; }
+.jc-mc:hover, .jc-tc:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--accent); }
+.jc-cover { position: relative; flex: 0 0 150px; aspect-ratio: .72; border-radius: 4px 8px 8px 4px; overflow: hidden; box-shadow: 0 10px 24px rgba(10,14,30,.28), -3px 0 0 rgba(0,0,0,.18) inset; transform: rotate(-2.5deg); transition: transform .3s; }
+.jc-mc:hover .jc-cover { transform: rotate(0deg) scale(1.03); }
+.jc-cover .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jc-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,18,.6), rgba(5,8,18,.05) 40%, rgba(5,8,18,.75)); }
+.jc-cover-in { position: absolute; inset: 0; z-index: 1; padding: 12px 11px; display: flex; flex-direction: column; color: #fff; }
+.jc-cover-in b { font-family: var(--font-serif); font-size: 1.45rem; line-height: .9; letter-spacing: -.03em; }
+.jc-cover-in small { font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,.8); margin-top: 6px; padding-top: 3px; opacity: .9; }
+.jc-cover-in em { margin-top: auto; font-family: var(--font-serif); font-style: normal; font-weight: 700; font-size: .78rem; line-height: 1.12; }
+.jc-cover-in i { position: absolute; right: 8px; top: 44%; width: 34px; height: 34px; border-radius: 50%; background: #ffd25e; color: #2a1d05; font-style: normal; font-weight: 800; font-size: .7rem; display: grid; place-items: center; transform: rotate(12deg); }
+.jc-mb { display: flex; flex-direction: column; min-width: 0; }
+.jc-kick { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.jc-mb h2 { font-size: 1.55rem; line-height: 1.15; margin: 0 0 8px; }
+.jc-mb p { color: var(--text-2); font-size: .95rem; margin: 0 0 12px; }
+.jc-go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--accent); }
+.jc-tc { flex-direction: column; gap: 0; padding: 0; color: #fff; background: #111; min-height: 220px; }
+.jc-tc .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jc-tc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.72)); }
+.jc-tc > div { position: relative; z-index: 1; margin-top: auto; padding: 18px; }
+.jc-tc .jc-kick { color: #ffd6a0; }
+.jc-tc h3 { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.2; margin: 0 0 10px; color: #fff; }
+.jc-tc .jc-go { color: #fff; }
+.jc-spark { display: flex; align-items: flex-end; gap: 3px; height: 30px; margin-bottom: 10px; }
+.jc-spark span { flex: 1; background: #ffd6a0; border-radius: 2px 2px 0 0; opacity: .9; }
+@media (max-width: 860px) { .jc-feat { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .jc-mc { gap: 16px; padding: 14px; } .jc-cover { flex-basis: 108px; } .jc-mb h2 { font-size: 1.2rem; } .jc-mb p { display: none; } .jc-cover-in b { font-size: 1.05rem; } .jc-cover-in em { font-size: .62rem; } }
 @media (max-width: 760px) {
   .jc-pick { padding: 16px; }
   .jc-head h2 { font-size: 1.35rem; }
@@ -68,12 +95,16 @@ app_title: "Journal club"
 @media (prefers-reduced-motion: reduce) { .jc-bar i, .jc-top, .jc-toast { transition: none; } }
 </style>
 
+<div class="jc-feat" id="jc-feat" hidden>
+  <a class="jc-mc" href="{{ base_path }}/journal-club/revista/" id="jc-mc"></a>
+  <a class="jc-tc" href="{{ base_path }}/journal-club/tendencias/" id="jc-tc"></a>
+</div>
+
 <section id="semana" aria-labelledby="jc-week-title">
   <div class="jc-head">
     <div>
       <h2 id="jc-week-title">{% include t.html en="This week's picks" pt="Seleção da semana" %}</h2>
       <p id="jc-week-sub"></p>
-      <p class="jc-mag" id="jc-mag" hidden><a href="{{ base_path }}/journal-club/revista/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> <span id="jc-mag-t">{% include t.html en="Read this week's magazine" pt="Ler a revista da semana" %}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
     </div>
     <label class="sort" id="jc-wkbox" hidden><span>{% include t.html en="Week" pt="Semana" %}</span><select id="jc-wk"></select></label>
   </div>
@@ -344,6 +375,20 @@ document.addEventListener('DOMContentLoaded', function () {
     try { localStorage.setItem('leituras-visita', new Date().toISOString().slice(0, 16) + 'Z'); } catch (e) {}
     if (hashWeek()) showWeek(hashWeek());
   });
-  get('revista.json').then(function (r) { if (r && r.top && r.top.length) $('jc-mag').hidden = false; }).catch(function () {});
+  var REV = null, TEND = null;
+  function feat() {
+    if (!REV && !TEND) return;
+    var rg = function (w) { var a = parseD(w), b = new Date(a); b.setDate(a.getDate() + 4); return a.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short' }) + ' – ' + b.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short' }); };
+    var LL = function (o) { return o ? T(o.en || o.pt, o.pt || o.en) : ''; };
+    if (REV && window.JCArt) {
+      $('jc-mc').innerHTML = '<div class="jc-cover">' + JCArt.art((REV.capa && REV.capa.arte) || 'moire', REV.semana) + '<div class="jc-cover-in"><b>Journal<br>club</b><small>' + T('Issue', 'Edição') + ' ' + (REV.edicao || 1) + '</small><em>' + esc(LL(REV.manchete)) + '</em><i>' + (S0.picks || []).length + '</i></div></div>' +
+        '<div class="jc-mb"><p class="jc-kick">' + T('Weekly magazine', 'Revista da semana') + ' · ' + T('Issue', 'Edição') + ' ' + (REV.edicao || 1) + ' · ' + esc(rg(REV.semana)) + '</p><h2>' + esc(LL(REV.manchete)) + '</h2><p>' + esc(LL(REV.abertura)) + '</p><span class="jc-go"><i class="fa-solid fa-book-open" aria-hidden="true"></i> ' + T('Flip through the magazine', 'Folhear a revista') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>';
+    } else $('jc-mc').hidden = true;
+    var tt = TEND ? LL(TEND.titulo) : T('How our topics are moving', 'Como os temas estão se movendo');
+    $('jc-tc').innerHTML = (window.JCArt ? JCArt.art('espectro', 'tend' + ((TEND && TEND.semana) || '')) : '') + '<div><p class="jc-kick">' + T('Trends', 'Tendências') + '</p><h3>' + esc(tt) + '</h3><span class="jc-go">' + T('Stats and where things are heading', 'Estatísticas e o rumo dos temas') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>';
+    $('jc-feat').hidden = false;
+  }
+  Promise.all([get('revista.json').catch(function () { return null; }), get('tendencias.json').catch(function () { return null; })]).then(function (r) { REV = r[0] && r[0].top ? r[0] : null; TEND = r[1]; feat(); });
+  document.addEventListener('langchange', feat);
 });
 </script>
