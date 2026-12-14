@@ -44,7 +44,7 @@ app_title: "Journal club"
 .jc-item .pub__actions { margin-top: 8px; }
 .jc-new { background: var(--warm-soft); color: var(--warm); }
 .jc-filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.jc-filters .sort select { max-width: 200px; }
+.jc-filters .sort select { max-width: 240px; }
 .btn--sm[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .jc-more { display: flex; justify-content: center; margin-top: 20px; }
 .jc-top { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
@@ -233,9 +233,11 @@ document.addEventListener('DOMContentLoaded', function () {
     $('jc-chips').innerHTML = C.map(function (c) { return '<button class="chip' + (c[0] === tag ? ' is-active' : '') + '" type="button" data-tag="' + esc(c[0]) + '" aria-pressed="' + (c[0] === tag) + '">' + esc(c[1]) + ' <span class="chip__count">' + c[2] + '</span></button>'; }).join('');
   }
   function renderJournals() {
-    var cur = $('jc-journal').value, js = {};
-    M.forEach(function (r) { js[r.journal] = 1; });
-    $('jc-journal').innerHTML = '<option value="">' + T('All', 'Todas') + '</option>' + Object.keys(js).sort().map(function (j) { return '<option' + (j === cur ? ' selected' : '') + '>' + esc(j) + '</option>'; }).join('');
+    var cur = $('jc-journal').value, by = {};
+    M.forEach(function (r) { var e = r.editora || T('Other', 'Outras'); (by[e] = by[e] || {})[r.journal] = (by[e][r.journal] || 0) + 1; });
+    $('jc-journal').innerHTML = '<option value="">' + T('All journals', 'Todas as revistas') + '</option>' + Object.keys(by).sort().map(function (e) {
+      return '<optgroup label="' + esc(e) + '">' + Object.keys(by[e]).sort().map(function (j) { return '<option value="' + esc(j) + '"' + (j === cur ? ' selected' : '') + '>' + esc(j) + ' (' + by[e][j] + ')</option>'; }).join('') + '</optgroup>';
+    }).join('');
   }
   function renderWeeks() {
     if (W.length < 2) return;
