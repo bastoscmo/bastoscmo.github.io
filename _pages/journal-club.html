@@ -6,8 +6,8 @@ permalink: /journal-club/
 wide: true
 eyebrow: "Weekly reading"
 eyebrow_pt: "Leitura semanal"
-lead: "A short weekly pick of new papers in computational materials science, plus a daily feed of everything that matches our research topics."
-lead_pt: "Uma seleção semanal curta de artigos novos em ciência de materiais computacional e um feed diário com tudo o que toca nos temas do grupo."
+lead: "Twenty new papers in computational materials science picked each week, four per day, plus a daily feed of everything that matches our research topics."
+lead_pt: "Vinte artigos novos em ciência de materiais computacional escolhidos por semana, quatro por dia, e um feed diário com tudo o que toca nos temas do grupo."
 manifest: /reader/manifest.webmanifest
 app_title: "Journal club"
 ---
@@ -16,6 +16,7 @@ app_title: "Journal club"
 .jc-week { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 0 0 20px; }
 .jc-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; flex: 1 1 320px; max-width: 460px; }
 .jc-day { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 6px 4px 8px; text-align: center; font-size: .8rem; color: var(--text-3); line-height: 1.2; }
+.jc-day { cursor: pointer; }
 .jc-day b { display: block; color: var(--text); font-size: .88rem; }
 .jc-day.is-today { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .jc-dots { display: flex; justify-content: center; gap: 4px; margin-top: 6px; min-height: 10px; }
@@ -27,7 +28,11 @@ app_title: "Journal club"
 .jc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin: 8px 0 18px; }
 .jc-head h2 { margin: 0; font-size: 1.6rem; }
 .jc-head p { margin: 4px 0 0; color: var(--text-2); font-size: .95rem; }
-.jc-picks { display: flex; flex-direction: column; gap: 14px; }
+.jc-picks { display: flex; flex-direction: column; gap: 28px; }
+.jc-day-group { display: flex; flex-direction: column; gap: 12px; }
+.jc-day-group > h3 { font-family: var(--font-sans); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 0; display: flex; align-items: center; gap: 12px; }
+.jc-day-group > h3::after { content: ""; flex: 1; height: 1px; background: var(--border); order: 1; }
+.jc-day-group > h3 span { order: 2; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .jc-pick { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; transition: box-shadow .2s, opacity .2s; }
 .jc-pick:hover { box-shadow: var(--shadow); }
 .jc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; font-size: .85rem; color: var(--text-3); }
@@ -124,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var aid = function (id) { return 'jc-' + String(id).replace(/\W/g, ''); };
   var DAYS = [['Seg', 'Mon'], ['Ter', 'Tue'], ['Qua', 'Wed'], ['Qui', 'Thu'], ['Sex', 'Fri']];
-  var TAGS = { '2D': ['2D materials', 'Materiais 2D'], 'Alótropos de carbono': ['Carbon allotropes', 'Alótropos de carbono'], 'Óptica e éxcitons': ['Optics & excitons', 'Óptica e éxcitons'], 'ML e IA': ['ML & AI', 'ML e IA'], 'Métodos DFT': ['DFT methods', 'Métodos DFT'], 'Superfícies e sensores': ['Surfaces & sensing', 'Superfícies e sensores'] };
+  var TAGS = { '2D': ['2D materials', 'Materiais 2D'], 'Alótropos de carbono': ['Carbon allotropes', 'Alótropos de carbono'], 'Óptica e éxcitons': ['Optics & excitons', 'Óptica e éxcitons'], 'ML e IA': ['ML & AI', 'ML e IA'], 'Métodos DFT': ['DFT methods', 'Métodos DFT'], 'Superfícies e sensores': ['Surfaces & sensing', 'Superfícies e sensores'], 'Catálise e energia': ['Catalysis & energy', 'Catálise e energia'] };
   var tagName = function (t) { var x = TAGS[t]; return x ? T(x[0], x[1]) : t; };
   var dayName = function (q) {
     q = String(q || '');
@@ -153,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function pickCard(r) {
     var note = T(r.nota_en || r.nota, r.nota), tema = T(r.tema_en || r.tema, r.tema);
     return '<article class="jc-pick' + (read[r.id] ? ' is-read' : '') + '" id="' + aid(r.id) + '" data-id="' + esc(r.id) + '">' +
-      '<div class="jc-meta"><span class="badge">' + esc(tema) + '</span><span class="badge badge--muted"><i class="fa-solid fa-calendar" aria-hidden="true"></i> ' + esc(dayName(r.quando)) + '</span></div>' +
+      '<div class="jc-meta"><span class="badge">' + esc(tema) + '</span></div>' +
       '<h3 class="pub__title"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a></h3>' +
       '<p class="pub__authors">' + esc(shortAu(r.authors)) + '</p>' +
       '<span class="pub__venue">' + esc(r.journal) + ' · ' + esc(fmtD(r.date, { day: 'numeric', month: 'short', year: 'numeric' })) + '</span>' +
@@ -174,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
       html = DAYS.map(function (d, i) {
         var dt = new Date(d0); dt.setDate(d0.getDate() + i);
         var ps = S.picks.filter(function (x) { return String(x.quando).indexOf(d[0]) === 0; });
-        return '<div class="jc-day' + (dt.getTime() === today.getTime() ? ' is-today' : '') + '"><b>' + T(d[1], d[0]) + '</b>' + dt.getDate() +
+        return '<div class="jc-day' + (dt.getTime() === today.getTime() ? ' is-today' : '') + '" data-day="' + d[0] + '"><b>' + T(d[1], d[0]) + '</b>' + dt.getDate() +
           '<div class="jc-dots">' + ps.map(function (x) { return '<button class="jc-dot' + (read[x.id] ? ' is-read' : '') + '" type="button" data-go="' + esc(x.id) + '" aria-label="' + esc(x.title) + '"></button>'; }).join('') + '</div></div>';
       }).join('');
       var dEnd = new Date(d0); dEnd.setDate(d0.getDate() + 4);
@@ -184,7 +189,20 @@ document.addEventListener('DOMContentLoaded', function () {
     var n = S.picks.filter(function (x) { return read[x.id]; }).length;
     $('jc-prog-t').textContent = T(n + ' of ' + S.picks.length + ' read', n + ' de ' + S.picks.length + ' lidos');
     $('jc-prog-b').style.width = (S.picks.length ? 100 * n / S.picks.length : 0) + '%';
-    $('jc-picks').innerHTML = S.picks.length ? S.picks.map(pickCard).join('') : '<p class="empty-state">' + T("This week's picks are not out yet.", 'A seleção desta semana ainda não saiu.') + '</p>';
+    if (!S.picks.length) { $('jc-picks').innerHTML = '<p class="empty-state">' + T("This week's picks are not out yet.", 'A seleção desta semana ainda não saiu.') + '</p>'; return; }
+    var order = DAYS.map(function (d) { return d[0]; }), groups = {}, keys = [];
+    S.picks.forEach(function (x) {
+      var k = String(x.quando || '').slice(0, 3); if (order.indexOf(k) < 0) k = 'other';
+      if (!groups[k]) { groups[k] = []; keys.push(k); } groups[k].push(x);
+    });
+    var rank = function (k) { var i = order.indexOf(k); return i < 0 ? 99 : i; };
+    keys.sort(function (a, b) { return rank(a) - rank(b); });
+    $('jc-picks').innerHTML = keys.map(function (k) {
+      var i = order.indexOf(k), label = i < 0 ? T('Optional', 'Opcional') : T(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][i], ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'][i]);
+      if (i >= 0 && p.length === 3) { var dd = new Date(p[0], p[1] - 1, p[2] + i); label += ', ' + dd.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short' }); }
+      var n = groups[k].length, done = groups[k].filter(function (x) { return read[x.id]; }).length;
+      return '<div class="jc-day-group" id="jc-day-' + k + '"><h3>' + esc(label) + ' <span>' + T(done + '/' + n + ' read', done + '/' + n + ' lidos') + '</span></h3>' + groups[k].map(pickCard).join('') + '</div>';
+    }).join('');
   }
 
   function filtered() {
@@ -276,6 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
       $('jc-prog-t').textContent = T(n + ' of ' + S.picks.length + ' read', n + ' de ' + S.picks.length + ' lidos');
       $('jc-prog-b').style.width = (S.picks.length ? 100 * n / S.picks.length : 0) + '%';
       document.querySelectorAll('.jc-dot[data-go="' + CSS.escape(id) + '"]').forEach(function (d) { d.classList.toggle('is-read', !!read[id]); });
+      document.querySelectorAll('.jc-day-group').forEach(function (g) { var a = g.querySelectorAll('.jc-pick'), d = g.querySelectorAll('.jc-pick.is-read'); g.querySelector('h3 span').textContent = T(d.length + '/' + a.length + ' read', d.length + '/' + a.length + ' lidos'); });
       return;
     }
     if ((b = e.target.closest('[data-save]'))) {
@@ -293,6 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     if ((b = e.target.closest('[data-tag]'))) { tag = b.dataset.tag; shown = PAGE; renderChips(); renderFeed(); return; }
+    if (!e.target.closest('[data-go]') && (b = e.target.closest('.jc-day[data-day]'))) { var g = $('jc-day-' + b.dataset.day); if (g) g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     if ((b = e.target.closest('[data-go]'))) { var el = $(aid(b.dataset.go)); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }
   });
   $('jc-q').addEventListener('input', function () { shown = PAGE; renderFeed(); });
