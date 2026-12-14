@@ -19,6 +19,9 @@ main:
   - title: "Software"
     title_pt: "Software"
     url: /development/
+  - title: "Journal club"
+    title_pt: "Journal club"
+    url: /journal-club/
   - title: "Blog"
     title_pt: "Blog"
     url: /year-archive/

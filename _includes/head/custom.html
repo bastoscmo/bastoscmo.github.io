@@ -13,7 +13,10 @@
 <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg"/>
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32"/>
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192"/>
-<link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
+{% if page.manifest %}<link rel="manifest" href="{{ base_path }}{{ page.manifest }}"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="{{ page.app_title | default: page.title }}"/>{% else %}<link rel="manifest" href="{{ base_path }}/images/manifest.json"/>{% endif %}
 <link rel="icon" href="{{ base_path }}/images/favicon.ico"/>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)"/>
