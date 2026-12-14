@@ -1,219 +1,497 @@
 ---
-layout: archive
+layout: default
 title: "Weekly magazine"
 title_pt: "Revista da semana"
 permalink: /journal-club/revista/
-wide: true
-eyebrow: "Journal club"
-eyebrow_pt: "Journal club"
-lead: "The five most interesting papers of the week told as short features, plus a quick tour of the rest."
-lead_pt: "Os cinco artigos mais interessantes da semana contados em matérias curtas, e um giro rápido pelo resto."
 manifest: /reader/manifest.webmanifest
 app_title: "Journal club"
 ---
 {% include base_path %}
 <style>
-.rv { max-width: 980px; }
-.rv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 22px; }
-.rv-bar a { font-size: .92rem; }
-.rv-cover { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 36px 30px; overflow: hidden; }
-.rv-cover::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warm)); }
-.rv-mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; border-bottom: 2px solid var(--text); padding-bottom: 10px; margin-bottom: 22px; }
-.rv-mast b { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; }
-.rv-mast span { font-size: .85rem; color: var(--text-3); }
-.rv-cover h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.12; margin: 0 0 14px; letter-spacing: -.02em; }
-.rv-open { font-size: 1.08rem; color: var(--text-2); margin: 0 0 26px; max-width: 62ch; }
-.rv-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; }
-.rv-label { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
-.rv-toc { list-style: none; margin: 0; padding: 0; counter-reset: rv; }
-.rv-toc li { counter-increment: rv; display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 9px 0; border-top: 1px solid var(--border); }
-.rv-toc li::before { content: counter(rv, decimal-leading-zero); font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; color: var(--accent); line-height: 1.3; }
-.rv-toc a { color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.35; }
-.rv-toc a:hover { color: var(--accent); }
-.rv-toc small { grid-column: 2; color: var(--text-3); font-size: .8rem; }
-.rv-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
-.rv-num { background: var(--surface); padding: 14px 16px; }
-.rv-num b { display: block; font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.05; color: var(--text); }
-.rv-num span { font-size: .8rem; color: var(--text-3); }
-.rv-num--wide { grid-column: 1 / -1; }
-.rv-num--wide b { font-size: 1.05rem; font-family: var(--font-sans); }
-.rv-story { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0 26px; margin-top: 64px; scroll-margin-top: 90px; }
-.rv-n { font-family: var(--font-serif); font-size: 3.6rem; font-weight: 700; line-height: .9; color: var(--accent); opacity: .85; }
-.rv-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; font-size: .85rem; color: var(--text-3); }
-.rv-story h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.18; margin: 0 0 10px; letter-spacing: -.015em; }
-.rv-deck { font-family: var(--font-serif); font-style: italic; font-size: 1.12rem; color: var(--text-2); margin: 0 0 14px; }
-.rv-src { font-size: .88rem; color: var(--text-3); margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-.rv-src a { color: var(--text-2); font-weight: 600; }
-.rv-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 0 32px; align-items: start; }
-.rv-text p { font-size: 1.02rem; line-height: 1.75; margin: 0 0 1em; max-width: 66ch; }
-.rv-text p:first-child::first-letter { float: left; font-family: var(--font-serif); font-weight: 700; font-size: 3.3em; line-height: .82; padding: 6px 8px 0 0; color: var(--accent); }
-.rv-side { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
-.rv-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; font-size: .88rem; }
-.rv-box dt { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin-top: 10px; }
-.rv-box dt:first-child { margin-top: 0; }
-.rv-box dd { margin: 2px 0 0; color: var(--text); }
-.rv-box ul { list-style: none; margin: 6px 0 0; padding: 0; }
-.rv-box li { padding: 5px 0; border-top: 1px solid var(--border); line-height: 1.35; }
-.rv-box li:first-child { border-top: 0; }
-.rv-box li a { color: var(--text-2); text-decoration: none; }
-.rv-box li a:hover { color: var(--accent); }
-.rv-story .pub__actions { margin-top: 6px; }
-.rv-story .pub__abstract { margin-top: 12px; }
-.rv-tour { margin-top: 80px; }
-.rv-tour > h2 { display: flex; align-items: center; gap: 14px; font-size: 1.6rem; margin: 0 0 6px; }
-.rv-tour > h2::after { content: ""; flex: 1; height: 2px; background: var(--text); }
-.rv-tour > p { color: var(--text-2); margin: 0 0 22px; }
-.rv-cols { columns: 2 320px; column-gap: 28px; }
-.rv-theme { break-inside: avoid; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 6px; margin: 0 0 20px; }
-.rv-theme h3 { font-family: var(--font-sans); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
-.rv-theme ol { list-style: none; margin: 0; padding: 0; }
-.rv-theme li { padding: 10px 0; border-top: 1px solid var(--border); }
-.rv-theme li:first-child { border-top: 0; }
-.rv-theme a { color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.4; }
-.rv-theme a:hover { color: var(--accent); }
-.rv-theme small { display: block; margin-top: 3px; color: var(--text-3); font-size: .8rem; }
-.rv-empty { padding: 40px 0; }
-.rv-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
-.rv-toast.is-on { opacity: 1; }
-@media (max-width: 860px) {
-  .rv-grid, .rv-body { grid-template-columns: 1fr; }
-  .rv-side { position: static; margin-top: 8px; }
-  .rv-story { grid-template-columns: 1fr; margin-top: 52px; }
-  .rv-n { font-size: 2.6rem; margin-bottom: 6px; }
-  .rv-cover { padding: 26px 20px 22px; }
-}
-@media (prefers-reduced-motion: reduce) { .rv-toast { transition: none; } }
+.mz { --pw: 520px; --ph: 720px; --paper: #fbf7ee; --ink: #1f1c17; --ink-2: #4d473d; --ink-3: #857c6d; --rule: #e3dccd; --hi: #b4442c; --hi-soft: #f3dfd5; padding-top: 18px; padding-bottom: 40px; }
+html[data-theme="dark"] .mz { --paper: #1f2128; --ink: #ece8df; --ink-2: #c3bdb1; --ink-3: #8f897e; --rule: #34363f; --hi: #f08a6b; --hi-soft: #3a2a26; }
+.mz-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 14px; }
+.mz-top h1 { font-size: 1.15rem; margin: 0; letter-spacing: .01em; }
+.mz-top h1 small { font-family: var(--font-sans); font-weight: 500; color: var(--text-3); font-size: .85rem; margin-left: 8px; }
+.mz-top .right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mz-top a { font-size: .9rem; }
+.mz-stage { position: relative; display: flex; justify-content: center; perspective: 2600px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mz-book { position: relative; width: calc(var(--pw) * 2); height: var(--ph); }
+.mz-book.is-single { width: var(--pw); }
+.mz-slot, .mz-leaf { position: absolute; top: 0; width: var(--pw); height: var(--ph); }
+.mz-slot--l { left: 0; }
+.mz-slot--r { left: var(--pw); }
+.is-single .mz-slot--r, .is-single .mz-leaf { left: 0; }
+.mz-leaf { z-index: 5; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.45,.05,.25,1); }
+.mz-leaf.from-r { left: var(--pw); transform-origin: left center; }
+.mz-leaf.from-l { left: 0; transform-origin: right center; }
+.is-single .mz-leaf { transform-origin: left center; }
+.mz-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mz-face--b { transform: rotateY(180deg); }
+.mz-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,0) 40%); opacity: 0; transition: opacity .75s; }
+.mz-leaf.is-turning .mz-face::after { opacity: 1; }
+.mz-page { position: relative; width: 100%; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; box-shadow: 0 10px 30px rgba(20,16,10,.16), 0 1px 3px rgba(20,16,10,.12); font-size: var(--fs, 15px); }
+.mz-slot--l .mz-page, .mz-face--b .mz-page, .from-l .mz-face--a .mz-page { border-radius: 6px 0 0 6px; }
+.mz-slot--r .mz-page, .from-r .mz-face--a .mz-page, .from-l .mz-face--b .mz-page { border-radius: 0 6px 6px 0; }
+.is-single .mz-page { border-radius: 6px; }
+.mz-slot--l .mz-page::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 40px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.09)); pointer-events: none; z-index: 3; }
+.mz-slot--r .mz-page::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 40px; background: linear-gradient(90deg, rgba(0,0,0,.12), rgba(0,0,0,0)); pointer-events: none; z-index: 3; }
+.is-single .mz-page::before { display: none; }
+.mz-blank { background: transparent; box-shadow: none; }
+.mz-blank::before { display: none !important; }
+.mz-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,18,.62) 0%, rgba(5,8,18,.15) 30%, rgba(5,8,18,.1) 50%, rgba(5,8,18,.72) 100%); }
+.mz-scrim--full { background: rgba(5,12,10,.62); }
+.mz-in { position: absolute; inset: 0; padding: 7% 8% 9%; display: flex; flex-direction: column; }
+.mz-fit { flex: 1; min-height: 0; overflow: hidden; }
+.mz-fit.is-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+.mz-folio { position: absolute; bottom: 3.2%; left: 8%; right: 8%; display: flex; justify-content: space-between; font-size: .68em; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); z-index: 2; }
+.mz-art .mz-folio, .mz-cover .mz-folio { color: rgba(255,255,255,.7); }
+.mz-k { font-family: var(--font-sans); font-size: .72em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--hi); margin: 0 0 .6em; }
+.mz-h { font-family: var(--font-serif); font-weight: 700; font-size: 2.05em; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .45em; color: var(--ink); }
+.mz-h2 { font-family: var(--font-serif); font-weight: 700; font-size: 1.45em; line-height: 1.15; margin: 0 0 .5em; color: var(--ink); }
+.mz-p { font-size: 1em; line-height: 1.6; margin: 0 0 .8em; color: var(--ink); hyphens: auto; -webkit-hyphens: auto; text-align: justify; }
+.mz-drop::first-letter { float: left; font-family: var(--font-serif); font-weight: 700; font-size: 3.4em; line-height: .8; padding: .08em .1em 0 0; color: var(--hi); }
+.mz-rule { border: 0; border-top: 1px solid var(--rule); margin: .8em 0; }
+.mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mz-cover .mz-in, .mz-art .mz-in { color: #fff; z-index: 1; }
+.mz-mast { font-family: var(--font-serif); font-weight: 700; font-size: 3.5em; line-height: .9; letter-spacing: -.035em; margin: 0; color: #fff; }
+.mz-mast-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: .72em; letter-spacing: .14em; text-transform: uppercase; border-top: 2px solid rgba(255,255,255,.85); border-bottom: 1px solid rgba(255,255,255,.5); padding: .5em 0; margin: .7em 0 0; color: rgba(255,255,255,.9); }
+.mz-lines { margin-top: auto; }
+.mz-line { margin: 0 0 .9em; max-width: 78%; }
+.mz-line b { display: block; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; color: #ffd6a0; margin-bottom: .2em; }
+.mz-line span { font-family: var(--font-serif); font-size: 1.12em; font-weight: 600; line-height: 1.2; }
+.mz-cover-h { font-family: var(--font-serif); font-weight: 700; font-size: 2.2em; line-height: 1.05; letter-spacing: -.02em; margin: .3em 0 0; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.mz-sticker { position: absolute; right: 7%; top: 27%; width: 6.4em; height: 6.4em; border-radius: 50%; background: #ffd25e; color: #2a1d05; display: grid; place-items: center; text-align: center; transform: rotate(12deg); font-weight: 800; line-height: 1; box-shadow: 0 6px 18px rgba(0,0,0,.25); z-index: 2; }
+.mz-sticker b { display: block; font-family: var(--font-serif); font-size: 2.1em; }
+.mz-sticker small { font-size: .62em; letter-spacing: .08em; text-transform: uppercase; }
+.mz-mast-sub span { white-space: nowrap; }
+.mz-bar { position: absolute; right: 8%; top: 6.5%; z-index: 2; width: 4.6em; opacity: .85; }
+.mz-art-tag { display: inline-block; align-self: flex-start; background: #fff; color: #111; font-size: .7em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: .35em .7em; border-radius: 3px; }
+.mz-art-n { font-family: var(--font-serif); font-size: 7em; font-weight: 700; line-height: .85; color: rgba(255,255,255,.92); margin-top: .1em; text-shadow: 0 4px 30px rgba(0,0,0,.3); }
+.mz-art-bottom { margin-top: auto; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55) 35%); margin-left: -9%; margin-right: -9%; margin-bottom: -10%; padding: 2.6em 9% 3.4em; }
+.mz-art-bottom h3 { font-family: var(--font-serif); font-size: 2em; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .4em; color: #fff; }
+.mz-art-bottom p { font-family: var(--font-serif); font-style: italic; font-size: 1.05em; line-height: 1.4; margin: 0; color: rgba(255,255,255,.88); }
+.mz-src { font-size: .78em; line-height: 1.45; color: var(--ink-3); margin: 0 0 .9em; padding-bottom: .8em; border-bottom: 1px solid var(--rule); }
+.mz-src a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.mz-src a:hover { text-decoration: underline; }
+.mz-quote { font-family: var(--font-serif); font-size: 1.28em; font-style: italic; line-height: 1.3; color: var(--hi); border-top: 3px solid var(--hi); border-bottom: 1px solid var(--rule); padding: .55em 0; margin: .3em 0 1em; text-align: left; }
+.mz-ficha { display: grid; grid-template-columns: auto 1fr; gap: .25em .9em; font-size: .8em; background: var(--hi-soft); border-radius: 4px; padding: .8em 1em; margin: .4em 0 .9em; }
+.mz-ficha dt { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85em; color: var(--ink-3); }
+.mz-ficha dd { margin: 0; color: var(--ink); }
+.mz-acts { display: flex; flex-wrap: wrap; gap: .5em; margin: .2em 0 .8em; }
+.mz-btn { display: inline-flex; align-items: center; gap: .45em; font: inherit; font-size: .78em; font-weight: 600; padding: .5em .9em; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; }
+.mz-btn--fill { background: var(--ink); color: var(--paper); }
+.mz-btn:hover { border-color: var(--hi); color: var(--hi); }
+.mz-btn--fill:hover { background: var(--hi); color: #fff; }
+.mz-see { font-size: .8em; color: var(--ink-3); }
+.mz-see a, .mz-link { color: var(--ink-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; }
+.mz-toc { list-style: none; margin: 0; padding: 0; }
+.mz-toc li { display: grid; grid-template-columns: 2.1em 1fr; gap: .1em .6em; padding: .6em 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.mz-toc li:first-child { border-top: 0; }
+.mz-toc .n { font-family: var(--font-serif); font-weight: 700; font-size: 1.3em; color: var(--hi); }
+.mz-toc button { all: unset; cursor: pointer; font-weight: 650; line-height: 1.3; color: var(--ink); }
+.mz-toc button:hover { color: var(--hi); }
+.mz-toc small { grid-column: 2; font-size: .78em; color: var(--ink-3); }
+.mz-howto { margin-top: auto; display: flex; gap: .8em; align-items: center; font-size: .78em; color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: .8em; }
+.mz-howto i { font-size: 1.4em; color: var(--hi); }
+.mz-sign { font-family: var(--font-serif); font-style: italic; color: var(--ink-2); margin-top: .4em; }
+.mz-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; margin: 0 0 1em; }
+.mz-stat { border-top: 3px solid var(--ink); padding-top: .4em; }
+.mz-stat b { display: block; font-family: var(--font-serif); font-size: 2em; line-height: 1; }
+.mz-stat span { font-size: .72em; color: var(--ink-3); line-height: 1.2; display: block; margin-top: .2em; }
+.mz-chart { display: grid; grid-template-columns: auto 1fr; gap: .35em .7em; align-items: center; font-size: .8em; margin: .3em 0 1em; }
+.mz-chart .lb { color: var(--ink-2); white-space: nowrap; }
+.mz-chart .tr { position: relative; height: 1.15em; }
+.mz-chart .br { position: absolute; left: 0; top: 0; bottom: 0; background: var(--hi); border-radius: 0 4px 4px 0; min-width: 2px; }
+.mz-chart .br.pk { background: var(--ink); height: .32em; top: auto; bottom: -.45em; border-radius: 0 3px 3px 0; }
+.mz-chart .vl { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ink); font-size: .92em; padding-left: .4em; white-space: nowrap; }
+.mz-legend { display: flex; gap: 1em; font-size: .72em; color: var(--ink-3); margin: -.4em 0 .8em; }
+.mz-legend i { display: inline-block; width: 1.1em; height: .7em; border-radius: 2px; background: var(--hi); vertical-align: middle; margin-right: .35em; }
+.mz-legend i.pk { background: var(--ink); height: .3em; }
+.mz-words { display: flex; flex-wrap: wrap; gap: .2em .6em; align-items: baseline; line-height: 1.15; }
+.mz-words span { font-family: var(--font-serif); font-weight: 700; color: var(--ink); }
+.mz-words span:nth-child(3n+2) { color: var(--hi); font-style: italic; }
+.mz-words span:nth-child(3n) { color: var(--ink-2); }
+.mz-note { font-size: .7em; color: var(--ink-3); margin-top: .6em; }
+.mz-band { position: relative; height: 26%; margin: -7.5% -9% 1em; overflow: hidden; }
+.mz-band .mz-svg { position: absolute; }
+.mz-band span { position: absolute; left: 9%; bottom: .8em; z-index: 1; font-size: .7em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.35); padding: .3em .6em; border-radius: 3px; }
+.mz-papers { list-style: none; margin: .4em 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5em; }
+.mz-papers a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 4px; padding: .55em .7em; text-decoration: none; color: var(--ink); font-size: .8em; font-weight: 650; line-height: 1.25; }
+.mz-papers a:hover { border-color: var(--hi); }
+.mz-papers small { display: block; font-weight: 400; color: var(--ink-3); margin-top: .2em; }
+.mz-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45em; margin: .3em 0 1em; }
+.mz-tile { position: relative; aspect-ratio: 1; border-radius: 4px; overflow: hidden; cursor: pointer; border: 0; padding: 0; background: #111; }
+.mz-tile span { position: absolute; left: .5em; right: .5em; bottom: .5em; color: #fff; font-size: .7em; font-weight: 700; line-height: 1.15; text-align: left; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.mz-q { margin: 0 0 1.1em; }
+.mz-q p { font-weight: 700; margin: 0 0 .5em; line-height: 1.35; }
+.mz-q p b { color: var(--hi); font-family: var(--font-serif); margin-right: .3em; }
+.mz-opts { display: flex; flex-direction: column; gap: .35em; }
+.mz-opt { all: unset; cursor: pointer; border: 1px solid var(--rule); border-radius: 6px; padding: .5em .8em; font-size: .88em; line-height: 1.3; color: var(--ink); transition: background .15s, border-color .15s; }
+.mz-opt:hover { border-color: var(--ink-3); }
+.mz-opt.ok { background: #d9efdc; border-color: #2f7a43; color: #133d1f; }
+.mz-opt.no { background: #f6dcd6; border-color: #a53b2a; color: #4a160d; }
+.mz-opt:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.mz-exp { font-size: .8em; color: var(--ink-2); margin: .45em 0 0; }
+.mz-score { font-family: var(--font-serif); font-size: 1.15em; font-weight: 700; color: var(--hi); margin-top: .2em; }
+.mz-eds { list-style: none; margin: .4em 0 0; padding: 0; }
+.mz-eds li { padding: .45em 0; border-top: 1px solid rgba(255,255,255,.25); }
+.mz-eds a { color: #fff; font-weight: 600; text-decoration: none; }
+.mz-eds a:hover { text-decoration: underline; }
+.mz-eds small { display: block; color: rgba(255,255,255,.7); font-size: .78em; }
+.mz-back-p { color: rgba(255,255,255,.85); font-size: .85em; line-height: 1.5; }
+.mz-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+.mz-nav { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+.mz-nav:disabled { opacity: .35; cursor: default; }
+.mz-nav:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.mz-count { min-width: 120px; text-align: center; font-size: .9rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.mz-prog { height: 3px; background: var(--surface-2); border-radius: 2px; overflow: hidden; max-width: 420px; margin: 12px auto 0; }
+.mz-prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+.mz-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 18px; }
+.mz-thumbs button { all: unset; cursor: pointer; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: .82rem; line-height: 1.3; color: var(--text-2); }
+.mz-thumbs button b { display: block; color: var(--accent); font-size: .75rem; }
+.mz-thumbs button[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.mz-hint { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; background: linear-gradient(135deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.08) 50%, rgba(255,255,255,.7) 75%); border-radius: 0 0 6px 0; z-index: 4; pointer-events: none; transition: width .2s, height .2s; }
+.mz-slot--r:hover .mz-hint, .is-single .mz-slot--r:hover .mz-hint { width: 48px; height: 48px; }
+.mz-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+.mz-toast.is-on { opacity: 1; }
+.mz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 520px) { #mz-all .t { display: none; } .mz-ctrl { gap: 10px; } }
+.mz-loading { padding: 80px 0; text-align: center; color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .mz-leaf, .mz-face::after, .mz-prog i, .mz-toast { transition: none !important; } }
 </style>
 
-<div class="rv">
-  <div class="rv-bar">
-    <a href="{{ base_path }}/journal-club/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% include t.html en="Back to the Journal club" pt="Voltar ao Journal club" %}</a>
-    <label class="sort" id="rv-edbox" hidden><span>{% include t.html en="Issue" pt="Edição" %}</span><select id="rv-ed"></select></label>
+<div class="container mz" id="mz">
+  <div class="mz-top">
+    <h1>{% include t.html en="Weekly magazine" pt="Revista da semana" %}<small id="mz-sub"></small></h1>
+    <div class="right">
+      <label class="sort" id="mz-edbox" hidden><span>{% include t.html en="Issue" pt="Edição" %}</span><select id="mz-ed"></select></label>
+      <a href="{{ base_path }}/journal-club/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Journal club</a>
+    </div>
   </div>
-  <div id="rv"><p class="empty-state rv-empty">{% include t.html en="Loading…" pt="Carregando…" %}</p></div>
-
-  <div class="callout" style="margin-top:64px">
-    <div class="callout__label">{% include t.html en="About this magazine" pt="Sobre esta revista" %}</div>
-    <p><span class="l-en">Written each Monday with AI assistance (Claude) from the abstracts of the week's picks. The features summarize the papers' topic and method; they are reading suggestions, not reviews. Always check the original paper.</span><span class="l-pt">Escrita toda segunda com ajuda de IA (Claude) a partir dos resumos da seleção da semana. As matérias resumem o tema e o método dos artigos; são sugestões de leitura, não avaliações. Confira sempre o artigo original.</span></p>
+  <div class="mz-stage" id="mz-stage" aria-live="polite">
+    <div class="mz-book" id="mz-book"><div class="mz-loading">{% include t.html en="Loading…" pt="Carregando…" %}</div></div>
   </div>
+  <div class="mz-ctrl">
+    <button class="mz-nav" id="mz-prev" type="button" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <span class="mz-count" id="mz-count"></span>
+    <button class="mz-nav" id="mz-next" type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button class="btn btn--ghost btn--sm" id="mz-all" type="button" aria-expanded="false" title="All pages"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> <span class="t">{% include t.html en="All pages" pt="Todas as páginas" %}</span></button>
+  </div>
+  <div class="mz-prog"><i id="mz-prog"></i></div>
+  <div class="mz-thumbs" id="mz-thumbs" hidden></div>
 </div>
-<div class="rv-toast" id="rv-toast" role="status" aria-live="polite"></div>
+<div class="mz-toast" id="mz-toast" role="status" aria-live="polite"></div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var BASE = '{{ base_path }}/reader/';
-  var JC = '{{ base_path }}/journal-club/';
+  var BASE = '{{ base_path }}/reader/', JC = '{{ base_path }}/journal-club/';
+  var $ = function (id) { return document.getElementById(id); };
   var T = function (en, pt) { return document.documentElement.getAttribute('data-lang') === 'pt' ? pt : en; };
   var L = function (o) { return o ? (typeof o === 'string' ? o : T(o.en || o.pt, o.pt || o.en)) : ''; };
-  var $ = function (id) { return document.getElementById(id); };
+  var LA = function (o) { return o ? (o[T('en', 'pt')] || o.pt || o.en || []) : []; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var DAYS = { Seg: ['Mon', 'Seg'], Ter: ['Tue', 'Ter'], Qua: ['Wed', 'Qua'], Qui: ['Thu', 'Qui'], Sex: ['Fri', 'Sex'] };
-  var day = function (q) { q = String(q || ''); var d = DAYS[q.slice(0, 3)]; return d ? T(d[0], d[1]) + q.slice(3) : ''; };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
   var parseD = function (s) { var p = String(s).slice(0, 10).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
-  var fmtD = function (s, o) { try { return parseD(s).toLocaleDateString(T('en-GB', 'pt-BR'), o || { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return s; } };
+  var loc = function () { return T('en-GB', 'pt-BR'); };
+  var fmtD = function (s, o) { try { return parseD(s).toLocaleDateString(loc(), o || { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return s; } };
+  var range = function (s) { var a = parseD(s), b = new Date(a); b.setDate(a.getDate() + 4); return a.toLocaleDateString(loc(), { day: 'numeric', month: 'short' }) + ' – ' + b.toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }); };
   var shortAu = function (a) { var l = String(a || '').replace(/,? and /, ', ').split(', ').filter(Boolean); return l.length > 3 ? l[0] + ' et al.' : l.join(', '); };
-  var slug = function (i) { return 'materia-' + (i + 1); };
-  var toast = function (t) { var el = $('rv-toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('is-on'); }, 1800); };
-  var R = null, P = {}, E = [];
+  var toast = function (t) { var el = $('mz-toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('is-on'); }, 1800); };
 
-  function range(s) {
-    var d0 = parseD(s), d1 = new Date(d0); d1.setDate(d0.getDate() + 4);
-    return d0.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short' }) + ' – ' + d1.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short', year: 'numeric' });
+  /* ---------- generative art ---------- */
+  function rng(seed) { var a = 0; for (var i = 0; i < seed.length; i++) a = (a * 31 + seed.charCodeAt(i)) | 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var PAL = {
+    moire: ['#0b1d3a', '#132f5c', '#34d3e6', '#ff5fa2', '#ffd25e'],
+    espectro: ['#140f2b', '#2b1858', '#ffb347', '#53e0c3', '#ff6f91'],
+    torcao: ['#06231f', '#0d3b33', '#7cf0c8', '#f6e27a', '#ffffff'],
+    rede: ['#1b1030', '#3a1c5c', '#c58bff', '#5ee7ff', '#ffd25e'],
+    luz: ['#030b1f', '#0e2350', '#8fd3ff', '#ff9ad5', '#fff3b0'],
+    passeio: ['#22120b', '#4a2414', '#ff9f43', '#ffd8a8', '#6ee7ff'],
+    favo: ['#0c1a2b', '#173a5e', '#5ab0ff', '#ff8a5c', '#e8f1ff'],
+    sensor: ['#0d2017', '#1c4a33', '#7be495', '#ffe066', '#ff7a7a'],
+    ions: ['#1d0f12', '#4b1b24', '#ff6b6b', '#ffd166', '#7ae7ff'],
+    cristal: ['#10141f', '#26304a', '#9fb7ff', '#ff9e64', '#f7f7ff']
+  };
+  function bg(p, id) { return '<defs><linearGradient id="g' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[0] + '"/></linearGradient><radialGradient id="r' + id + '" cx=".7" cy=".25" r=".8"><stop offset="0" stop-color="' + p[2] + '" stop-opacity=".28"/><stop offset="1" stop-color="' + p[2] + '" stop-opacity="0"/></radialGradient></defs><rect width="400" height="560" fill="url(#g' + id + ')"/><rect width="400" height="560" fill="url(#r' + id + ')"/>'; }
+  function hexPts(cx, cy, r) { var s = ''; for (var k = 0; k < 6; k++) { var a = Math.PI / 3 * k + Math.PI / 6; s += (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1) + ' '; } return s; }
+  function art(type, seed) {
+    var p = PAL[type] || PAL.moire, R = rng(seed + type), id = (seed + type).replace(/\W/g, '').slice(-10) + Math.floor(R() * 1e6), s = bg(p, id), i, j, x, y;
+    if (type === 'moire' || type === 'torcao') {
+      var th = (type === 'moire' ? 4.2 : 2.6) + R() * 1.5, d = type === 'moire' ? 13 : 11;
+      [0, th].forEach(function (ang, n) {
+        var g = '<g transform="rotate(' + ang.toFixed(2) + ' 200 280)" fill="' + p[2 + n] + '" opacity="' + (n ? .85 : .75) + '">';
+        for (j = -30; j < 52; j++) for (i = -24; i < 40; i++) { x = i * d + (j % 2 ? d / 2 : 0); y = j * d * .866; if (x > -120 && x < 520 && y > -120 && y < 680) g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (type === 'moire' ? 2.3 : 1.8) + '"/>'; }
+        s += g + '</g>';
+      });
+      if (type === 'torcao') { s += '<g stroke="' + p[4] + '" stroke-opacity=".18" stroke-width="1">'; for (i = -20; i < 60; i++) s += '<line x1="' + (i * 14) + '" y1="-50" x2="' + (i * 14 - 120) + '" y2="610"/>'; s += '</g>'; }
+    } else if (type === 'espectro') {
+      for (j = 0; j < 16; j++) {
+        var yb = 120 + j * 24, path = 'M0 ' + yb, c1 = 60 + R() * 60, c2 = 170 + R() * 80, c3 = 290 + R() * 70, a1 = 30 + R() * 60, a2 = 20 + R() * 50, a3 = 10 + R() * 40;
+        for (x = 0; x <= 400; x += 4) { var v = a1 * Math.exp(-Math.pow((x - c1) / 9, 2)) + a2 * Math.exp(-Math.pow((x - c2) / 22, 2)) + a3 * Math.exp(-Math.pow((x - c3) / 45, 2)); path += ' L' + x + ' ' + (yb - v).toFixed(1); }
+        s += '<path d="' + path + '" fill="none" stroke="' + (j % 3 === 0 ? p[3] : j % 3 === 1 ? p[2] : p[4]) + '" stroke-width="1.6" stroke-opacity="' + (.35 + j / 26).toFixed(2) + '"/>';
+      }
+    } else if (type === 'rede') {
+      var layers = [5, 8, 9, 8, 4], nodes = [];
+      layers.forEach(function (n, li) { var col = []; for (i = 0; i < n; i++) col.push([50 + li * 75, 90 + (i + .5) * (380 / n) + (R() - .5) * 14]); nodes.push(col); });
+      s += '<g fill="none" stroke-width="1">';
+      for (var li = 0; li < nodes.length - 1; li++) nodes[li].forEach(function (a) { nodes[li + 1].forEach(function (b) { if (R() < .55) s += '<path d="M' + a[0] + ' ' + a[1].toFixed(1) + ' C' + (a[0] + 38) + ' ' + a[1].toFixed(1) + ' ' + (b[0] - 38) + ' ' + b[1].toFixed(1) + ' ' + b[0] + ' ' + b[1].toFixed(1) + '" stroke="' + (R() < .2 ? p[4] : p[3]) + '" stroke-opacity="' + (.15 + R() * .4).toFixed(2) + '"/>'; }); });
+      s += '</g>';
+      nodes.forEach(function (col) { col.forEach(function (a) { var r = 4 + R() * 6; s += '<circle cx="' + a[0] + '" cy="' + a[1].toFixed(1) + '" r="' + (r + 4).toFixed(1) + '" fill="' + p[2] + '" opacity=".18"/><circle cx="' + a[0] + '" cy="' + a[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + p[2] + '"/>'; }); });
+    } else if (type === 'luz') {
+      for (j = 0; j < 22; j++) for (i = 0; i < 16; i++) { x = 20 + i * 24 + (j % 2) * 12; y = 30 + j * 24; var dd = Math.hypot(x - 200, y - 260); s += '<circle cx="' + x + '" cy="' + y + '" r="' + (1.2 + 2.2 * Math.exp(-dd / 140)).toFixed(2) + '" fill="' + p[4] + '" opacity="' + (.25 + .6 * Math.exp(-dd / 160)).toFixed(2) + '"/>'; }
+      for (i = 1; i < 12; i++) s += '<rect x="' + (200 - i * 17) + '" y="' + (260 - i * 21) + '" width="' + (i * 34) + '" height="' + (i * 42) + '" rx="' + (i * 14) + '" fill="none" stroke="' + (i % 2 ? p[2] : p[3]) + '" stroke-opacity="' + (.9 - i * .07).toFixed(2) + '" stroke-width="' + (i < 4 ? 2.4 : 1.4) + '"/>';
+      s += '<circle cx="200" cy="260" r="10" fill="' + p[4] + '"/><circle cx="200" cy="260" r="34" fill="' + p[4] + '" opacity=".2"/>';
+    } else if (type === 'passeio') {
+      s += '<line x1="0" y1="190" x2="400" y2="190" stroke="' + p[4] + '" stroke-dasharray="6 6" stroke-width="1.5" opacity=".8"/>';
+      for (j = 0; j < 9; j++) { var px = 0, py = 420 + (R() - .5) * 60, d2 = 'M0 ' + py.toFixed(1); for (x = 4; x <= 400; x += 4) { py += (R() - .5) * 18 - .9; d2 += ' L' + x + ' ' + py.toFixed(1); } s += '<path d="' + d2 + '" fill="none" stroke="' + (j === 0 ? p[4] : j % 2 ? p[2] : p[3]) + '" stroke-width="' + (j === 0 ? 2.4 : 1.3) + '" stroke-opacity="' + (j === 0 ? 1 : .55) + '"/>'; }
+      for (i = 0; i < 70; i++) s += '<circle cx="' + (R() * 400).toFixed(1) + '" cy="' + (R() * 560).toFixed(1) + '" r="' + (R() * 1.6 + .4).toFixed(2) + '" fill="' + p[3] + '" opacity=".5"/>';
+    } else if (type === 'favo') {
+      var r0 = 22;
+      for (j = -1; j < 16; j++) for (i = -1; i < 11; i++) { x = i * r0 * 1.732 + (j % 2 ? r0 * .866 : 0); y = j * r0 * 1.5; var f = R(), top = y < 280; s += '<polygon points="' + hexPts(x, y, r0 - 2) + '" fill="' + (f < .16 ? (top ? p[2] : p[3]) : 'none') + '" fill-opacity=".85" stroke="' + p[4] + '" stroke-opacity=".35" stroke-width="1.2"/>'; }
+      s += '<line x1="0" y1="280" x2="400" y2="280" stroke="' + p[4] + '" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 5"/>';
+    } else if (type === 'sensor') {
+      for (j = 0; j < 7; j++) for (i = 0; i < 18; i++) { x = i * 26 - (j * 13) + 30; y = 360 + j * 22; s += '<circle cx="' + x + '" cy="' + y + '" r="' + (5 - j * .3).toFixed(1) + '" fill="' + p[2] + '" opacity="' + (1 - j * .1).toFixed(2) + '"/>'; }
+      for (i = 0; i < 9; i++) { x = 40 + i * 40 + (R() - .5) * 20; y = 110 + R() * 190; var c = i % 3 === 0 ? p[4] : p[3]; s += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="350" stroke="' + c + '" stroke-dasharray="3 5" stroke-opacity=".6"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="' + c + '"/><circle cx="' + (x - 11).toFixed(1) + '" cy="' + (y - 6).toFixed(1) + '" r="5" fill="' + c + '" opacity=".8"/><circle cx="' + (x + 11).toFixed(1) + '" cy="' + (y - 6).toFixed(1) + '" r="5" fill="' + c + '" opacity=".8"/>'; }
+    } else if (type === 'ions') {
+      for (j = 0; j < 7; j++) { var yy = 70 + j * 70; s += '<path d="M-10 ' + yy + ' C 120 ' + (yy - 40) + ', 260 ' + (yy + 40) + ', 410 ' + yy + '" fill="none" stroke="' + p[2] + '" stroke-opacity=".25" stroke-width="26" stroke-linecap="round"/>'; for (i = 0; i < 9; i++) { var t = (i + R()) / 9, bx = t * 420 - 10, by = yy + Math.sin(t * Math.PI * 2 - .3) * 22; s += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="' + (3 + R() * 4).toFixed(1) + '" fill="' + (R() < .3 ? p[4] : p[3]) + '"/>'; } }
+    } else if (type === 'cristal') {
+      var u = 34;
+      for (j = 0; j < 9; j++) for (i = 0; i < 7; i++) { x = 30 + i * u * 1.6 + (j % 2) * u * .8; y = 40 + j * u * 1.45; var hl = R() < .18, col = hl ? p[3] : p[2], op = hl ? .95 : .45;
+        s += '<g stroke="' + col + '" stroke-opacity="' + op + '" fill="none" stroke-width="1.3"><polygon points="' + x + ',' + y + ' ' + (x + u * .8) + ',' + (y - u * .45) + ' ' + (x + u * 1.6) + ',' + y + ' ' + (x + u * .8) + ',' + (y + u * .45) + '"' + (hl ? ' fill="' + col + '" fill-opacity=".35"' : '') + '/><line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + u * .8) + '"/><line x1="' + (x + u * 1.6) + '" y1="' + y + '" x2="' + (x + u * 1.6) + '" y2="' + (y + u * .8) + '"/><line x1="' + (x + u * .8) + '" y1="' + (y + u * .45) + '" x2="' + (x + u * .8) + '" y2="' + (y + u * 1.25) + '"/></g>'; }
+    }
+    return '<svg class="mz-svg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
   }
-  function linkTo(id) {
-    var i = R.top.map(function (t) { return t.id; }).indexOf(id), p = P[id];
-    if (!p) return '';
-    var href = i >= 0 ? '#' + slug(i) : p.url;
-    return '<a href="' + esc(href) + '"' + (i >= 0 ? '' : ' target="_blank" rel="noopener"') + '>' + esc(i >= 0 ? L(R.top[i].titulo) : p.title) + '</a>';
+  function barcode(seed) { var R = rng(seed), x = 0, s = ''; while (x < 96) { var w = R() < .5 ? 1 : R() < .7 ? 2 : 3; if (R() < .6) s += '<rect x="' + x + '" y="0" width="' + w + '" height="34" fill="#fff"/>'; x += w + 1; } return '<svg class="mz-bar" viewBox="0 0 100 44" aria-hidden="true">' + s + '<text x="0" y="43" font-size="7" fill="#fff" font-family="monospace">' + seed.replace(/-/g, '') + '</text></svg>'; }
+
+  /* ---------- state ---------- */
+  var R = null, P = {}, A = [], E = [], pages = [], cur = 0, spread = true, busy = false, PW = 520, PH = 720;
+  var PIDX = {};
+
+  function weekStats() {
+    var end = parseD(R.gerado || R.semana), start = new Date(end); start.setDate(end.getDate() - 7);
+    var wk = A.filter(function (a) { var d = parseD(a.date); return d >= start && d <= end; });
+    var tags = {}, pk = {}, words = {}, js = {};
+    wk.forEach(function (a) { (a.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; }); js[a.journal] = 1;
+      String(a.title).toLowerCase().replace(/[^a-zà-ú0-9\- ]/g, ' ').split(/\s+/).forEach(function (w) { if (w.length > 4 && STOP.indexOf(w) < 0 && !/^\d/.test(w)) words[w] = (words[w] || 0) + 1; }); });
+    Object.keys(P).forEach(function (id) { var a = A.filter(function (x) { return x.id === id; })[0]; ((a && a.tags) || []).forEach(function (t) { pk[t] = (pk[t] || 0) + 1; }); });
+    return { n: wk.length, journals: Object.keys(js).length, tags: tags, pk: pk, words: Object.keys(words).map(function (w) { return [w, words[w]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 18) };
   }
-  function cover() {
-    var picks = Object.keys(P).map(function (k) { return P[k]; });
-    var js = {}, tm = {};
-    picks.forEach(function (p) { js[p.journal] = (js[p.journal] || 0) + 1; });
-    (R.giro || []).forEach(function (g) { tm[L(g.tema)] = (g.itens || []).length; });
-    R.top.forEach(function (t) { var k = L(t.chapeu).split(' · ')[0]; tm[k] = (tm[k] || 0); });
-    var topJ = Object.keys(js).sort(function (a, b) { return js[b] - js[a]; })[0] || '';
-    var h = '<header class="rv-cover"><div class="rv-mast"><b>' + T('Journal club weekly', 'Revista da semana') + '</b><span>' + esc(range(R.semana)) + '</span></div>';
-    h += '<h2>' + esc(L(R.manchete)) + '</h2><p class="rv-open">' + esc(L(R.abertura)) + '</p>';
-    h += '<div class="rv-grid"><div><p class="rv-label">' + T('In this issue', 'Nesta edição') + '</p><ol class="rv-toc">' + R.top.map(function (t, i) {
-      var p = P[t.id] || {};
-      return '<li><a href="#' + slug(i) + '">' + esc(L(t.titulo)) + '</a><small>' + esc(L(t.chapeu)) + ' · ' + esc(p.journal || '') + '</small></li>';
-    }).join('') + '<li><a href="#giro">' + T('Quick tour: the other papers', 'Giro rápido: os outros artigos') + '</a><small>' + ((R.giro || []).reduce(function (n, g) { return n + (g.itens || []).length; }, 0)) + ' ' + T('papers in one line each', 'artigos em uma linha cada') + '</small></li></ol></div>';
-    h += '<div><p class="rv-label">' + T('The week in numbers', 'A semana em números') + '</p><div class="rv-nums">' +
-      '<div class="rv-num"><b>' + picks.length + '</b><span>' + T('papers picked', 'artigos escolhidos') + '</span></div>' +
-      '<div class="rv-num"><b>' + Object.keys(js).length + '</b><span>' + T('journals', 'revistas') + '</span></div>' +
-      '<div class="rv-num"><b>' + (R.giro || []).length + '</b><span>' + T('topics in the tour', 'temas no giro') + '</span></div>' +
-      '<div class="rv-num"><b>' + (R.feed || '—') + '</b><span>' + T('papers in the feed', 'artigos no feed') + '</span></div>' +
-      (topJ ? '<div class="rv-num rv-num--wide"><b>' + esc(topJ) + '</b><span>' + T('journal with most picks', 'revista com mais escolhidos') + ' (' + js[topJ] + ')</span></div>' : '') +
-      '</div></div></div></header>';
-    return h;
+  var STOP = ['based', 'using', 'study', 'first-principles', 'principles', 'first', 'their', 'through', 'effect', 'effects', 'properties', 'enhanced', 'efficient', 'performance', 'high-performance', 'insights', 'toward', 'towards', 'induced', 'driven', 'enabling', 'enables', 'materials', 'material', 'between', 'under', 'novel', 'design', 'engineering', 'application', 'applications', 'analysis', 'investigation', 'theoretical', 'strategy', 'control', 'approach', 'improved', 'within', 'without', 'large', 'model', 'large-scale', 'highly', 'stable', 'structure', 'structures', 'electronic', 'high', 'multi', 'two-dimensional'];
+  var TAGN = { '2D': ['2D materials', 'Materiais 2D'], 'Alótropos de carbono': ['Carbon allotropes', 'Alótropos de carbono'], 'Óptica e éxcitons': ['Optics & excitons', 'Óptica e éxcitons'], 'ML e IA': ['ML & AI', 'ML e IA'], 'Métodos DFT': ['DFT methods', 'Métodos DFT'], 'Superfícies e sensores': ['Surfaces & sensing', 'Superfícies e sensores'], 'Catálise e energia': ['Catalysis & energy', 'Catálise e energia'] };
+  var tn = function (t) { var x = TAGN[t]; return x ? T(x[0], x[1]) : t; };
+
+  /* ---------- pages ---------- */
+  function folio(n, label, dark) { return '<div class="mz-folio"><span>' + esc(label || T('Weekly magazine', 'Revista da semana')) + '</span><span>' + n + '</span></div>'; }
+  function build() {
+    pages = []; PIDX = {};
+    var add = function (key, label, html, cls) { PIDX[key] = pages.length; pages.push({ key: key, label: label, html: html, cls: cls || '' }); };
+    var top = R.top || [], giro = R.giro || [], ed = R.edicao || (E.length ? E.length - E.map(function (e) { return e.semana; }).indexOf(R.semana) : 1);
+    /* plan indices first so links can point ahead */
+    var plan = ['capa', 'carta', 'sumario', 'tend', 'dados'];
+    top.forEach(function (t, i) { plan.push('art' + i, 'txt' + i); });
+    plan.push('giro');
+    giro.forEach(function (g, i) { plan.push('tema' + i); });
+    if ((R.quiz || []).length) { plan.push('quiz0'); if (R.quiz.length > 2) plan.push('quiz1'); }
+    plan.push('fim');
+    plan.forEach(function (k, i) { PIDX[k] = i; });
+    var go = function (k, txt) { return '<button class="mz-link" type="button" data-go="' + PIDX[k] + '">' + txt + '</button>'; };
+    var where = function (id) { for (var i = 0; i < top.length; i++) if (top[i].id === id) return 'txt' + i; for (var j = 0; j < giro.length; j++) if ((giro[j].itens || []).some(function (x) { return x.id === id; })) return 'tema' + j; return null; };
+
+    pages.push({ key: 'capa', label: T('Cover', 'Capa'), cls: 'mz-cover', html: art((R.capa && R.capa.arte) || 'moire', R.semana) + '<div class="mz-scrim"></div>' +
+      '<div class="mz-in"><p class="mz-mast">Journal<br>club</p><div class="mz-mast-sub"><span>' + T('Weekly magazine', 'Revista da semana') + ' · ' + T('Issue', 'Edição') + ' ' + ed + '</span><span>' + esc(range(R.semana)) + '</span></div>' +
+      '<div class="mz-lines">' + top.slice(0, 3).map(function (t, i) { return '<p class="mz-line"><b>' + esc(L(t.chapeu)) + ' · p. ' + (PIDX['art' + i] + 1) + '</b><span>' + esc(L(t.titulo)) + '</span></p>'; }).join('') +
+      '<p class="mz-cover-h">' + esc(L(R.manchete)) + '</p></div></div><div class="mz-sticker"><span><b>' + Object.keys(P).length + '</b><small>' + T('papers', 'artigos') + '</small></span></div>' + barcode(R.semana) });
+
+    pages.push({ key: 'carta', label: T('Editor’s letter', 'Carta da semana'), html: '<div class="mz-in"><p class="mz-k">' + T('Editor’s letter', 'Carta da semana') + '</p><h2 class="mz-h">' + esc(L(R.manchete)) + '</h2><div class="mz-fit"><p class="mz-p mz-drop">' + esc(L(R.abertura)) + '</p>' +
+      '<p class="mz-p">' + T('This issue has five features on the most interesting papers of the week, a page on the trends that link them, a quick tour that explains everything else, and a short quiz at the end.', 'Esta edição traz cinco matérias sobre os artigos mais interessantes da semana, uma página com as tendências que os ligam, um giro rápido explicando todo o resto e um quiz curto no fim.') + '</p>' +
+      '<p class="mz-sign">— Journal club</p></div><div class="mz-howto"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span>' + T('Swipe, use the arrow keys or tap the page edges to turn the pages.', 'Deslize, use as setas do teclado ou toque nas bordas para virar as páginas.') + '</span></div></div>' + folio(2) });
+
+    pages.push({ key: 'sumario', label: T('Contents', 'Sumário'), html: '<div class="mz-in"><p class="mz-k">' + T('Contents', 'Sumário') + '</p><h2 class="mz-h2">' + T('In this issue', 'Nesta edição') + '</h2><div class="mz-fit"><ol class="mz-toc">' +
+      [['tend', L(R.tendencias && R.tendencias.titulo) || T('Trends', 'Tendências'), T('Trends', 'Tendências')], ['dados', T('The week in numbers', 'A semana em números'), T('Data', 'Dados')]].concat(top.map(function (t, i) { return ['art' + i, L(t.titulo), L(t.chapeu)]; })).concat([['giro', T('Quick tour: everything else, explained', 'Giro rápido: todo o resto, explicado'), giro.length + ' ' + T('topics', 'temas')]]).concat((R.quiz || []).length ? [['quiz0', T('Quiz of the week', 'Quiz da semana'), (R.quiz || []).length + ' ' + T('questions', 'perguntas')]] : []).map(function (r) {
+        return '<li><span class="n">' + (PIDX[r[0]] + 1) + '</span><button type="button" data-go="' + PIDX[r[0]] + '">' + esc(r[1]) + '</button><small>' + esc(r[2]) + '</small></li>'; }).join('') + '</ol></div></div>' + folio(3) });
+
+    var td = R.tendencias || {};
+    pages.push({ key: 'tend', label: T('Trends', 'Tendências'), html: '<div class="mz-in"><p class="mz-k">' + T('Trends', 'Tendências') + '</p><h2 class="mz-h">' + esc(L(td.titulo) || T('What the week tells us', 'O que a semana conta')) + '</h2><div class="mz-fit">' +
+      LA(td.texto).map(function (x, i) { var m = x.match(/^([^.]+\.)\s*(.*)$/); return '<p class="mz-p' + (i ? '' : ' mz-drop') + '">' + (m ? '<b>' + esc(m[1]) + '</b> ' + esc(m[2]) : esc(x)) + '</p>'; }).join('') + '</div></div>' + folio(4) });
+
+    var st = weekStats(), tk = Object.keys(st.tags).sort(function (a, b) { return st.tags[b] - st.tags[a]; }), mx = Math.max.apply(null, tk.map(function (t) { return st.tags[t]; }).concat([1])), mp = Math.max.apply(null, tk.map(function (t) { return st.pk[t] || 0; }).concat([1]));
+    pages.push({ key: 'dados', label: T('The week in numbers', 'A semana em números'), html: '<div class="mz-in"><p class="mz-k">' + T('Data', 'Dados') + '</p><h2 class="mz-h2">' + T('The week in numbers', 'A semana em números') + '</h2><div class="mz-fit">' +
+      '<div class="mz-stats"><div class="mz-stat"><b>' + st.n + '</b><span>' + T('new papers in the feed', 'artigos novos no feed') + '</span></div><div class="mz-stat"><b>' + st.journals + '</b><span>' + T('journals with matches', 'revistas com artigos') + '</span></div><div class="mz-stat"><b>' + Object.keys(P).length + '</b><span>' + T('picked for you', 'escolhidos para você') + '</span></div></div>' +
+      '<p class="mz-k" style="color:var(--ink-3)">' + T('Papers per topic this week', 'Artigos por tema nesta semana') + '</p><div class="mz-legend"><span><i></i>' + T('in the feed', 'no feed') + '</span><span><i class="pk"></i>' + T('among the picks (own scale)', 'entre os escolhidos (escala própria)') + '</span></div>' +
+      '<div class="mz-chart" role="img" aria-label="' + esc(T('Bar chart of papers per topic', 'Gráfico de barras de artigos por tema')) + '">' + tk.map(function (t) {
+        var v = st.tags[t], w = 100 * v / mx * .82, pv = st.pk[t] || 0;
+        return '<span class="lb">' + esc(tn(t)) + '</span><span class="tr" title="' + esc(tn(t) + ': ' + v + ' ' + T('in the feed', 'no feed') + ', ' + pv + ' ' + T('picked', 'escolhidos')) + '"><span class="br" style="width:' + w.toFixed(1) + '%"></span>' + (pv ? '<span class="br pk" style="width:' + (100 * pv / mp * .82).toFixed(1) + '%"></span>' : '') + '<span class="vl" style="left:' + w.toFixed(1) + '%">' + v + '</span></span>';
+      }).join('') + '</div>' +
+      '<table class="mz-sr"><caption>' + T('Papers per topic', 'Artigos por tema') + '</caption><tr><th>' + T('Topic', 'Tema') + '</th><th>' + T('Feed', 'Feed') + '</th><th>' + T('Picks', 'Escolhidos') + '</th></tr>' + tk.map(function (t) { return '<tr><td>' + esc(tn(t)) + '</td><td>' + st.tags[t] + '</td><td>' + (st.pk[t] || 0) + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="mz-k" style="color:var(--ink-3);margin-top:.6em">' + T('Most frequent words in this week’s titles', 'Palavras mais frequentes nos títulos da semana') + '</p><div class="mz-words">' + st.words.map(function (w) { var sz = .85 + 1.3 * (w[1] - st.words[st.words.length - 1][1]) / Math.max(1, st.words[0][1] - st.words[st.words.length - 1][1]); return '<span style="font-size:' + sz.toFixed(2) + 'em" title="' + w[1] + '×">' + esc(w[0]) + '</span>'; }).join('') + '</div>' +
+      '<p class="mz-note">' + T('Counted from the daily feed, papers published in the 7 days before this issue. A paper can have more than one topic.', 'Contagem feita no feed diário, com artigos publicados nos 7 dias antes desta edição. Um artigo pode ter mais de um tema.') + '</p></div></div>' + folio(5) });
+
+    top.forEach(function (t, i) {
+      var p = P[t.id] || { title: '', url: '#', journal: '' }, paras = LA(t.materia), n = PIDX['art' + i] + 1;
+      pages.push({ key: 'art' + i, label: L(t.titulo), cls: 'mz-art', html: art(t.arte || 'favo', t.id) + '<div class="mz-in"><span class="mz-art-tag">' + esc(L(t.chapeu)) + '</span><div class="mz-art-n">' + String(i + 1).padStart(2, '0') + '</div><div class="mz-art-bottom"><h3>' + esc(L(t.titulo)) + '</h3><p>' + esc(L(t.linha_fina)) + '</p></div></div>' + folio(n, T('Feature', 'Matéria') + ' ' + (i + 1)) });
+      var cx = (t.conexoes || []).map(function (id) { var w = where(id), q = P[id]; if (!w || !q) return ''; var lab = w.indexOf('txt') === 0 ? L(top[+w.slice(3)].titulo) : q.title.slice(0, 60) + (q.title.length > 60 ? '…' : ''); return go(w, esc(lab)) + ' (p. ' + (PIDX[w] + 1) + ')'; }).filter(Boolean);
+      var body = paras.map(function (x, k) { return (k === 2 && t.destaque ? '<p class="mz-quote">“' + esc(L(t.destaque)) + '”</p>' : '') + '<p class="mz-p' + (k ? '' : ' mz-drop') + '">' + esc(x) + '</p>'; }).join('');
+      pages.push({ key: 'txt' + i, label: L(t.titulo) + ' (' + T('text', 'texto') + ')', html: '<div class="mz-in"><p class="mz-src">' + T('Paper', 'Artigo') + ': <a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a> · ' + esc(shortAu(p.authors)) + ' · <i>' + esc(p.journal) + '</i>, ' + esc(fmtD(p.date)) + '</p><div class="mz-fit">' + body +
+        '<dl class="mz-ficha"><dt>' + T('Method', 'Método') + '</dt><dd>' + esc(L(t.ficha && t.ficha.metodo)) + '</dd><dt>' + T('System', 'Sistema') + '</dt><dd>' + esc(L(t.ficha && t.ficha.sistema)) + '</dd></dl>' +
+        '<div class="mz-acts"><a class="mz-btn mz-btn--fill" href="' + esc(p.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Read the paper', 'Ler o artigo') + '</a>' + (p.bibtex ? '<button class="mz-btn" type="button" data-bib="' + esc(t.id) + '"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</button>' : '') + '</div>' +
+        (cx.length ? '<p class="mz-see">' + T('Read it with: ', 'Leia junto com: ') + cx.join(' · ') + '</p>' : '') + '</div></div>' + folio(n + 1, T('Feature', 'Matéria') + ' ' + (i + 1)) });
+    });
+
+    pages.push({ key: 'giro', label: T('Quick tour', 'Giro rápido'), html: '<div class="mz-in"><p class="mz-k">' + T('Quick tour', 'Giro rápido') + '</p><h2 class="mz-h">' + T('Everything else, explained', 'Todo o resto, explicado') + '</h2><div class="mz-fit"><p class="mz-p">' + T('The other papers of the week, grouped by topic. Each page explains what they do and what they have in common. Tap a topic to jump there.', 'Os outros artigos da semana, agrupados por tema. Cada página explica o que eles fazem e o que têm em comum. Toque num tema para ir direto.') + '</p>' +
+      '<div class="mz-mosaic">' + giro.map(function (g, i) { return '<button class="mz-tile" type="button" data-go="' + PIDX['tema' + i] + '">' + art(g.arte || 'favo', 'tile' + i + R.semana) + '<span>' + esc(L(g.tema)) + ' · p. ' + (PIDX['tema' + i] + 1) + '</span></button>'; }).join('') + '</div></div></div>' + folio(PIDX.giro + 1) });
+
+    giro.forEach(function (g, i) {
+      pages.push({ key: 'tema' + i, label: L(g.tema), html: '<div class="mz-in"><div class="mz-band">' + art(g.arte || 'favo', 'band' + i + R.semana) + '<span>' + T('Quick tour', 'Giro rápido') + ' · ' + (i + 1) + '/' + giro.length + '</span></div><h2 class="mz-h2">' + esc(L(g.tema)) + '</h2><div class="mz-fit">' +
+        LA(g.texto).map(function (x, k) { return '<p class="mz-p">' + (k === LA(g.texto).length - 1 && LA(g.texto).length > 1 ? '<b style="color:var(--hi)">' + T('Trend: ', 'Tendência: ') + '</b>' + esc(x.replace(/^(A tendência|The trend)[^:]*:\s*/i, '')) : esc(x)) + '</p>'; }).join('') +
+        '<ul class="mz-papers">' + (g.itens || []).map(function (it) { var p = P[it.id]; return p ? '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(L(it.linha)) + '<small>' + esc(p.journal) + '</small></a></li>' : ''; }).join('') + '</ul></div></div>' + folio(PIDX['tema' + i] + 1, T('Quick tour', 'Giro rápido')) });
+    });
+
+    var qz = R.quiz || [];
+    [qz.slice(0, 2), qz.slice(2)].forEach(function (qs, pi) {
+      if (!qs.length) return;
+      pages.push({ key: 'quiz' + pi, label: T('Quiz', 'Quiz'), html: '<div class="mz-in"><p class="mz-k">' + T('Quiz of the week', 'Quiz da semana') + '</p><h2 class="mz-h2">' + (pi ? T('Two more', 'Mais duas') : T('Were you paying attention?', 'Você prestou atenção?')) + '</h2><div class="mz-fit">' +
+        qs.map(function (q, k) { var qi = pi * 2 + k, w = where(q.id); return '<div class="mz-q" data-q="' + qi + '"><p><b>' + (qi + 1) + '.</b>' + esc(L(q.pergunta)) + '</p><div class="mz-opts">' + (q.opcoes || []).map(function (o, oi) { return '<button class="mz-opt" type="button" data-opt="' + oi + '">' + esc(L(o)) + '</button>'; }).join('') + '</div><p class="mz-exp" hidden>' + esc(L(q.explica)) + (w ? ' ' + go(w, T('See p. ', 'Ver p. ') + (PIDX[w] + 1)) : '') + '</p></div>'; }).join('') +
+        (pi || qz.length <= 2 ? '<p class="mz-score" id="mz-score"></p>' : '') + '</div></div>' + folio(PIDX['quiz' + pi] + 1, 'Quiz') });
+    });
+
+    pages.push({ key: 'fim', label: T('Back cover', 'Contracapa'), cls: 'mz-cover', html: art('torcao', 'fim' + R.semana) + '<div class="mz-scrim mz-scrim--full"></div><div class="mz-in"><p class="mz-k" style="color:#ffd6a0">' + T('Next issue', 'Próxima edição') + '</p><h2 class="mz-h" style="color:#fff">' + T('See you Monday', 'Até segunda') + '</h2><p class="mz-back-p">' + T('A new issue comes out every Monday, together with the twenty picks of the week.', 'Uma nova edição sai toda segunda, junto com os vinte artigos da semana.') + '</p>' +
+      (E.length > 1 ? '<p class="mz-k" style="color:#ffd6a0;margin-top:1em">' + T('Past issues', 'Edições anteriores') + '</p><ul class="mz-eds">' + E.filter(function (e) { return e.semana !== R.semana; }).slice(0, 5).map(function (e) { return '<li><a href="#e' + e.semana + '">' + esc(L(e.manchete) || e.titulo) + '</a><small>' + esc(range(e.semana)) + '</small></li>'; }).join('') + '</ul>' : '') +
+      '<p class="mz-back-p" style="margin-top:auto;font-size:.72em">' + T('Written with AI assistance (Claude) from the abstracts of the week’s picks. Illustrations are generated by code. The texts summarize topic and method and are reading suggestions, not reviews; always check the original paper.', 'Escrita com ajuda de IA (Claude) a partir dos resumos dos artigos da semana. As ilustrações são geradas por código. Os textos resumem tema e método e são sugestões de leitura, não avaliações; confira sempre o artigo original.') + '</p><p style="margin:.6em 0 0"><a class="mz-btn" style="color:#fff;border-color:#fff" href="' + JC + '"><i class="fa-solid fa-list" aria-hidden="true"></i> Journal club</a></p></div>' + folio(pages.length + 1) });
   }
-  function story(t, i) {
-    var p = P[t.id] || { title: '', url: '#', journal: '', authors: '' };
-    var paras = (t.materia && (t.materia[T('en', 'pt')] || t.materia.pt)) || [];
-    var ab = p.resumo || p.abstract;
-    var h = '<article class="rv-story" id="' + slug(i) + '"><div class="rv-n">' + String(i + 1).padStart(2, '0') + '</div><div>';
-    h += '<div class="rv-kicker"><span class="badge">' + esc(L(t.chapeu)) + '</span>' + (p.quando ? '<span>' + T('Suggested for ', 'Sugerido para ') + esc(day(p.quando)) + '</span>' : '') + '</div>';
-    h += '<h3>' + esc(L(t.titulo)) + '</h3><p class="rv-deck">' + esc(L(t.linha_fina)) + '</p>';
-    h += '<p class="rv-src">' + T('Paper: ', 'Artigo: ') + '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a> · ' + esc(shortAu(p.authors)) + ' · <i>' + esc(p.journal) + '</i>, ' + esc(fmtD(p.date)) + '</p>';
-    h += '<div class="rv-body"><div class="rv-text">' + paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
-      '<div class="pub__actions"><a class="btn btn--primary btn--sm" href="' + esc(p.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Read the paper', 'Ler o artigo') + '</a>' +
-      (ab ? '<button class="btn btn--ghost btn--sm" type="button" data-ab aria-expanded="false"><i class="fa-solid fa-align-left" aria-hidden="true"></i> ' + T('Original abstract', 'Resumo original') + '</button>' : '') +
-      (p.bibtex ? '<button class="btn btn--ghost btn--sm" type="button" data-bib="' + esc(t.id) + '"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</button>' : '') + '</div>' +
-      (ab ? '<div class="pub__abstract" hidden>' + esc(ab) + '</div>' : '') + '</div>';
-    h += '<aside class="rv-side"><dl class="rv-box"><dt>' + T('Method', 'Método') + '</dt><dd>' + esc(L(t.ficha && t.ficha.metodo)) + '</dd><dt>' + T('System', 'Sistema') + '</dt><dd>' + esc(L(t.ficha && t.ficha.sistema)) + '</dd><dt>' + T('Journal', 'Revista') + '</dt><dd>' + esc(p.journal) + '</dd></dl>';
-    var cx = (t.conexoes || []).map(linkTo).filter(Boolean);
-    if (cx.length) h += '<div class="rv-box"><p class="rv-label" style="margin:0">' + T('Read it with', 'Leia junto com') + '</p><ul>' + cx.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
-    h += '</aside></div></div></article>';
-    return h;
+
+  /* ---------- layout & rendering ---------- */
+  function layout() {
+    var st = $('mz-stage'), W = st.clientWidth, vh = window.innerHeight;
+    spread = W >= 900;
+    var maxH = Math.max(420, vh - (spread ? 210 : 200));
+    if (spread) { PW = Math.min(W / 2, maxH * .72, 560); PH = PW / .72; }
+    else { PW = Math.min(W, 560); PH = Math.min(PW / .52, Math.max(460, vh - 235)); }
+    var m = $('mz'); m.style.setProperty('--pw', PW.toFixed(0) + 'px'); m.style.setProperty('--ph', PH.toFixed(0) + 'px'); m.style.setProperty('--fs', Math.max(12.5, Math.min(16.5, PW / 34)).toFixed(2) + 'px');
+    $('mz-book').classList.toggle('is-single', !spread);
   }
-  function tour() {
-    if (!(R.giro || []).length) return '';
-    return '<section class="rv-tour" id="giro"><h2>' + T('Quick tour', 'Giro rápido') + '</h2><p>' + T('Everything else from the week, one line per paper.', 'O resto da semana, uma linha por artigo.') + '</p><div class="rv-cols">' +
-      R.giro.map(function (g) {
-        return '<div class="rv-theme"><h3>' + esc(L(g.tema)) + '</h3><ol>' + (g.itens || []).map(function (it) {
-          var p = P[it.id]; if (!p) return '';
-          return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(L(it.linha)) + '</a><small>' + esc(p.journal) + (p.quando ? ' · ' + esc(day(p.quando)) : '') + '</small></li>';
-        }).join('') + '</ol></div>';
-      }).join('') + '</div><p style="margin-top:8px"><a class="btn btn--ghost btn--sm" href="' + JC + (E[0] && R.semana !== E[0].semana ? '#semana-' + R.semana : '') + '"><i class="fa-solid fa-list" aria-hidden="true"></i> ' + T('See all picks with notes in the Journal club', 'Ver todos os escolhidos com notas no Journal club') + '</a></p></section>';
+  function pageEl(i) {
+    if (i < 0 || i >= pages.length) return '<div class="mz-page mz-blank"></div>';
+    var p = pages[i]; return '<div class="mz-page ' + p.cls + '" data-p="' + i + '">' + p.html + '</div>';
+  }
+  function fit(root) {
+    root.querySelectorAll('.mz-fit').forEach(function (f) {
+      f.classList.remove('is-scroll'); f.style.fontSize = '';
+      var s = 1; while (f.scrollHeight > f.clientHeight + 1 && s > .8) { s -= .04; f.style.fontSize = s + 'em'; }
+      if (f.scrollHeight > f.clientHeight + 1) f.classList.add('is-scroll');
+    });
+  }
+  function view() {
+    if (spread) { var r = cur === 0 ? 0 : (cur % 2 ? cur + 1 : cur); return [r - 1, r]; }
+    return [cur];
   }
   function render() {
-    if (!R || !R.top) { $('rv').innerHTML = '<p class="empty-state rv-empty">' + T("This week's issue is not out yet.", 'A edição desta semana ainda não saiu.') + ' <a href="' + JC + '">' + T('See the picks', 'Ver a seleção') + '</a></p>'; return; }
-    $('rv').innerHTML = cover() + R.top.map(story).join('') + tour();
-    if (E.length > 1) {
-      $('rv-ed').innerHTML = E.map(function (e, i) { return '<option value="' + esc(e.semana) + '">' + esc(fmtD(e.semana)) + (i ? '' : ' (' + T('latest', 'atual') + ')') + '</option>'; }).join('');
-      $('rv-ed').value = R.semana; $('rv-edbox').hidden = false;
+    var v = view(), b = $('mz-book');
+    if (spread) b.innerHTML = '<div class="mz-slot mz-slot--l">' + (v[0] >= 0 ? pageEl(v[0]) : '<div class="mz-page mz-blank"></div>') + '</div><div class="mz-slot mz-slot--r">' + pageEl(v[1]) + (v[1] < pages.length - 1 ? '<span class="mz-hint"></span>' : '') + '</div>';
+    else b.innerHTML = '<div class="mz-slot mz-slot--r">' + pageEl(v[0]) + (v[0] < pages.length - 1 ? '<span class="mz-hint"></span>' : '') + '</div>';
+    fit(b);
+    var shown = v.filter(function (x) { return x >= 0 && x < pages.length; });
+    $('mz-count').textContent = shown.map(function (x) { return x + 1; }).join('–') + ' / ' + pages.length;
+    $('mz-prev').disabled = cur <= 0; $('mz-next').disabled = shown[shown.length - 1] >= pages.length - 1;
+    $('mz-prog').style.width = (100 * (shown[shown.length - 1] + 1) / pages.length) + '%';
+    document.querySelectorAll('#mz-thumbs button').forEach(function (t) { t.setAttribute('aria-current', shown.indexOf(+t.dataset.go) >= 0); });
+    var h = '#' + (E[0] && R.semana !== E[0].semana ? 'e' + R.semana + '-' : '') + 'p' + (cur + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+    try { localStorage.setItem('mz-pag-' + R.semana, cur); } catch (e) {}
+  }
+  function norm(i) { i = Math.max(0, Math.min(pages.length - 1, i)); if (spread && i > 0 && i % 2 === 0) i -= 1; return i; }
+  function flip(dir) {
+    if (busy) return;
+    var v = view(), target;
+    if (spread) target = dir > 0 ? v[1] + 1 : v[0] - 2; else target = cur + dir;
+    if (spread && dir < 0 && v[0] <= 0) return;
+    if (target < 0 || target >= pages.length + (spread ? 1 : 0)) return;
+    target = norm(Math.max(0, target));
+    if (target === cur) return;
+    turn(dir, target);
+  }
+  function turn(dir, target) {
+    var b = $('mz-book');
+    if (RM.matches) { cur = target; render(); return; }
+    busy = true;
+    var v = view(), leaf = document.createElement('div');
+    if (spread) {
+      var nv = (function () { var c = cur; cur = target; var x = view(); cur = c; return x; })();
+      if (dir > 0) { b.querySelector('.mz-slot--r').innerHTML = pageEl(nv[1]); leaf.className = 'mz-leaf from-r'; leaf.innerHTML = '<div class="mz-face mz-face--a">' + pageEl(v[1]) + '</div><div class="mz-face mz-face--b">' + pageEl(nv[0]) + '</div>'; }
+      else { b.querySelector('.mz-slot--l').innerHTML = nv[0] >= 0 ? pageEl(nv[0]) : '<div class="mz-page mz-blank"></div>'; leaf.className = 'mz-leaf from-l'; leaf.innerHTML = '<div class="mz-face mz-face--a">' + pageEl(v[0]) + '</div><div class="mz-face mz-face--b">' + pageEl(nv[1]) + '</div>'; }
+    } else {
+      if (dir > 0) { b.querySelector('.mz-slot--r').innerHTML = pageEl(target); leaf.className = 'mz-leaf'; leaf.innerHTML = '<div class="mz-face mz-face--a">' + pageEl(cur) + '</div><div class="mz-face mz-face--b"><div class="mz-page"></div></div>'; }
+      else { leaf.className = 'mz-leaf'; leaf.style.transform = 'rotateY(-180deg)'; leaf.innerHTML = '<div class="mz-face mz-face--a">' + pageEl(target) + '</div><div class="mz-face mz-face--b"><div class="mz-page"></div></div>'; }
     }
-    document.title = L(R.manchete) + ' · ' + T('Weekly magazine', 'Revista da semana');
+    b.appendChild(leaf); fit(b);
+    void leaf.offsetWidth;
+    leaf.classList.add('is-turning');
+    leaf.style.transform = spread ? (dir > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)') : (dir > 0 ? 'rotateY(-180deg)' : 'rotateY(0deg)');
+    if (!spread && dir > 0) leaf.style.opacity = '0', leaf.style.transition = 'transform .75s cubic-bezier(.45,.05,.25,1), opacity .3s .45s';
+    var done = false, end = function () { if (done) return; done = true; cur = target; busy = false; render(); };
+    leaf.addEventListener('transitionend', function (e) { if (e.propertyName === 'transform') end(); });
+    setTimeout(end, 950);
   }
-  var get = function (u) { return fetch(BASE + u + (u.indexOf('?') < 0 ? '?v=' : '&v=') + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
-  function load(week) {
-    var e = E.filter(function (x) { return x.semana === week; })[0];
-    var rf = e && E[0] && week !== E[0].semana ? e.arquivo : 'data/revista.json';
-    var sf = e && E[0] && week !== E[0].semana ? 'data/selecoes/' + week + '.json' : 'data/selection.json';
-    return Promise.all([get(rf), get(sf).catch(function () { return { picks: [] }; }), get('data/articles.json').then(function (a) { return (a.articles || []).length; }).catch(function () { return 0; })]).then(function (res) {
-      R = res[0]; P = {}; (res[1].picks || []).forEach(function (p) { P[p.id] = p; });
-      if (res[2] && (!E[0] || R.semana === E[0].semana)) R.feed = res[2];
-      render();
-    }).catch(function () { R = null; render(); });
+  function goTo(i) { i = norm(i); if (i === cur) return; var v = view(); if (Math.abs(i - cur) <= (spread ? 2 : 1)) turn(i > cur ? 1 : -1, i); else { cur = i; render(); } }
+  function thumbs() {
+    $('mz-thumbs').innerHTML = pages.map(function (p, i) { return '<button type="button" data-go="' + i + '"><b>' + T('Page', 'Página') + ' ' + (i + 1) + '</b>' + esc(p.label) + '</button>'; }).join('');
   }
-  var hashWeek = function () { var m = location.hash.match(/^#edicao-(\d{4}-\d{2}-\d{2})$/); return m && m[1]; };
-  get('data/revistas/index.json').catch(function () { return []; }).then(function (idx) {
-    E = Array.isArray(idx) ? idx : [];
-    return load(hashWeek() || (E[0] && E[0].semana));
-  }).then(function () {
-    var h = location.hash.slice(1); if (h && /^materia-|^giro$/.test(h) && $(h)) $(h).scrollIntoView();
+  function full(keep) { build(); layout(); if (!keep) cur = 0; cur = norm(cur); thumbs(); render(); }
+
+  /* ---------- events ---------- */
+  $('mz-prev').addEventListener('click', function () { flip(-1); });
+  $('mz-next').addEventListener('click', function () { flip(1); });
+  $('mz-all').addEventListener('click', function () { var t = $('mz-thumbs'); t.hidden = !t.hidden; this.setAttribute('aria-expanded', !t.hidden); });
+  document.addEventListener('keydown', function (e) { if (/input|select|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { flip(1); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'PageUp') { flip(-1); e.preventDefault(); } });
+  var sx = null, sy = null;
+  $('mz-stage').addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+  $('mz-stage').addEventListener('pointerup', function (e) {
+    if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { flip(dx < 0 ? 1 : -1); return; }
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && !e.target.closest('a,button,select,.mz-fit.is-scroll')) {
+      var r = $('mz-book').getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+      if (x > .82) flip(1); else if (x < .18) flip(-1);
+    }
   });
-  $('rv-ed').addEventListener('change', function (e) { var v = e.target.value; if (E[0] && v === E[0].semana) history.replaceState(null, '', location.pathname); else history.replaceState(null, '', '#edicao-' + v); load(v).then(function () { window.scrollTo(0, 0); }); });
-  window.addEventListener('hashchange', function () { var w = hashWeek(); if (w && R && w !== R.semana) load(w); });
-  document.addEventListener('langchange', render);
   document.addEventListener('click', function (e) {
     var b;
-    if ((b = e.target.closest('[data-ab]'))) { var box = b.closest('.rv-text').querySelector('.pub__abstract'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); return; }
-    if ((b = e.target.closest('[data-bib]'))) {
-      var p = P[b.dataset.bib];
-      if (p && navigator.clipboard) navigator.clipboard.writeText(p.bibtex).then(function () { toast(T('BibTeX copied', 'BibTeX copiado')); }, function () { toast(T('Could not copy', 'Não foi possível copiar')); });
+    if ((b = e.target.closest('[data-go]'))) { e.preventDefault(); goTo(+b.dataset.go); if (b.closest('#mz-thumbs')) { $('mz-thumbs').hidden = true; $('mz-all').setAttribute('aria-expanded', false); $('mz-stage').scrollIntoView({ block: 'nearest' }); } return; }
+    if ((b = e.target.closest('[data-bib]'))) { var p = P[b.dataset.bib]; if (p && navigator.clipboard) navigator.clipboard.writeText(p.bibtex).then(function () { toast(T('BibTeX copied', 'BibTeX copiado')); }, function () { toast(T('Could not copy', 'Não foi possível copiar')); }); return; }
+    if ((b = e.target.closest('[data-opt]'))) {
+      var q = b.closest('[data-q]'), qi = +q.dataset.q, Q = R.quiz[qi]; if (q.dataset.done) return; q.dataset.done = 1;
+      var ok = +b.dataset.opt === Q.certa; b.classList.add(ok ? 'ok' : 'no');
+      if (!ok) q.querySelectorAll('[data-opt]')[Q.certa].classList.add('ok');
+      q.querySelector('.mz-exp').hidden = false;
+      QS[qi] = ok; var sc = $('mz-score'); var n = Object.keys(QS).length;
+      if (sc && n === R.quiz.length) { var k = Object.keys(QS).filter(function (x) { return QS[x]; }).length; sc.textContent = T('Score: ' + k + '/' + n, 'Placar: ' + k + '/' + n) + (k === n ? ' 🎉' : ''); }
+      fit(q.closest('.mz-page'));
+      pages.forEach(function (pg) { if (pg.key.indexOf('quiz') === 0) { var el = document.querySelector('.mz-page[data-p="' + PIDX[pg.key] + '"]'); if (el && el.closest('.mz-slot')) pg.html = el.innerHTML; } });
     }
+  });
+  var QS = {};
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!R) return; var s = spread; layout(); if (s !== spread) cur = norm(cur); render(); }, 150); });
+  document.addEventListener('langchange', function () { if (R) { QS = {}; full(true); setSub(); } });
+  function setSub() { $('mz-sub').textContent = R ? range(R.semana) : ''; document.title = (R ? L(R.manchete) + ' · ' : '') + T('Weekly magazine', 'Revista da semana'); }
+
+  /* ---------- data ---------- */
+  var get = function (u) { return fetch(BASE + u + '?v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+  var parseHash = function () { var h = location.hash, e = h.match(/e(\d{4}-\d{2}-\d{2})/), p = h.match(/p(\d+)$/); return { e: e && e[1], p: p ? +p[1] - 1 : null }; };
+  function load(week, page) {
+    var latest = !E[0] || !week || week === E[0].semana, e = E.filter(function (x) { return x.semana === week; })[0];
+    return Promise.all([get(latest || !e ? 'data/revista.json' : e.arquivo), get(latest ? 'data/selection.json' : 'data/selecoes/' + week + '.json').catch(function () { return { picks: [] }; })]).then(function (res) {
+      R = res[0]; P = {}; (res[1].picks || []).forEach(function (p) { P[p.id] = p; }); QS = {};
+      if (!R || !R.top) throw new Error('vazia');
+      var saved = null; try { saved = localStorage.getItem('mz-pag-' + R.semana); } catch (er) {}
+      cur = page != null ? page : (saved ? +saved : 0);
+      full(true); setSub();
+      if (E.length > 1) { $('mz-ed').innerHTML = E.map(function (x, i) { return '<option value="' + esc(x.semana) + '">' + esc(fmtD(x.semana)) + (i ? '' : ' (' + T('latest', 'atual') + ')') + '</option>'; }).join(''); $('mz-ed').value = R.semana; $('mz-edbox').hidden = false; }
+    }).catch(function () { $('mz-book').innerHTML = '<div class="mz-loading">' + T("This week's issue is not out yet.", 'A edição desta semana ainda não saiu.') + ' <a href="' + JC + '">' + T('See the picks', 'Ver a seleção') + '</a></div>'; });
+  }
+  $('mz-ed').addEventListener('change', function (e) { load(e.target.value, 0); });
+  window.addEventListener('hashchange', function () { var h = parseHash(); if (h.e && R && h.e !== R.semana) load(h.e, 0); else if (!h.e && R && E[0] && R.semana !== E[0].semana && /^#p/.test(location.hash) === false) load(E[0].semana, 0); });
+  Promise.all([get('data/revistas/index.json').catch(function () { return []; }), get('data/articles.json').catch(function () { return { articles: [] }; })]).then(function (res) {
+    E = Array.isArray(res[0]) ? res[0] : []; A = res[1].articles || [];
+    var h = parseHash(); return load(h.e || (E[0] && E[0].semana), h.p);
   });
 });
 </script>
