@@ -1,0 +1,219 @@
+---
+layout: archive
+title: "Weekly magazine"
+title_pt: "Revista da semana"
+permalink: /journal-club/revista/
+wide: true
+eyebrow: "Journal club"
+eyebrow_pt: "Journal club"
+lead: "The five most interesting papers of the week told as short features, plus a quick tour of the rest."
+lead_pt: "Os cinco artigos mais interessantes da semana contados em matérias curtas, e um giro rápido pelo resto."
+manifest: /reader/manifest.webmanifest
+app_title: "Journal club"
+---
+{% include base_path %}
+<style>
+.rv { max-width: 980px; }
+.rv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 22px; }
+.rv-bar a { font-size: .92rem; }
+.rv-cover { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 36px 30px; overflow: hidden; }
+.rv-cover::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warm)); }
+.rv-mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; border-bottom: 2px solid var(--text); padding-bottom: 10px; margin-bottom: 22px; }
+.rv-mast b { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; }
+.rv-mast span { font-size: .85rem; color: var(--text-3); }
+.rv-cover h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.12; margin: 0 0 14px; letter-spacing: -.02em; }
+.rv-open { font-size: 1.08rem; color: var(--text-2); margin: 0 0 26px; max-width: 62ch; }
+.rv-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; }
+.rv-label { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+.rv-toc { list-style: none; margin: 0; padding: 0; counter-reset: rv; }
+.rv-toc li { counter-increment: rv; display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 9px 0; border-top: 1px solid var(--border); }
+.rv-toc li::before { content: counter(rv, decimal-leading-zero); font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; color: var(--accent); line-height: 1.3; }
+.rv-toc a { color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.35; }
+.rv-toc a:hover { color: var(--accent); }
+.rv-toc small { grid-column: 2; color: var(--text-3); font-size: .8rem; }
+.rv-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.rv-num { background: var(--surface); padding: 14px 16px; }
+.rv-num b { display: block; font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.05; color: var(--text); }
+.rv-num span { font-size: .8rem; color: var(--text-3); }
+.rv-num--wide { grid-column: 1 / -1; }
+.rv-num--wide b { font-size: 1.05rem; font-family: var(--font-sans); }
+.rv-story { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0 26px; margin-top: 64px; scroll-margin-top: 90px; }
+.rv-n { font-family: var(--font-serif); font-size: 3.6rem; font-weight: 700; line-height: .9; color: var(--accent); opacity: .85; }
+.rv-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; font-size: .85rem; color: var(--text-3); }
+.rv-story h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.18; margin: 0 0 10px; letter-spacing: -.015em; }
+.rv-deck { font-family: var(--font-serif); font-style: italic; font-size: 1.12rem; color: var(--text-2); margin: 0 0 14px; }
+.rv-src { font-size: .88rem; color: var(--text-3); margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.rv-src a { color: var(--text-2); font-weight: 600; }
+.rv-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 0 32px; align-items: start; }
+.rv-text p { font-size: 1.02rem; line-height: 1.75; margin: 0 0 1em; max-width: 66ch; }
+.rv-text p:first-child::first-letter { float: left; font-family: var(--font-serif); font-weight: 700; font-size: 3.3em; line-height: .82; padding: 6px 8px 0 0; color: var(--accent); }
+.rv-side { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
+.rv-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; font-size: .88rem; }
+.rv-box dt { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin-top: 10px; }
+.rv-box dt:first-child { margin-top: 0; }
+.rv-box dd { margin: 2px 0 0; color: var(--text); }
+.rv-box ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.rv-box li { padding: 5px 0; border-top: 1px solid var(--border); line-height: 1.35; }
+.rv-box li:first-child { border-top: 0; }
+.rv-box li a { color: var(--text-2); text-decoration: none; }
+.rv-box li a:hover { color: var(--accent); }
+.rv-story .pub__actions { margin-top: 6px; }
+.rv-story .pub__abstract { margin-top: 12px; }
+.rv-tour { margin-top: 80px; }
+.rv-tour > h2 { display: flex; align-items: center; gap: 14px; font-size: 1.6rem; margin: 0 0 6px; }
+.rv-tour > h2::after { content: ""; flex: 1; height: 2px; background: var(--text); }
+.rv-tour > p { color: var(--text-2); margin: 0 0 22px; }
+.rv-cols { columns: 2 320px; column-gap: 28px; }
+.rv-theme { break-inside: avoid; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 6px; margin: 0 0 20px; }
+.rv-theme h3 { font-family: var(--font-sans); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+.rv-theme ol { list-style: none; margin: 0; padding: 0; }
+.rv-theme li { padding: 10px 0; border-top: 1px solid var(--border); }
+.rv-theme li:first-child { border-top: 0; }
+.rv-theme a { color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.4; }
+.rv-theme a:hover { color: var(--accent); }
+.rv-theme small { display: block; margin-top: 3px; color: var(--text-3); font-size: .8rem; }
+.rv-empty { padding: 40px 0; }
+.rv-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+.rv-toast.is-on { opacity: 1; }
+@media (max-width: 860px) {
+  .rv-grid, .rv-body { grid-template-columns: 1fr; }
+  .rv-side { position: static; margin-top: 8px; }
+  .rv-story { grid-template-columns: 1fr; margin-top: 52px; }
+  .rv-n { font-size: 2.6rem; margin-bottom: 6px; }
+  .rv-cover { padding: 26px 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .rv-toast { transition: none; } }
+</style>
+
+<div class="rv">
+  <div class="rv-bar">
+    <a href="{{ base_path }}/journal-club/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% include t.html en="Back to the Journal club" pt="Voltar ao Journal club" %}</a>
+    <label class="sort" id="rv-edbox" hidden><span>{% include t.html en="Issue" pt="Edição" %}</span><select id="rv-ed"></select></label>
+  </div>
+  <div id="rv"><p class="empty-state rv-empty">{% include t.html en="Loading…" pt="Carregando…" %}</p></div>
+
+  <div class="callout" style="margin-top:64px">
+    <div class="callout__label">{% include t.html en="About this magazine" pt="Sobre esta revista" %}</div>
+    <p><span class="l-en">Written each Monday with AI assistance (Claude) from the abstracts of the week's picks. The features summarize the papers' topic and method; they are reading suggestions, not reviews. Always check the original paper.</span><span class="l-pt">Escrita toda segunda com ajuda de IA (Claude) a partir dos resumos da seleção da semana. As matérias resumem o tema e o método dos artigos; são sugestões de leitura, não avaliações. Confira sempre o artigo original.</span></p>
+  </div>
+</div>
+<div class="rv-toast" id="rv-toast" role="status" aria-live="polite"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var BASE = '{{ base_path }}/reader/';
+  var JC = '{{ base_path }}/journal-club/';
+  var T = function (en, pt) { return document.documentElement.getAttribute('data-lang') === 'pt' ? pt : en; };
+  var L = function (o) { return o ? (typeof o === 'string' ? o : T(o.en || o.pt, o.pt || o.en)) : ''; };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var DAYS = { Seg: ['Mon', 'Seg'], Ter: ['Tue', 'Ter'], Qua: ['Wed', 'Qua'], Qui: ['Thu', 'Qui'], Sex: ['Fri', 'Sex'] };
+  var day = function (q) { q = String(q || ''); var d = DAYS[q.slice(0, 3)]; return d ? T(d[0], d[1]) + q.slice(3) : ''; };
+  var parseD = function (s) { var p = String(s).slice(0, 10).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  var fmtD = function (s, o) { try { return parseD(s).toLocaleDateString(T('en-GB', 'pt-BR'), o || { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return s; } };
+  var shortAu = function (a) { var l = String(a || '').replace(/,? and /, ', ').split(', ').filter(Boolean); return l.length > 3 ? l[0] + ' et al.' : l.join(', '); };
+  var slug = function (i) { return 'materia-' + (i + 1); };
+  var toast = function (t) { var el = $('rv-toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('is-on'); }, 1800); };
+  var R = null, P = {}, E = [];
+
+  function range(s) {
+    var d0 = parseD(s), d1 = new Date(d0); d1.setDate(d0.getDate() + 4);
+    return d0.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short' }) + ' – ' + d1.toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function linkTo(id) {
+    var i = R.top.map(function (t) { return t.id; }).indexOf(id), p = P[id];
+    if (!p) return '';
+    var href = i >= 0 ? '#' + slug(i) : p.url;
+    return '<a href="' + esc(href) + '"' + (i >= 0 ? '' : ' target="_blank" rel="noopener"') + '>' + esc(i >= 0 ? L(R.top[i].titulo) : p.title) + '</a>';
+  }
+  function cover() {
+    var picks = Object.keys(P).map(function (k) { return P[k]; });
+    var js = {}, tm = {};
+    picks.forEach(function (p) { js[p.journal] = (js[p.journal] || 0) + 1; });
+    (R.giro || []).forEach(function (g) { tm[L(g.tema)] = (g.itens || []).length; });
+    R.top.forEach(function (t) { var k = L(t.chapeu).split(' · ')[0]; tm[k] = (tm[k] || 0); });
+    var topJ = Object.keys(js).sort(function (a, b) { return js[b] - js[a]; })[0] || '';
+    var h = '<header class="rv-cover"><div class="rv-mast"><b>' + T('Journal club weekly', 'Revista da semana') + '</b><span>' + esc(range(R.semana)) + '</span></div>';
+    h += '<h2>' + esc(L(R.manchete)) + '</h2><p class="rv-open">' + esc(L(R.abertura)) + '</p>';
+    h += '<div class="rv-grid"><div><p class="rv-label">' + T('In this issue', 'Nesta edição') + '</p><ol class="rv-toc">' + R.top.map(function (t, i) {
+      var p = P[t.id] || {};
+      return '<li><a href="#' + slug(i) + '">' + esc(L(t.titulo)) + '</a><small>' + esc(L(t.chapeu)) + ' · ' + esc(p.journal || '') + '</small></li>';
+    }).join('') + '<li><a href="#giro">' + T('Quick tour: the other papers', 'Giro rápido: os outros artigos') + '</a><small>' + ((R.giro || []).reduce(function (n, g) { return n + (g.itens || []).length; }, 0)) + ' ' + T('papers in one line each', 'artigos em uma linha cada') + '</small></li></ol></div>';
+    h += '<div><p class="rv-label">' + T('The week in numbers', 'A semana em números') + '</p><div class="rv-nums">' +
+      '<div class="rv-num"><b>' + picks.length + '</b><span>' + T('papers picked', 'artigos escolhidos') + '</span></div>' +
+      '<div class="rv-num"><b>' + Object.keys(js).length + '</b><span>' + T('journals', 'revistas') + '</span></div>' +
+      '<div class="rv-num"><b>' + (R.giro || []).length + '</b><span>' + T('topics in the tour', 'temas no giro') + '</span></div>' +
+      '<div class="rv-num"><b>' + (R.feed || '—') + '</b><span>' + T('papers in the feed', 'artigos no feed') + '</span></div>' +
+      (topJ ? '<div class="rv-num rv-num--wide"><b>' + esc(topJ) + '</b><span>' + T('journal with most picks', 'revista com mais escolhidos') + ' (' + js[topJ] + ')</span></div>' : '') +
+      '</div></div></div></header>';
+    return h;
+  }
+  function story(t, i) {
+    var p = P[t.id] || { title: '', url: '#', journal: '', authors: '' };
+    var paras = (t.materia && (t.materia[T('en', 'pt')] || t.materia.pt)) || [];
+    var ab = p.resumo || p.abstract;
+    var h = '<article class="rv-story" id="' + slug(i) + '"><div class="rv-n">' + String(i + 1).padStart(2, '0') + '</div><div>';
+    h += '<div class="rv-kicker"><span class="badge">' + esc(L(t.chapeu)) + '</span>' + (p.quando ? '<span>' + T('Suggested for ', 'Sugerido para ') + esc(day(p.quando)) + '</span>' : '') + '</div>';
+    h += '<h3>' + esc(L(t.titulo)) + '</h3><p class="rv-deck">' + esc(L(t.linha_fina)) + '</p>';
+    h += '<p class="rv-src">' + T('Paper: ', 'Artigo: ') + '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a> · ' + esc(shortAu(p.authors)) + ' · <i>' + esc(p.journal) + '</i>, ' + esc(fmtD(p.date)) + '</p>';
+    h += '<div class="rv-body"><div class="rv-text">' + paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
+      '<div class="pub__actions"><a class="btn btn--primary btn--sm" href="' + esc(p.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Read the paper', 'Ler o artigo') + '</a>' +
+      (ab ? '<button class="btn btn--ghost btn--sm" type="button" data-ab aria-expanded="false"><i class="fa-solid fa-align-left" aria-hidden="true"></i> ' + T('Original abstract', 'Resumo original') + '</button>' : '') +
+      (p.bibtex ? '<button class="btn btn--ghost btn--sm" type="button" data-bib="' + esc(t.id) + '"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</button>' : '') + '</div>' +
+      (ab ? '<div class="pub__abstract" hidden>' + esc(ab) + '</div>' : '') + '</div>';
+    h += '<aside class="rv-side"><dl class="rv-box"><dt>' + T('Method', 'Método') + '</dt><dd>' + esc(L(t.ficha && t.ficha.metodo)) + '</dd><dt>' + T('System', 'Sistema') + '</dt><dd>' + esc(L(t.ficha && t.ficha.sistema)) + '</dd><dt>' + T('Journal', 'Revista') + '</dt><dd>' + esc(p.journal) + '</dd></dl>';
+    var cx = (t.conexoes || []).map(linkTo).filter(Boolean);
+    if (cx.length) h += '<div class="rv-box"><p class="rv-label" style="margin:0">' + T('Read it with', 'Leia junto com') + '</p><ul>' + cx.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+    h += '</aside></div></div></article>';
+    return h;
+  }
+  function tour() {
+    if (!(R.giro || []).length) return '';
+    return '<section class="rv-tour" id="giro"><h2>' + T('Quick tour', 'Giro rápido') + '</h2><p>' + T('Everything else from the week, one line per paper.', 'O resto da semana, uma linha por artigo.') + '</p><div class="rv-cols">' +
+      R.giro.map(function (g) {
+        return '<div class="rv-theme"><h3>' + esc(L(g.tema)) + '</h3><ol>' + (g.itens || []).map(function (it) {
+          var p = P[it.id]; if (!p) return '';
+          return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(L(it.linha)) + '</a><small>' + esc(p.journal) + (p.quando ? ' · ' + esc(day(p.quando)) : '') + '</small></li>';
+        }).join('') + '</ol></div>';
+      }).join('') + '</div><p style="margin-top:8px"><a class="btn btn--ghost btn--sm" href="' + JC + (E[0] && R.semana !== E[0].semana ? '#semana-' + R.semana : '') + '"><i class="fa-solid fa-list" aria-hidden="true"></i> ' + T('See all picks with notes in the Journal club', 'Ver todos os escolhidos com notas no Journal club') + '</a></p></section>';
+  }
+  function render() {
+    if (!R || !R.top) { $('rv').innerHTML = '<p class="empty-state rv-empty">' + T("This week's issue is not out yet.", 'A edição desta semana ainda não saiu.') + ' <a href="' + JC + '">' + T('See the picks', 'Ver a seleção') + '</a></p>'; return; }
+    $('rv').innerHTML = cover() + R.top.map(story).join('') + tour();
+    if (E.length > 1) {
+      $('rv-ed').innerHTML = E.map(function (e, i) { return '<option value="' + esc(e.semana) + '">' + esc(fmtD(e.semana)) + (i ? '' : ' (' + T('latest', 'atual') + ')') + '</option>'; }).join('');
+      $('rv-ed').value = R.semana; $('rv-edbox').hidden = false;
+    }
+    document.title = L(R.manchete) + ' · ' + T('Weekly magazine', 'Revista da semana');
+  }
+  var get = function (u) { return fetch(BASE + u + (u.indexOf('?') < 0 ? '?v=' : '&v=') + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+  function load(week) {
+    var e = E.filter(function (x) { return x.semana === week; })[0];
+    var rf = e && E[0] && week !== E[0].semana ? e.arquivo : 'data/revista.json';
+    var sf = e && E[0] && week !== E[0].semana ? 'data/selecoes/' + week + '.json' : 'data/selection.json';
+    return Promise.all([get(rf), get(sf).catch(function () { return { picks: [] }; }), get('data/articles.json').then(function (a) { return (a.articles || []).length; }).catch(function () { return 0; })]).then(function (res) {
+      R = res[0]; P = {}; (res[1].picks || []).forEach(function (p) { P[p.id] = p; });
+      if (res[2] && (!E[0] || R.semana === E[0].semana)) R.feed = res[2];
+      render();
+    }).catch(function () { R = null; render(); });
+  }
+  var hashWeek = function () { var m = location.hash.match(/^#edicao-(\d{4}-\d{2}-\d{2})$/); return m && m[1]; };
+  get('data/revistas/index.json').catch(function () { return []; }).then(function (idx) {
+    E = Array.isArray(idx) ? idx : [];
+    return load(hashWeek() || (E[0] && E[0].semana));
+  }).then(function () {
+    var h = location.hash.slice(1); if (h && /^materia-|^giro$/.test(h) && $(h)) $(h).scrollIntoView();
+  });
+  $('rv-ed').addEventListener('change', function (e) { var v = e.target.value; if (E[0] && v === E[0].semana) history.replaceState(null, '', location.pathname); else history.replaceState(null, '', '#edicao-' + v); load(v).then(function () { window.scrollTo(0, 0); }); });
+  window.addEventListener('hashchange', function () { var w = hashWeek(); if (w && R && w !== R.semana) load(w); });
+  document.addEventListener('langchange', render);
+  document.addEventListener('click', function (e) {
+    var b;
+    if ((b = e.target.closest('[data-ab]'))) { var box = b.closest('.rv-text').querySelector('.pub__abstract'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); return; }
+    if ((b = e.target.closest('[data-bib]'))) {
+      var p = P[b.dataset.bib];
+      if (p && navigator.clipboard) navigator.clipboard.writeText(p.bibtex).then(function () { toast(T('BibTeX copied', 'BibTeX copiado')); }, function () { toast(T('Could not copy', 'Não foi possível copiar')); });
+    }
+  });
+});
+</script>
