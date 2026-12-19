@@ -1,0 +1,210 @@
+---
+layout: archive
+title: "Podcast"
+title_pt: "Podcast"
+permalink: /journal-club/podcast/
+wide: true
+eyebrow: "Journal club"
+eyebrow_pt: "Journal club"
+lead: "A weekly conversation (in Portuguese) about the five most relevant papers of the selection, with the underlying physics explained step by step."
+lead_pt: "Uma conversa semanal sobre os cinco artigos mais relevantes da seleção, com a física de base explicada passo a passo."
+manifest: /reader/manifest.webmanifest
+app_title: "Journal club"
+---
+{% include base_path %}
+<script src="{{ base_path }}/assets/js/jc-art.js"></script>
+<style>
+.pc-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 22px; font-size: .92rem; }
+.pc-nav nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-nav nav a { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; text-decoration: none; color: var(--text-2); background: var(--surface); }
+.pc-nav nav a:hover { border-color: var(--accent); color: var(--accent); }
+.pc-hero { position: relative; border-radius: var(--radius); overflow: hidden; color: #fff; background: #0d0b1a; display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 28px; align-items: center; }
+.pc-hero > .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.pc-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,6,20,.85), rgba(8,6,20,.55)); }
+.pc-hero > * { position: relative; z-index: 1; }
+.pc-cover { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.45); background: #111; }
+.pc-cover .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-cover b { position: absolute; left: 14px; top: 12px; font-size: 1.15rem; line-height: 1.05; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.pc-cover small { position: absolute; left: 14px; bottom: 12px; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ffd6a0; }
+.pc-wave { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 3px; align-items: flex-end; height: 26px; }
+.pc-wave i { width: 4px; background: #ffd6a0; border-radius: 2px; height: 30%; }
+.is-playing .pc-wave i { animation: pcw 1s ease-in-out infinite; }
+.pc-wave i:nth-child(2) { animation-delay: -.2s; } .pc-wave i:nth-child(3) { animation-delay: -.5s; } .pc-wave i:nth-child(4) { animation-delay: -.7s; } .pc-wave i:nth-child(5) { animation-delay: -.35s; }
+@keyframes pcw { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .is-playing .pc-wave i { animation: none; height: 70%; } }
+.pc-kick { font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #ffd6a0; margin: 0 0 8px; }
+.pc-hero h2 { color: #fff; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.15; margin: 0 0 10px; }
+.pc-hero p.pc-desc { color: rgba(255,255,255,.86); margin: 0 0 16px; font-size: .98rem; max-width: 70ch; }
+.pc-hosts { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: rgba(255,255,255,.8); margin-bottom: 16px; }
+.pc-hosts span { display: inline-flex; align-items: center; gap: 6px; }
+.pc-hosts em { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: .72rem; color: #111; }
+.pc-player { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pc-play { width: 58px; height: 58px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .15s; }
+.pc-play:hover { transform: scale(1.06); }
+.pc-skip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 999px; padding: 6px 11px; font-size: .8rem; cursor: pointer; }
+.pc-skip:hover { background: rgba(255,255,255,.22); }
+.pc-bar { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; font-size: .8rem; color: rgba(255,255,255,.8); font-variant-numeric: tabular-nums; }
+.pc-track { position: relative; flex: 1; height: 26px; cursor: pointer; }
+.pc-track::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
+.pc-track .pc-fill { position: absolute; left: 0; top: 11px; height: 4px; border-radius: 2px; background: #ffd6a0; width: 0; }
+.pc-track .pc-mark { position: absolute; top: 8px; width: 2px; height: 10px; background: rgba(255,255,255,.55); }
+.pc-track .pc-knob { position: absolute; top: 6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; left: 0; }
+.pc-hero input[type=range] { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.pc-tools { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.pc-tools a, .pc-tools button { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: #fff; border: 1px solid rgba(255,255,255,.3); background: transparent; border-radius: 999px; padding: 5px 12px; text-decoration: none; cursor: pointer; }
+.pc-tools a:hover, .pc-tools button:hover { border-color: #fff; }
+.pc-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 30px; align-items: start; }
+.pc-side { position: sticky; top: 84px; }
+.pc-side h3, .pc-tx-h h3 { font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+.pc-ch { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.pc-ch button { width: 100%; text-align: left; display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-size: .9rem; position: relative; overflow: hidden; }
+.pc-ch button:hover { border-color: var(--accent); }
+.pc-ch button i { font-style: normal; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; font-size: .8rem; }
+.pc-ch button small { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.pc-ch button.is-on { border-color: var(--accent); background: var(--surface-2); font-weight: 600; }
+.pc-ch button .pc-chp { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); width: 0; }
+.pc-ch .pc-art { grid-column: 2 / 4; font-size: .78rem; display: flex; gap: 10px; flex-wrap: wrap; }
+.pc-ch .pc-art a { color: var(--text-2); }
+.pc-tx-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pc-tx-h label { font-size: .82rem; color: var(--text-2); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.pc-tx { max-height: 70vh; overflow-y: auto; padding-right: 6px; scroll-behavior: smooth; }
+.pc-blk { margin: 0 0 18px; }
+.pc-blk h4 { font-size: 1.05rem; margin: 16px 0 8px; position: sticky; top: 0; background: var(--bg); padding: 6px 0; z-index: 1; }
+.pc-f { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer; transition: background .2s; }
+.pc-f:hover { background: var(--surface); }
+.pc-f.is-on { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); }
+.pc-f b { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+.pc-f p { margin: 0; line-height: 1.65; font-size: .98rem; }
+.pc-f.is-past p { color: var(--text-2); }
+.pc-eps { margin-top: 44px; }
+.pc-eps h3 { font-size: 1.2rem; }
+.pc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.pc-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; border-radius: var(--radius); overflow: hidden; color: #fff; text-decoration: none; background: #111; }
+.pc-card .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,6,20,.9), rgba(8,6,20,.25)); }
+.pc-card div { position: relative; z-index: 1; padding: 12px 14px; }
+.pc-card small { color: #ffd6a0; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pc-card b { display: block; color: #fff; font-size: .95rem; line-height: 1.3; margin-top: 4px; }
+.pc-card.is-cur { outline: 3px solid var(--accent); }
+.pc-foot { margin-top: 22px; font-size: .82rem; color: var(--text-3); }
+@media (max-width: 900px) {
+  .pc-hero { grid-template-columns: 1fr; padding: 20px; }
+  .pc-cover { width: 150px; }
+  .pc-grid { grid-template-columns: 1fr; gap: 20px; }
+  .pc-side { position: static; }
+  .pc-tx { max-height: none; overflow: visible; }
+  .pc-f { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+
+<div class="pc-nav">
+  <a href="{{ base_path }}/journal-club/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Journal club</a>
+  <nav aria-label="Journal club">
+    <a href="{{ base_path }}/journal-club/revista/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {% include t.html en="Magazine" pt="Revista" %}</a>
+    <a href="{{ base_path }}/journal-club/tendencias/"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> {% include t.html en="Trends" pt="Tendências" %}</a>
+  </nav>
+</div>
+<div id="pc"><p class="empty-state">{% include t.html en="Loading…" pt="Carregando…" %}</p></div>
+<audio id="pc-audio" preload="metadata"></audio>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var ROOT = '{{ base_path }}/reader/', SITE = '{{ base_path }}';
+  var T = function (en, pt) { return document.documentElement.getAttribute('data-lang') === 'pt' ? pt : en; };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var mmss = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  var fmtD = function (s) { var p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(T('en-GB', 'pt-BR'), { day: 'numeric', month: 'long', year: 'numeric' }); };
+  var A = $('pc-audio'), IDX = [], EP = null, P = {}, EST = {}, FL = [], cur = -1, follow = true, ARTS = ['luz', 'espectro', 'moire', 'torcao', 'rede', 'passeio', 'cristal', 'favo'];
+  var COLORS = { D: '#ffb4c8', A: '#9fd8ff' };
+  var get = function (u) { return fetch(ROOT + u + '?v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+  var artOf = function (i) { return ARTS[i % ARTS.length]; };
+
+  function render() {
+    var box = $('pc');
+    if (!EP) { box.innerHTML = '<p class="empty-state">' + T('No episode yet.', 'Ainda não há episódios.') + '</p>'; return; }
+    var d = EP, dur = (d.audio && d.audio.duracao) || 0, i = IDX.map(function (e) { return e.semana; }).indexOf(d.semana);
+    var hosts = d.apresentadores || {};
+    var h = '<section class="pc-hero" id="pc-hero">' + JCArt.art('espectro', 'pch' + d.semana) +
+      '<div class="pc-cover">' + JCArt.art(artOf(Math.max(0, i)), 'pc' + d.semana) + '<b>Journal<br>club</b><small>' + T('Episode', 'Episódio') + ' ' + esc(d.episodio || '') + '</small><span class="pc-wave"><i></i><i></i><i></i><i></i><i></i></span></div>' +
+      '<div><p class="pc-kick">' + T('Weekly conversation · in Portuguese', 'Conversa da semana') + ' · ' + esc(fmtD(d.semana)) + ' · ' + Math.round(dur / 60) + ' min</p><h2>' + esc(d.titulo) + '</h2><p class="pc-desc">' + esc(d.descricao) + '</p>' +
+      '<div class="pc-hosts">' + Object.keys(hosts).map(function (k) { return '<span><em style="background:' + (COLORS[k] || '#ddd') + '">' + esc(hosts[k].nome.charAt(0)) + '</em>' + esc(hosts[k].nome) + '</span>'; }).join('') + '</div>' +
+      '<div class="pc-player"><button class="pc-skip" type="button" data-skip="-15" aria-label="' + T('Back 15 seconds', 'Voltar 15 segundos') + '">−15s</button><button class="pc-play" id="pc-play" type="button" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i></button><button class="pc-skip" type="button" data-skip="30" aria-label="' + T('Forward 30 seconds', 'Avançar 30 segundos') + '">+30s</button>' +
+      '<div class="pc-bar"><span id="pc-t">0:00</span><div class="pc-track"><div class="pc-fill" id="pc-fill"></div>' + (d.blocos || []).slice(1).map(function (b) { return '<span class="pc-mark" style="left:' + (dur ? b.ini / dur * 100 : 0) + '%"></span>'; }).join('') + '<span class="pc-knob" id="pc-knob"></span><input type="range" id="pc-seek" min="0" max="' + dur + '" step="1" value="0" aria-label="' + T('Position', 'Posição') + '"></div><span>' + mmss(dur) + '</span></div>' +
+      '<button class="pc-skip" type="button" id="pc-rate" aria-label="' + T('Speed', 'Velocidade') + '">1×</button></div>' +
+      '<div class="pc-tools"><a href="' + ROOT + esc(d.audio.arquivo) + '" download><i class="fa-solid fa-download" aria-hidden="true"></i> MP3</a><button type="button" id="pc-rss"><i class="fa-solid fa-rss" aria-hidden="true"></i> ' + T('Copy RSS feed', 'Copiar feed RSS') + '</button></div></div></section>';
+    h += '<div class="pc-grid"><aside class="pc-side"><h3>' + T('Chapters', 'Capítulos') + '</h3><ol class="pc-ch">' + (d.blocos || []).map(function (b, k) {
+      var p = b.artigo && P[b.artigo], links = '';
+      if (p) links = '<span class="pc-art"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + T('Paper', 'Artigo') + ' ↗</a>' + (EST[b.artigo] ? '<a href="' + SITE + '/journal-club/estudo/?a=' + encodeURIComponent(EST[b.artigo]) + '">' + T('Full study', 'Estudo completo') + '</a>' : '') + '</span>';
+      return '<li><button type="button" data-ch="' + k + '"><i>' + String(k + 1).padStart(2, '0') + '</i><span>' + esc(b.titulo) + '</span><small>' + mmss(b.ini) + '</small><span class="pc-chp"></span></button>' + links + '</li>';
+    }).join('') + '</ol></aside>';
+    h += '<div><div class="pc-tx-h"><h3>' + T('Transcript (Portuguese)', 'Transcrição') + '</h3><label><input type="checkbox" id="pc-follow"' + (follow ? ' checked' : '') + '> ' + T('Follow audio', 'Acompanhar o áudio') + '</label></div><div class="pc-tx" id="pc-tx">';
+    FL = [];
+    (d.blocos || []).forEach(function (b, k) {
+      h += '<div class="pc-blk"><h4>' + esc(b.titulo) + '</h4>';
+      b.falas.forEach(function (f) { var n = FL.length; FL.push(f.ini || 0); h += '<div class="pc-f" data-f="' + n + '"><b style="color:' + (COLORS[f.q] ? 'var(--text)' : '') + '"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + (COLORS[f.q] || '#ccc') + ';margin-right:5px"></span>' + esc((hosts[f.q] || {}).nome || f.q) + '</b><p>' + esc(f.t) + '</p></div>'; });
+      h += '</div>';
+    });
+    h += '</div></div></div>';
+    if (IDX.length > 1) h += '<section class="pc-eps"><h3>' + T('Episodes', 'Episódios') + '</h3><div class="pc-cards">' + IDX.map(function (e, k) { return '<a class="pc-card' + (e.semana === d.semana ? ' is-cur' : '') + '" href="#' + esc(e.semana) + '">' + JCArt.art(artOf(k), 'pc' + e.semana) + '<div><small>' + T('Ep.', 'Ep.') + ' ' + esc(e.episodio || '') + ' · ' + Math.round(e.duracao / 60) + ' min</small><b>' + esc(e.titulo) + '</b></div></a>'; }).join('') + '</div></section>';
+    h += '<p class="pc-foot">' + T('Script and voices generated with AI (Claude and the open Kokoro voice model) from the abstracts and, when available, the open full texts. The last 8 episodes are kept.', 'Roteiro e vozes gerados com IA (Claude e o modelo de voz aberto Kokoro) a partir dos resumos e, quando disponível, do texto completo aberto. Ficam guardados os últimos 8 episódios.') + '</p>';
+    box.innerHTML = h;
+    cur = -1; tick();
+  }
+
+  function tick(force) {
+    if (!EP) return;
+    var t = FT != null ? FT : (A.currentTime || 0); FT = null; var dur = (EP.audio && EP.audio.duracao) || A.duration || 1, f = $('pc-fill'), k = $('pc-knob');
+    if (f) { f.style.width = (t / dur * 100) + '%'; k.style.left = (t / dur * 100) + '%'; $('pc-t').textContent = mmss(t); $('pc-seek').value = t; }
+    var n = -1; for (var i = 0; i < FL.length; i++) { if (FL[i] <= t + .05) n = i; else break; }
+    if (n !== cur || force === true) {
+      cur = n;
+      document.querySelectorAll('.pc-f').forEach(function (el) { var j = +el.getAttribute('data-f'); el.classList.toggle('is-on', j === n); el.classList.toggle('is-past', j < n); });
+      if (n >= 0 && (force === true || (follow && !A.paused))) { var el = document.querySelector('.pc-f[data-f="' + n + '"]'), tx = $('pc-tx'); if (el && tx) { if (tx.scrollHeight > tx.clientHeight + 4) tx.scrollTop = el.offsetTop - tx.offsetTop - tx.clientHeight / 3; else { var r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 40) window.scrollBy({ top: r.top - innerHeight / 3, behavior: 'smooth' }); } } }
+    }
+    var bl = EP.blocos || [];
+    document.querySelectorAll('.pc-ch button').forEach(function (b, j) {
+      var s = bl[j].ini || 0, e = j + 1 < bl.length ? bl[j + 1].ini : dur, on = t >= s && t < e;
+      b.classList.toggle('is-on', on); b.querySelector('.pc-chp').style.width = (t <= s ? 0 : t >= e ? 100 : (t - s) / (e - s) * 100) + '%';
+    });
+  }
+  var seek = function (t) { A.currentTime = Math.max(0, t); FT = Math.max(0, t); tick(true); };
+  var FT = null;
+  var RATES = [1, 1.15, 1.25, 1.5, 0.9], ri = 0;
+  document.addEventListener('click', function (e) {
+    var x;
+    if ((x = e.target.closest('#pc-play'))) { if (A.paused) A.play(); else A.pause(); }
+    else if ((x = e.target.closest('[data-skip]'))) seek(A.currentTime + +x.getAttribute('data-skip'));
+    else if ((x = e.target.closest('[data-ch]'))) { seek(EP.blocos[+x.getAttribute('data-ch')].ini || 0); if (A.paused) A.play(); }
+    else if ((x = e.target.closest('.pc-f'))) { seek(FL[+x.getAttribute('data-f')]); if (A.paused) A.play(); }
+    else if ((x = e.target.closest('#pc-rate'))) { ri = (ri + 1) % RATES.length; A.playbackRate = RATES[ri]; x.textContent = String(RATES[ri]).replace('.', T('.', ',')) + '×'; }
+    else if ((x = e.target.closest('#pc-rss'))) { var u = location.origin + ROOT + 'data/podcast/feed.xml'; if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { x.lastChild.textContent = ' ' + T('Feed copied', 'Feed copiado'); }); }
+  });
+  document.addEventListener('input', function (e) { if (e.target.id === 'pc-seek') seek(+e.target.value); });
+  document.addEventListener('change', function (e) { if (e.target.id === 'pc-follow') follow = e.target.checked; });
+  A.addEventListener('timeupdate', function () { tick(); });
+  A.addEventListener('play', function () { var b = $('pc-play'); if (b) { b.innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i>'; b.setAttribute('aria-label', 'Pause'); } var hh = $('pc-hero'); if (hh) hh.classList.add('is-playing'); });
+  A.addEventListener('pause', function () { var b = $('pc-play'); if (b) { b.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>'; b.setAttribute('aria-label', 'Play'); } var hh = $('pc-hero'); if (hh) hh.classList.remove('is-playing'); try { localStorage.setItem('pc-pos-' + EP.semana, A.currentTime); } catch (er) {} });
+  document.addEventListener('keydown', function (e) { if (e.target.closest('input,textarea,select,button') || !EP) return; if (e.key === ' ') { e.preventDefault(); if (A.paused) A.play(); else A.pause(); } else if (e.key === 'ArrowRight') seek(A.currentTime + 15); else if (e.key === 'ArrowLeft') seek(A.currentTime - 15); });
+  document.addEventListener('langchange', function () { var t = A.currentTime; render(); A.currentTime = t; tick(); });
+
+  function load(semana) {
+    var e = IDX.filter(function (x) { return x.semana === semana; })[0] || IDX[0];
+    if (!e) { EP = null; render(); return; }
+    var wasPlaying = !A.paused; A.pause();
+    Promise.all([get(e.arquivo), get('data/selecoes/' + e.semana + '.json').catch(function () { return { picks: [] }; })]).then(function (r) {
+      EP = r[0]; P = {}; (r[1].picks || []).forEach(function (p) { P[p.id] = p; });
+      A.src = ROOT + EP.audio.arquivo;
+      var pos = 0; try { pos = +localStorage.getItem('pc-pos-' + EP.semana) || 0; } catch (er) {}
+      if (pos) A.addEventListener('loadedmetadata', function f() { A.currentTime = pos; tick(); A.removeEventListener('loadedmetadata', f); });
+      render();
+      if (wasPlaying) A.play();
+    });
+  }
+  window.addEventListener('hashchange', function () { var s = location.hash.slice(1); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { load(s); window.scrollTo({ top: 0 }); } });
+  Promise.all([get('data/podcast/index.json').catch(function () { return []; }), get('data/estudos/index.json').catch(function () { return { estudos: [] }; })]).then(function (r) {
+    IDX = Array.isArray(r[0]) ? r[0] : []; (r[1].estudos || []).forEach(function (x) { EST[x.id] = x.slug; });
+    var s = location.hash.slice(1); load(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s : (IDX[0] && IDX[0].semana));
+  });
+});
+</script>

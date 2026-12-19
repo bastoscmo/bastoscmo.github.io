@@ -88,7 +88,19 @@ app_title: "Journal club"
 .jc-tc .jc-go { color: #fff; }
 .jc-spark { display: flex; align-items: flex-end; gap: 3px; height: 30px; margin-bottom: 10px; }
 .jc-spark span { flex: 1; background: #ffd6a0; border-radius: 2px 2px 0 0; opacity: .9; }
-@media (max-width: 860px) { .jc-feat { grid-template-columns: 1fr; } }
+.jc-pc { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--radius); background: #0d0b1a; color: #fff; text-decoration: none !important; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.jc-pc[hidden] { display: none; }
+.jc-pc:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.jc-pc > .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.jc-pc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,6,20,.9), rgba(8,6,20,.5)); }
+.jc-pc > * { position: relative; z-index: 1; }
+.jc-pc .jc-pp { flex: 0 0 48px; height: 48px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; font-size: 1.05rem; }
+.jc-pc .jc-pt { flex: 1; min-width: 0; }
+.jc-pc .jc-kick { color: #ffd6a0; margin: 0 0 2px; }
+.jc-pc b { display: block; font-size: 1.02rem; line-height: 1.3; color: #fff; }
+.jc-pc .jc-wv { display: flex; gap: 3px; align-items: center; height: 28px; }
+.jc-pc .jc-wv i { width: 3px; border-radius: 2px; background: #ffd6a0; opacity: .85; }
+@media (max-width: 860px) { .jc-feat { grid-template-columns: 1fr; } .jc-pc .jc-wv { display: none; } }
 @media (max-width: 520px) { .jc-mc { gap: 16px; padding: 14px; } .jc-cover { flex-basis: 108px; } .jc-mb h2 { font-size: 1.2rem; } .jc-mb p { display: none; } .jc-cover-in b { font-size: 1.05rem; } .jc-cover-in em { font-size: .62rem; } }
 @media (max-width: 760px) {
   .jc-pick { padding: 16px; }
@@ -101,6 +113,7 @@ app_title: "Journal club"
 <div class="jc-feat" id="jc-feat" hidden>
   <a class="jc-mc" href="{{ base_path }}/journal-club/revista/" id="jc-mc"></a>
   <a class="jc-tc" href="{{ base_path }}/journal-club/tendencias/" id="jc-tc"></a>
+  <a class="jc-pc" href="{{ base_path }}/journal-club/podcast/" id="jc-pc" hidden></a>
 </div>
 
 <section id="semana" aria-labelledby="jc-week-title">
@@ -391,9 +404,15 @@ document.addEventListener('DOMContentLoaded', function () {
     } else $('jc-mc').hidden = true;
     var tt = TEND ? LL(TEND.titulo) : T('How our topics are moving', 'Como os temas estão se movendo');
     $('jc-tc').innerHTML = (window.JCArt ? JCArt.art('espectro', 'tend' + ((TEND && TEND.semana) || '')) : '') + '<div><p class="jc-kick">' + T('Trends', 'Tendências') + '</p><h3>' + esc(tt) + '</h3><span class="jc-go">' + T('Stats and where things are heading', 'Estatísticas e o rumo dos temas') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>';
+    if (POD) {
+      var bars = ''; for (var k = 0; k < 28; k++) bars += '<i style="height:' + (25 + Math.round(70 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .45)))) + '%"></i>';
+      $('jc-pc').innerHTML = (window.JCArt ? JCArt.art('luz', 'pod' + POD.semana) : '') + '<span class="jc-pp"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span><span class="jc-pt"><p class="jc-kick">Podcast · ' + T('Ep.', 'Ep.') + ' ' + esc(POD.episodio || '') + ' · ' + Math.round(POD.duracao / 60) + ' min' + T(' · in Portuguese', '') + '</p><b>' + esc(POD.titulo) + '</b></span><span class="jc-wv" aria-hidden="true">' + bars + '</span><span class="jc-go" style="color:#fff">' + T('Listen', 'Ouvir') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>';
+      $('jc-pc').hidden = false;
+    }
     $('jc-feat').hidden = false;
   }
-  Promise.all([get('revista.json').catch(function () { return null; }), get('tendencias.json').catch(function () { return null; })]).then(function (r) { REV = r[0] && r[0].top ? r[0] : null; TEND = r[1]; feat(); });
+  var POD = null;
+  Promise.all([get('revista.json').catch(function () { return null; }), get('tendencias.json').catch(function () { return null; }), get('podcast/index.json').catch(function () { return []; })]).then(function (r) { REV = r[0] && r[0].top ? r[0] : null; TEND = r[1]; POD = Array.isArray(r[2]) && r[2][0] ? r[2][0] : null; feat(); });
   document.addEventListener('langchange', feat);
 });
 </script>
