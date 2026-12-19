@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var body = paras.map(function (x, k) { return (k === 2 && t.destaque ? '<p class="mz-quote">“' + esc(L(t.destaque)) + '”</p>' : '') + '<p class="mz-p' + (k ? '' : ' mz-drop') + '">' + esc(x) + '</p>'; }).join('');
       pages.push({ key: 'txt' + i, label: L(t.titulo) + ' (' + T('text', 'texto') + ')', html: '<div class="mz-in"><p class="mz-src">' + T('Paper', 'Artigo') + ': <a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a> · ' + esc(shortAu(p.authors)) + ' · <i>' + esc(p.journal) + '</i>, ' + esc(fmtD(p.date)) + '</p><div class="mz-fit">' + body +
         '<dl class="mz-ficha"><dt>' + T('Method', 'Método') + '</dt><dd>' + esc(L(t.ficha && t.ficha.metodo)) + '</dd><dt>' + T('System', 'Sistema') + '</dt><dd>' + esc(L(t.ficha && t.ficha.sistema)) + '</dd></dl>' +
-        '<div class="mz-acts"><a class="mz-btn mz-btn--fill" href="' + esc(p.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Read the paper', 'Ler o artigo') + '</a>' + (p.bibtex ? '<button class="mz-btn" type="button" data-bib="' + esc(t.id) + '"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</button>' : '') + '</div>' +
+        '<div class="mz-acts"><a class="mz-btn mz-btn--fill" href="' + esc(p.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Read the paper', 'Ler o artigo') + '</a>' + (ES[t.id] ? '<a class="mz-btn mz-btn--fill" href="{{ base_path }}/journal-club/estudo/?a=' + encodeURIComponent(ES[t.id]) + '"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> ' + T('Full study', 'Estudo completo') + '</a>' : '') + (p.bibtex ? '<button class="mz-btn" type="button" data-bib="' + esc(t.id) + '"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</button>' : '') + '</div>' +
         (cx.length ? '<p class="mz-see">' + T('Read it with: ', 'Leia junto com: ') + cx.join(' · ') + '</p>' : '') + '</div></div>' + folio(n + 1, T('Feature', 'Matéria') + ' ' + (i + 1)) });
     });
 
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', function () {
       pages.forEach(function (pg) { if (pg.key.indexOf('quiz') === 0) { var el = document.querySelector('.mz-page[data-p="' + PIDX[pg.key] + '"]'); if (el && el.closest('.mz-slot')) pg.html = el.innerHTML; } });
     }
   });
-  var QS = {};
+  var QS = {}, ES = {};
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!R) return; var s = spread; layout(); if (s !== spread) cur = norm(cur); render(); }, 150); });
   document.addEventListener('langchange', function () { if (R) { QS = {}; full(true); setSub(); } });
   function setSub() { $('mz-sub').textContent = R ? range(R.semana) : ''; document.title = (R ? L(R.manchete) + ' · ' : '') + T('Weekly magazine', 'Revista da semana'); }
@@ -428,8 +428,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   $('mz-ed').addEventListener('change', function (e) { load(e.target.value, 0); });
   window.addEventListener('hashchange', function () { var h = parseHash(); if (h.e && R && h.e !== R.semana) load(h.e, 0); else if (!h.e && R && E[0] && R.semana !== E[0].semana && /^#p/.test(location.hash) === false) load(E[0].semana, 0); });
-  Promise.all([get('data/revistas/index.json').catch(function () { return []; }), get('data/articles.json').catch(function () { return { articles: [] }; })]).then(function (res) {
+  Promise.all([get('data/revistas/index.json').catch(function () { return []; }), get('data/articles.json').catch(function () { return { articles: [] }; }), get('data/estudos/index.json').catch(function () { return { estudos: [] }; })]).then(function (res) {
     E = Array.isArray(res[0]) ? res[0] : []; A = res[1].articles || [];
+    (res[2].estudos || []).forEach(function (x) { ES[x.id] = x.slug; });
     var h = parseHash(); return load(h.e || (E[0] && E[0].semana), h.p);
   });
 });

@@ -37,6 +37,9 @@ app_title: "Journal club"
 .jc-pick { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; transition: box-shadow .2s, opacity .2s; }
 .jc-pick:hover { box-shadow: var(--shadow); }
 .jc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; font-size: .85rem; color: var(--text-3); }
+.jc-full { background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important; color: #fff !important; border-color: transparent !important; }
+.jc-full:hover { filter: brightness(1.08); }
+.jc-fb { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
 .jc-note { margin: 10px 0 0; color: var(--text-2); font-size: .95rem; border-left: 3px solid var(--accent-2); padding: 2px 0 2px 14px; }
 .is-read { opacity: .6; }
 .is-read:hover { opacity: 1; }
@@ -159,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function () {
     prev = sessionStorage.getItem('leituras-prev');
     if (prev === null) { prev = localStorage.getItem('leituras-visita') || ''; sessionStorage.setItem('leituras-prev', prev); }
   } catch (e) {}
-  var S = { picks: [] }, S0 = S, M = [], W = [], tag = 'all', shown = PAGE;
+  var EST = {}, S = { picks: [] }, S0 = S, M = [], W = [], tag = 'all', shown = PAGE;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var aid = function (id) { return 'jc-' + String(id).replace(/\W/g, ''); };
@@ -180,7 +183,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function actions(r, pick) {
     var h = '<div class="pub__actions">';
-    h += '<a class="btn btn--sm ' + (pick ? 'btn--primary' : 'btn--ghost') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Open', 'Abrir') + '</a>';
+    if (pick && EST[r.id]) h += '<a class="btn btn--sm jc-full" href="{{ base_path }}/journal-club/estudo/?a=' + encodeURIComponent(EST[r.id]) + '"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> ' + T('Full study', 'Versão completa') + '</a>';
+    h += '<a class="btn btn--sm ' + (pick && !EST[r.id] ? 'btn--primary' : 'btn--ghost') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Open', 'Abrir') + '</a>';
     var ab = pick && r.resumo ? r.resumo : r.abstract;
     if (ab) h += '<button class="btn btn--ghost btn--sm" type="button" data-ab="' + esc(r.id) + '" aria-expanded="false"><i class="fa-solid fa-align-left" aria-hidden="true"></i> ' + T('Abstract', 'Resumo') + '</button>';
     if (pick && r.bibtex) h += '<button class="btn btn--ghost btn--sm" type="button" data-bib="' + esc(r.id) + '"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</button>';
@@ -193,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function pickCard(r) {
     var note = T(r.nota_en || r.nota, r.nota), tema = T(r.tema_en || r.tema, r.tema);
     return '<article class="jc-pick' + (read[r.id] ? ' is-read' : '') + '" id="' + aid(r.id) + '" data-id="' + esc(r.id) + '">' +
-      '<div class="jc-meta"><span class="badge">' + esc(tema) + '</span></div>' +
+      '<div class="jc-meta"><span class="badge">' + esc(tema) + '</span>' + (EST[r.id] ? '<span class="badge jc-fb"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> ' + T('Full study', 'Estudo completo') + '</span>' : '') + '</div>' +
       '<h3 class="pub__title"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a></h3>' +
       '<p class="pub__authors">' + esc(shortAu(r.authors)) + '</p>' +
       '<span class="pub__venue">' + esc(r.journal) + ' · ' + esc(fmtD(r.date, { day: 'numeric', month: 'short', year: 'numeric' })) + '</span>' +
@@ -368,7 +372,8 @@ document.addEventListener('DOMContentLoaded', function () {
     $('jc-updated').textContent = T('Feed updated ', 'Feed atualizado em ') + fmtD(updated, { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + feeds.length + T(' journals', ' revistas') + (bad.length ? ' · ' + T('failed last time: ', 'falharam na última coleta: ') + bad.join(', ') : '');
   }
   var get = function (u) { return fetch(DATA + u + '?v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
-  Promise.all([get('selection.json').catch(function () { return { picks: [] }; }), get('articles.json').catch(function () { return { articles: [] }; }), get('selecoes/index.json').catch(function () { return []; })]).then(function (res) {
+  Promise.all([get('selection.json').catch(function () { return { picks: [] }; }), get('articles.json').catch(function () { return { articles: [] }; }), get('selecoes/index.json').catch(function () { return []; }), get('estudos/index.json').catch(function () { return { estudos: [] }; })]).then(function (res) {
+    (res[3].estudos || []).forEach(function (e) { EST[e.id] = e.slug; });
     S = S0 = res[0]; M = res[1].articles || []; W = Array.isArray(res[2]) ? res[2] : [];
     updated = res[1].updated || ''; feeds = res[1].feeds || [];
     all(); upd();

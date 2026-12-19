@@ -1,0 +1,195 @@
+---
+layout: archive
+title: "Full study"
+title_pt: "Estudo completo"
+permalink: /journal-club/estudo/
+wide: true
+eyebrow: "Journal club"
+eyebrow_pt: "Journal club"
+lead: "A long read on a weekly pick whose full text is open: background, method, findings and what they mean for the field."
+lead_pt: "Uma leitura longa sobre um artigo da seleção com texto completo aberto: contexto, método, achados e o que eles significam para a área."
+manifest: /reader/manifest.webmanifest
+app_title: "Journal club"
+---
+{% include base_path %}
+<script src="{{ base_path }}/assets/js/jc-art.js"></script>
+<style>
+.es-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 60; transition: width .1s linear; }
+.es-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 22px; font-size: .92rem; }
+.es-nav nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.es-nav nav a { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; text-decoration: none; color: var(--text-2); background: var(--surface); }
+.es-nav nav a:hover { border-color: var(--accent); color: var(--accent); }
+.es-hero { position: relative; border-radius: var(--radius); overflow: hidden; color: #fff; min-height: 340px; display: flex; align-items: flex-end; background: #111; }
+.es-hero .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.es-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,6,20,.92), rgba(8,6,20,.55) 55%, rgba(8,6,20,.15)); }
+.es-hero > div { position: relative; z-index: 1; padding: 34px 34px 30px; max-width: 900px; }
+.es-kick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.es-kick span { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); color: #ffd6a0; }
+.es-hero h2 { color: #fff; font-size: clamp(1.5rem, 3.2vw, 2.35rem); line-height: 1.12; margin: 0 0 .45em; }
+.es-hero .es-sub { color: rgba(255,255,255,.9); font-size: 1.08rem; margin: 0 0 14px; max-width: 70ch; }
+.es-hero .es-au { color: rgba(255,255,255,.72); font-size: .9rem; margin: 0; }
+.es-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.es-links a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: .86rem; font-weight: 600; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,.4); }
+.es-links a:first-child { background: #fff; color: #111; border-color: #fff; }
+.es-links a:hover { border-color: #fff; }
+.es-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 0; }
+.es-num { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.es-num b { display: block; font-size: 1.35rem; line-height: 1.15; color: var(--accent); font-variant-numeric: tabular-nums; }
+.es-num span { display: block; font-size: .82rem; color: var(--text-2); margin-top: 4px; line-height: 1.35; }
+.es-one { margin: 28px 0 0; padding: 22px 26px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.18rem; line-height: 1.5; font-style: italic; }
+.es-one small { display: block; font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 6px; }
+.es-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; margin-top: 34px; align-items: start; }
+.es-toc { position: sticky; top: 84px; font-size: .9rem; }
+.es-toc p { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); margin: 0 0 8px; }
+.es-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.es-toc li { counter-increment: t; }
+.es-toc a { display: flex; gap: 8px; padding: 6px 10px; border-radius: 8px; color: var(--text-2); text-decoration: none; border-left: 2px solid transparent; }
+.es-toc a::before { content: counter(t, decimal-leading-zero); color: var(--text-3); font-variant-numeric: tabular-nums; font-size: .8rem; padding-top: 1px; }
+.es-toc a:hover { color: var(--accent); }
+.es-toc a.is-on { color: var(--text); background: var(--surface); border-left-color: var(--accent); font-weight: 600; }
+.es-time { margin-top: 14px; font-size: .82rem; color: var(--text-3); }
+.es-body { max-width: 74ch; }
+.es-sec { scroll-margin-top: 84px; margin: 0 0 46px; }
+.es-sec h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.5rem; margin: 0 0 14px; }
+.es-sec h3 em { font-style: normal; font-size: .85rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.es-sec p { font-size: 1.04rem; line-height: 1.75; margin: 0 0 1em; }
+.es-sec:first-child > p:first-of-type::first-letter { float: left; font-size: 3.3em; line-height: .9; padding: 4px 8px 0 0; font-weight: 800; color: var(--accent); }
+.es-items { display: grid; gap: 10px; margin: 18px 0 6px; }
+.es-item { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.es-item i { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-style: normal; font-weight: 800; font-size: .8rem; }
+.es-item b { font-size: .98rem; }
+.es-item span { font-size: .93rem; color: var(--text-2); line-height: 1.55; }
+.es-meth .es-item i { border-radius: 8px; background: var(--surface-2); color: var(--accent); border: 1px solid var(--border); }
+.es-gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.es-gl details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+.es-gl summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.es-gl summary::-webkit-details-marker { display: none; }
+.es-gl summary::after { content: "+"; color: var(--accent); font-weight: 800; }
+.es-gl details[open] summary::after { content: "–"; }
+.es-gl details p { margin: 8px 0 2px; font-size: .9rem; color: var(--text-2); line-height: 1.5; }
+.es-qs { counter-reset: q; display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.es-qs li { counter-increment: q; position: relative; padding: 14px 16px 14px 54px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); line-height: 1.55; }
+.es-qs li::before { content: "?" counter(q); position: absolute; left: 14px; top: 12px; font-weight: 800; color: var(--accent); }
+.es-foot { margin-top: 10px; padding: 16px 18px; border-radius: var(--radius); background: var(--surface-2); font-size: .85rem; color: var(--text-2); line-height: 1.55; }
+.es-more { margin-top: 50px; }
+.es-more h3 { font-size: 1.2rem; }
+.es-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.es-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; border-radius: var(--radius); overflow: hidden; color: #fff; text-decoration: none; background: #111; }
+.es-card .mz-svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .6s; }
+.es-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,6,20,.9), rgba(8,6,20,.2)); }
+.es-card:hover .mz-svg { transform: scale(1.05); }
+.es-card div { position: relative; z-index: 1; padding: 14px 16px; }
+.es-card small { color: #ffd6a0; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.es-card b { display: block; color: #fff; line-height: 1.3; margin-top: 4px; font-size: .98rem; }
+.es-card.is-cur { outline: 3px solid var(--accent); }
+@media (max-width: 900px) {
+  .es-grid { grid-template-columns: 1fr; gap: 10px; }
+  .es-toc { position: static; }
+  .es-toc ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  .es-toc a { border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }
+  .es-toc a.is-on { border-color: var(--accent); }
+  .es-hero > div { padding: 24px 20px; }
+  .es-hero { min-height: 300px; }
+}
+</style>
+
+<div class="es-bar" id="es-bar"></div>
+<div class="es">
+  <div class="es-nav">
+    <a href="{{ base_path }}/journal-club/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% include t.html en="Journal club" pt="Journal club" %}</a>
+    <nav aria-label="Journal club">
+      <a href="{{ base_path }}/journal-club/revista/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {% include t.html en="Magazine" pt="Revista" %}</a>
+      <a href="{{ base_path }}/journal-club/tendencias/"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> {% include t.html en="Trends" pt="Tendências" %}</a>
+    </nav>
+  </div>
+  <div id="es"><p class="empty-state">{% include t.html en="Loading…" pt="Carregando…" %}</p></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var BASE = '{{ base_path }}/reader/data/';
+  var HERE = '{{ base_path }}/journal-club/estudo/';
+  var T = function (en, pt) { return document.documentElement.getAttribute('data-lang') === 'pt' ? pt : en; };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var rich = function (s) { return esc(s).replace(/&lt;(\/?)(b|i)&gt;/g, '<$1$2>'); };
+  var ARTS = ['espectro', 'rede', 'luz', 'torcao', 'moire', 'cristal', 'favo', 'passeio', 'ions', 'sensor'];
+  var hash = function (s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
+  var IDX = [], ARTE = {}, cur = null, spy = null;
+  var get = function (u) { return fetch(BASE + u + '?v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
+  var artOf = function (id) { return ARTE[id] || ARTS[hash(id) % ARTS.length]; };
+  var slug = function () { var m = location.search.match(/[?&]a=([^&]+)/); return m ? decodeURIComponent(m[1]) : ''; };
+  var shortAu = function (a) { var l = String(a || '').replace(/,? and /, ', ').split(', ').filter(Boolean); return l.length > 6 ? l.slice(0, 5).join(', ') + ' et al.' : String(a || ''); };
+
+  function cards(curId) {
+    var wk = cur ? cur.semana : (IDX[0] && IDX[0].semana), L = IDX.filter(function (e) { return e.semana === wk; });
+    if (!L.length || (cur && L.length < 2)) return '';
+    return '<section class="es-more"><h3>' + (cur ? T('Other full studies this week', 'Outros estudos completos da semana') : T('Full studies this week', 'Estudos completos da semana')) + '</h3><div class="es-cards">' + L.map(function (e) {
+      return '<a class="es-card' + (e.id === curId ? ' is-cur' : '') + '" href="' + HERE + '?a=' + encodeURIComponent(e.slug) + '">' + JCArt.art(artOf(e.id), 'es' + e.id) +
+        '<div><small>' + esc(T(e.tema_en || e.tema, e.tema)) + '</small><b>' + esc(e.title) + '</b></div></a>';
+    }).join('') + '</div></section>';
+  }
+
+  function render() {
+    var box = $('es');
+    if (!cur) {
+      box.innerHTML = IDX.length ? '<p>' + T('Pick a study:', 'Escolha um estudo:') + '</p>' + cards('') : '<p class="empty-state">' + T('No full study this week yet.', 'Ainda não há estudos completos nesta semana.') + '</p>';
+      return;
+    }
+    var d = cur, L = d[T('en', 'pt')] || d.pt, e = d.meta || {};
+    var words = (L.secoes || []).reduce(function (n, s) { return n + (s.paragrafos || []).join(' ').split(/\s+/).length; }, 0);
+    var mins = Math.max(1, Math.round(words / 220));
+    document.title = e.title ? e.title + ' · ' + T('Full study', 'Estudo completo') : document.title;
+    var h = '<section class="es-hero">' + JCArt.art(artOf(d.id), 'es' + d.id) + '<div>' +
+      '<div class="es-kick"><span>' + T('Full study', 'Estudo completo') + '</span>' + (e.tema ? '<span>' + esc(T(e.tema_en || e.tema, e.tema)) + '</span>' : '') + '<span>' + esc(e.journal || '') + '</span></div>' +
+      '<h2>' + esc(e.title || d.id) + '</h2><p class="es-sub">' + rich(L.subtitulo) + '</p><p class="es-au">' + esc(shortAu(e.authors)) + '</p>' +
+      '<div class="es-links"><a href="' + esc(e.url || ('https://doi.org/' + d.id)) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ' + T('Original article', 'Artigo original') + '</a>' +
+      (d.fonte && d.fonte.url && d.fonte.url !== e.url ? '<a href="' + esc(d.fonte.url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> ' + (d.fonte.tipo === 'arXiv' ? T('Free full text (arXiv)', 'Texto completo livre (arXiv)') : T('Free full text', 'Texto completo livre')) + '</a>' : '') + '</div></div></section>';
+    if ((L.numeros || []).length) h += '<div class="es-nums">' + L.numeros.map(function (n) { return '<div class="es-num"><b>' + esc(n.valor) + '</b><span>' + esc(n.rotulo) + '</span></div>'; }).join('') + '</div>';
+    if (L.em_uma_frase) h += '<blockquote class="es-one"><small>' + T('In one sentence', 'Em uma frase') + '</small>' + rich(L.em_uma_frase) + '</blockquote>';
+    var secs = (L.secoes || []).slice();
+    if ((L.glossario || []).length) secs.push({ id: 'glossario', titulo: T('Glossary', 'Glossário'), gl: L.glossario });
+    if ((L.perguntas || []).length) secs.push({ id: 'perguntas', titulo: T('For the journal club', 'Para o journal club'), qs: L.perguntas });
+    h += '<div class="es-grid"><aside class="es-toc"><p>' + T('Contents', 'Sumário') + '</p><ol>' + secs.map(function (s) { return '<li><a href="#es-' + esc(s.id) + '" data-s="' + esc(s.id) + '">' + esc(s.titulo) + '</a></li>'; }).join('') + '</ol>' +
+      '<div class="es-time"><i class="fa-solid fa-clock" aria-hidden="true"></i> ' + mins + ' min ' + T('read', 'de leitura') + '</div></aside><div class="es-body">';
+    secs.forEach(function (s, i) {
+      h += '<section class="es-sec" id="es-' + esc(s.id) + '"><h3><em>' + String(i + 1).padStart(2, '0') + '</em>' + esc(s.titulo) + '</h3>';
+      (s.paragrafos || []).forEach(function (p) { h += '<p>' + rich(p) + '</p>'; });
+      if ((s.itens || []).length) h += '<div class="es-items' + (s.id === 'metodologia' ? ' es-meth' : '') + '">' + s.itens.map(function (it, k) { return '<div class="es-item"><i>' + (s.id === 'metodologia' ? '<span class="fa-solid fa-gear" aria-hidden="true"></span>' : k + 1) + '</i><b>' + rich(it.nome) + '</b><span>' + rich(it.detalhe) + '</span></div>'; }).join('') + '</div>';
+      if (s.gl) h += '<div class="es-gl">' + s.gl.map(function (g) { return '<details><summary>' + esc(g.termo) + '</summary><p>' + rich(g.def) + '</p></details>'; }).join('') + '</div>';
+      if (s.qs) h += '<ol class="es-qs">' + s.qs.map(function (q) { return '<li>' + rich(q) + '</li>'; }).join('') + '</ol>';
+      h += '</section>';
+    });
+    h += '<p class="es-foot">' + T('Study prepared with AI assistance (Claude) from the open full text' + (d.fonte && d.fonte.versao === 'pré-print' ? ' (arXiv preprint; the published version may differ)' : '') + '. It is a reading guide, not a substitute for the article: check figures, equations and numbers in the original.',
+      'Estudo preparado com ajuda de IA (Claude) a partir do texto completo aberto' + (d.fonte && d.fonte.versao === 'pré-print' ? ' (pré-print do arXiv; a versão publicada pode ter diferenças)' : '') + '. É um guia de leitura, não substitui o artigo: confira figuras, equações e números no original.') + '</p>';
+    h += '</div></div>' + cards(d.id);
+    box.innerHTML = h;
+    watch();
+  }
+
+  function watch() {
+    if (spy) spy.disconnect();
+    var links = document.querySelectorAll('.es-toc a');
+    if (!('IntersectionObserver' in window)) return;
+    spy = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-on', 'es-' + a.getAttribute('data-s') === x.target.id); }); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.es-sec').forEach(function (s) { spy.observe(s); });
+  }
+  window.addEventListener('scroll', function () {
+    var b = document.querySelector('.es-body'), bar = $('es-bar');
+    if (!b) { bar.style.width = 0; return; }
+    var r = b.getBoundingClientRect(), tot = r.height - innerHeight * .6;
+    bar.style.width = Math.max(0, Math.min(1, -r.top / Math.max(1, tot))) * 100 + '%';
+  }, { passive: true });
+  document.addEventListener('langchange', render);
+
+  Promise.all([get('estudos/index.json').catch(function () { return { estudos: [] }; }), get('revista.json').catch(function () { return {}; })]).then(function (x) {
+    IDX = x[0].estudos || [];
+    (x[1].top || []).forEach(function (t) { if (t.id && t.arte) ARTE[t.id] = t.arte; });
+    var s = slug(), e = IDX.filter(function (i) { return i.slug === s; })[0];
+    if (!e) { cur = null; render(); return; }
+    return get('estudos/' + e.arquivo).then(function (d) { d.meta = e; cur = d; render(); if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); } });
+  }).catch(function () { $('es').innerHTML = '<p class="empty-state">' + T('Could not load the study.', 'Não foi possível carregar o estudo.') + '</p>'; });
+});
+</script>
